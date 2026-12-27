@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سند پروپزال سپهر-۶ — SEPEHR-6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  background: #e5e7eb;
+  color: #1e293b;
+  font-size: 10.5pt;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 21cm;
+  min-height: 29.7cm;
+  background: #ffffff;
+  margin: 0 auto 1.5cm auto;
+  padding: 2cm 1.8cm 2.2cm 1.8cm;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  page-break-after: always;
+  page-break-inside: avoid;
+}
+
+.page:last-child { page-break-after: auto; }
+
+@media print {
+  body { background: #fff; }
+  .page { margin: 0; box-shadow: none; page-break-after: always; }
+  .no-print { display: none; }
+}
+
+/* ══════ COVER ══════ */
+.cover {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0d7377 100%);
+  color: #fff;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 20% 80%, rgba(13,115,119,0.3) 0%, transparent 40%),
+              radial-gradient(circle at 80% 20%, rgba(14,165,233,0.25) 0%, transparent 40%);
+}
+.cover-inner {
+  position: relative;
+  padding: 2cm 1.8cm;
+  height: 29.7cm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-classification {
+  font-size: 8pt;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.2);
+}
+.cover-logo {
+  width: 64px; height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 28px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 8px 32px rgba(14,165,233,0.4);
+}
+.cover-title-block { text-align: right; margin-top: 3cm; }
+.cover-eyebrow {
+  font-size: 10pt;
+  letter-spacing: 4px;
+  color: #7dd3fc;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+.cover-title {
+  font-size: 46pt;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 12px;
+}
+.cover-title span { color: #7dd3fc; }
+.cover-subtitle {
+  font-size: 16pt;
+  font-weight: 300;
+  color: #cbd5e1;
+  line-height: 1.5;
+  max-width: 14cm;
+  margin-bottom: 32px;
+}
+.cover-divider {
+  width: 80px; height: 4px;
+  background: linear-gradient(90deg, #0ea5e9, #6366f1);
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+.cover-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 40px;
+  max-width: 12cm;
+  font-size: 9.5pt;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.cover-meta-item .lbl {
+  font-size: 8pt;
+  letter-spacing: 1px;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.cover-meta-item .val {
+  color: #fff;
+  font-weight: 600;
+  font-size: 11pt;
+}
+.cover-bottom {
+  font-size: 8.5pt;
+  color: #94a3b8;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ══════ HEADINGS ══════ */
+h1.chapter {
+  font-size: 20pt;
+  font-weight: 800;
+  color: #0f172a;
+  padding-bottom: 14px;
+  border-bottom: 3px solid #0ea5e9;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  page-break-after: avoid;
+}
+h1.chapter .num {
+  font-size: 12pt;
+  color: #0ea5e9;
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+h2 {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  padding-right: 12px;
+  border-right: 4px solid #0d7377;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  page-break-after: avoid;
+}
+h4 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #0d7377;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  page-break-after: avoid;
+}
+p {
+  margin-bottom: 12px;
+  text-align: justify;
+  line-height: 1.9;
+}
+p strong { color: #0f172a; font-weight: 700; }
+.lead {
+  font-size: 11.5pt;
+  line-height: 2;
+  color: #334155;
+  margin-bottom: 20px;
+}
+
+/* ══════ PAGE HEADER/FOOTER ══════ */
+.page-header {
+  position: absolute;
+  top: 0.8cm;
+  left: 1.8cm;
+  right: 1.8cm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  color: #94a3b8;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.page-footer {
+  position: absolute;
+  bottom: 0.9cm;
+  left: 1.8cm;
+  right: 1.8cm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  color: #94a3b8;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+.page-footer .num { font-weight: 700; color: #475569; }
+
+/* ══════ TABLES ══════ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+thead { background: #f1f5f9; }
+th {
+  padding: 10px 10px;
+  text-align: right;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 2px solid #cbd5e1;
+  font-size: 9pt;
+}
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+  line-height: 1.7;
+}
+tr:hover { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: none; }
+.table-caption {
+  font-size: 9pt;
+  color: #64748b;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* ══════ CALLOUTS ══════ */
+.callout {
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 16px 0;
+  border-right: 4px solid;
+  page-break-inside: avoid;
+}
+.callout-info { background: #eff6ff; border-color: #3b82f6; }
+.callout-success { background: #f0fdf4; border-color: #10b981; }
+.callout-warn { background: #fffbeb; border-color: #f59e0b; }
+.callout-critical { background: #fef2f2; border-color: #dc2626; }
+.callout-title {
+  font-weight: 800;
+  font-size: 10pt;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.callout-info .callout-title { color: #1d4ed8; }
+.callout-success .callout-title { color: #047857; }
+.callout-warn .callout-title { color: #b45309; }
+.callout-critical .callout-title { color: #b91c1c; }
+.callout p { margin-bottom: 6px; font-size: 10pt; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* ══════ KPI CARDS ══════ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+  page-break-inside: avoid;
+}
+.kpi-card {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.kpi-val {
+  font-size: 22pt;
+  font-weight: 900;
+  color: #0ea5e9;
+  line-height: 1;
+  margin-bottom: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.kpi-lbl {
+  font-size: 8.5pt;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* ══════ TAGS ══════ */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 8pt;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.tag-blue { background: #dbeafe; color: #1d4ed8; }
+.tag-green { background: #dcfce7; color: #15803d; }
+.tag-amber { background: #fef3c7; color: #a16207; }
+.tag-red { background: #fee2e2; color: #b91c1c; }
+.tag-purple { background: #ede9fe; color: #6d28d9; }
+
+/* ══════ TOC ══════ */
+.toc-title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #0ea5e9;
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 10.5pt;
+}
+.toc-item .toc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #0ea5e9;
+  width: 40px;
+  flex-shrink: 0;
+}
+.toc-item .toc-name {
+  flex: 1;
+  color: #1e293b;
+  font-weight: 500;
+}
+.toc-item .toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #cbd5e1;
+  margin: 0 8px 3px 8px;
+}
+.toc-item .toc-page {
+  font-family: 'JetBrains Mono', monospace;
+  color: #64748b;
+  font-size: 9.5pt;
+  min-width: 30px;
+  text-align: left;
+}
+.toc-sub {
+  padding-right: 40px;
+  font-size: 9.5pt;
+  color: #64748b;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* ══════ DIAGRAM CONTAINERS ══════ */
+.diagram {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+  page-break-inside: avoid;
+  text-align: center;
+}
+.diagram-caption {
+  font-size: 9pt;
+  color: #64748b;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ══════ PROGRESS ══════ */
+.progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* ══════ FOOTNOTE ══════ */
+.footnote {
+  font-size: 8.5pt;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+  margin-top: 16px;
+}
+
+/* ══════ BULLET LIST ══════ */
+ul.styled, ol.styled {
+  padding-right: 20px;
+  margin-bottom: 14px;
+}
+ul.styled li, ol.styled li {
+  margin-bottom: 6px;
+  line-height: 1.8;
+  color: #334155;
+}
+ul.styled li::marker { color: #0ea5e9; }
+ol.styled li::marker { color: #0ea5e9; font-weight: 700; }
+
+/* ══════ TWO COLUMN ══════ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 14px 0;
+}
+.two-col > div {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.two-col h4 { margin-top: 0; }
+
+/* ══════ SVG ══════ */
+svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* ══════ CODE ══════ */
+.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9pt;
+  line-height: 1.7;
+  margin: 12px 0;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+.code-block .kw { color: #7dd3fc; }
+.code-block .cm { color: #64748b; font-style: italic; }
+.code-block .st { color: #86efac; }
+
+/* ══════ SECTION DIVIDER ══════ */
+.section-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #0ea5e9, transparent);
+  margin: 24px 0;
+}
+
+/* ══════ SMALL TEXT ══════ */
+.small { font-size: 9pt; color: #64748b; }
+.center { text-align: center; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-logo">S</div>
+      <div class="cover-classification">CONFIDENTIAL · محرمانه</div>
+    </div>
+
+    <div class="cover-title-block">
+      <div class="cover-eyebrow">PROJECT PROPOSAL · SESSION 6</div>
+      <div class="cover-title">سپهر<span>–۶</span></div>
+      <div class="cover-subtitle">
+        سامانه فرماندهی-کنترل راهبردی اطلاعاتی-عملیاتی نسل ششم<br>
+        تحریم، ضدتحریم و جنگ‌های ترکیبی اقتصادی
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <div class="lbl">نسخه</div>
+          <div class="val">v1.0</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="lbl">وضعیت</div>
+          <div class="val">پیش‌نویس نهایی</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="lbl">تاریخ</div>
+          <div class="val">۱۴۰۴</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="lbl">محرمانگی</div>
+          <div class="val">سطح ۳</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <span>SEPEHR-6 · STRATEGIC COMMAND ATLAS</span>
+      <span>صفحه ۱ از ۲۴</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TOC ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>سپهر-۶ · سند پروپزال</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۲ از ۲۴</span>
+  </div>
+
+  <div class="toc-title">فهرست مطالب</div>
+  <ul class="toc-list">
+    <li class="toc-item"><span class="toc-num">۰۰</span><span class="toc-name">پیشگفتار — طرح کلی پروژه</span><span class="toc-dots"></span><span class="toc-page">۳</span></li>
+    <li class="toc-item"><span class="toc-num">۰۱</span><span class="toc-name">چشم‌انداز و معماری کلان</span><span class="toc-dots"></span><span class="toc-page">۶</span></li>
+    <li class="toc-item"><span class="toc-num">۰۲</span><span class="toc-name">معماری کارکردی — هفت لایه</span><span class="toc-dots"></span><span class="toc-page">۹</span></li>
+    <li class="toc-item"><span class="toc-num">۰۳</span><span class="toc-name">معماری داده</span><span class="toc-dots"></span><span class="toc-page">۱۴</span></li>
+    <li class="toc-item"><span class="toc-num">۰۴</span><span class="toc-name">معماری فنی</span><span class="toc-dots"></span><span class="toc-page">۱۶</span></li>
+    <li class="toc-item"><span class="toc-num">۰۵</span><span class="toc-name">معماری امنیت</span><span class="toc-dots"></span><span class="toc-page">۱۸</span></li>
+    <li class="toc-item"><span class="toc-num">۰۶</span><span class="toc-name">چارچوب قواعد و دکترین</span><span class="toc-dots"></span><span class="toc-page">۱۹</span></li>
+    <li class="toc-item"><span class="toc-num">۰۷</span><span class="toc-name">استقرار و عملیات</span><span class="toc-dots"></span><span class="toc-page">۲۰</span></li>
+    <li class="toc-item"><span class="toc-num">۰۸</span><span class="toc-name">نقشه راه و مدیریت پروژه</span><span class="toc-dots"></span><span class="toc-page">۲۱</span></li>
+    <li class="toc-item"><span class="toc-num">۰۹</span><span class="toc-name">جمع‌بندی و نتیجه‌گیری</span><span class="toc-dots"></span><span class="toc-page">۲۳</span></li>
+  </ul>
+
+  <div class="callout callout-info" style="margin-top:40px">
+    <div class="callout-title">درباره این سند</div>
+    <p>این سند، پروپزال رسمی پروژه <strong>سپهر-۶</strong> (SEPEHR-6) است — سامانه فرماندهی-کنترل راهبردی نسل ششم تحریم، ضدتحریم و جنگ‌های ترکیبی اقتصادی. سند در نه فصل تنظیم شده و تمام ابعاد معماری، داده، فناوری، امنیت، دکترین، عملیات، و نقشه راه را پوشش می‌دهد.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ FOREWORD PAGE 1 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>پیشگفتار — طرح کلی پروژه</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۳ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۰</span>پیشگفتار — طرح کلی پروژه</h1>
+
+  <p class="lead">
+    در عصر حاضر، تحریم دیگر یک ابزار اقتصادی ساده نیست؛ بلکه به عرصه‌ای تبدیل شده است که در آن تمام ابعاد قدرت یک ملت — اقتصادی، سیاسی، اطلاعاتی، روانی، فناورانه و نظامی — به صورت همزمان به آزمون گذاشته می‌شود. جنگ‌های ترکیبی نسل ششم، که نبرد را نه در میدان، که در <strong>تصمیم‌سازی</strong> و در زمین بازیِ تعریف‌شده از سوی بازیگران اصلی رقم می‌زنند، تحریم را به یک سیستم پیچیده تطبیقی تبدیل کرده‌اند که در آن هر اقدامی واکنشی می‌آفریند، و هر واکنشی چهره میدان را تغییر می‌دهد.
+  </p>
+
+  <h2>مسئله</h2>
+
+  <p>
+    ابزارهای سنتی که امروز در اختیار نهادهای تحلیل و تصمیم‌سازی قرار دارند — لیست‌های غربالگری، داشبوردهای پایش، سامانه‌های انطباق — بر یک پارادایم قدیمی استوارند: <strong>«پرس‌وجو-پاسخ»</strong>. این ابزارها پاسخ می‌دهند به پرسش‌هایی که در لحظه پرسیده می‌شوند؛ اما:
+  </p>
+
+  <ul class="styled">
+    <li><strong>قادر به پیش‌بینی نیستند</strong> — نمی‌توانند بگویند فردا چه تحریمی اعمال می‌شود یا اثر آن چیست.</li>
+    <li><strong>توانایی طراحی اقدام ندارند</strong> — گزینه‌های اقدام تولید نمی‌کنند، فقط داده را نمایش می‌دهند.</li>
+    <li><strong>از شبیه‌سازی عاجزند</strong> — نمی‌توانند سناریو را پیش از اجرا بیازمایند.</li>
+    <li><strong>در نهایت، فقط «ابزار» هستند نه «سلاح»</strong> — و در جنگ نسل ششم، سلاح همان دستگاه تصمیم‌ساز است.</li>
+  </ul>
+
+  <p>
+    این پارادایم در برابر تحریم‌های نسل ششم — تحریم‌هایی که خودشان سیستم تطبیقی، خودمختار و چندلایه‌اند — ناکارآمد است. تحریم‌کننده امروز به‌صورت خودکار و الگوریتمی عمل می‌کند؛ تحریم‌شونده اما همچنان با ابزارهای دستی و پیرو قاعده می‌جنگد. این عدم‌تقارن در <strong>معماری</strong>، نه در داده، شکست را حتمی می‌کند.
+  </p>
+
+  <h2>راه‌حل</h2>
+
+  <p>
+    سپهر-۶ (SEPEHR-6) برای عبور از این پارادایم طراحی شده است. این سامانه یک <strong>ماشین راهبردی شناختی-راهبردی</strong> است که در هفت لایه از داده خام تا فرماندهی، چرخه کامل اطلاعاتی-عملیاتی را پوشش می‌دهد. سپهر-۶ نه یک داشبورد، نه یک ابزار انطباق، و نه یک سامانه پایش است؛ یک <strong>سیستم تصمیم‌ساز</strong> است که:
+  </p>
+
+  <ul class="styled">
+    <li>داده را می‌بیند — از جریان‌های چندمنبعی، در لحظه.</li>
+    <li>دانش تولید می‌کند — نه داده‌ی خام، که فرضیه، علت، نظریه.</li>
+    <li>گزینه اقدام می‌سازد — COA تولید می‌کند، نه فقط پیشنهاد می‌دهد.</li>
+    <li>سناریو می‌بافد — آینده‌های ممکن را پیش از وقوع می‌بیند.</li>
+    <li>شبیه‌سازی می‌کند — پیامدها را در دوقلوی دیجیتال می‌آزماید.</li>
+    <li>فرمان می‌دهد — در اتاق جنگی که ماشین و انسان با هم تصمیم می‌گیرند.</li>
+  </ul>
+
+  <div class="callout callout-success">
+    <div class="callout-title">پارادایم سپهر-۶</div>
+    <p><strong>پیش‌بینی-عمل</strong> به جای <strong>پرس‌وجو-پاسخ</strong>.</p>
+    <p>سپهر-۶ نه پاسخ می‌دهد، که <strong>سؤال می‌سازد</strong>؛ نه گزارش می‌دهد، که <strong>گزینه می‌آفریند</strong>؛ نه داده را نمایش می‌دهد، که <strong>دانش را تولید می‌کند</strong>.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ FOREWORD PAGE 2 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>پیشگفتار — طرح کلی پروژه</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۴ از ۲۴</span>
+  </div>
+
+  <h2>چرا سپهر-۶ در «لبه» است؟</h2>
+
+  <p>
+    در بررسی کامل اکوسیستم فناوری تحریم — از Palantir و Kharon و Sayari گرفته تا Recorded Future و Chainalysis و Anduril — یک الگوی ساختاری آشکار می‌شود: تمام رقبای اصلی در لایه‌های <strong>داده و همجوشی (L1-L2)</strong> متمرکزند. لایه‌های <strong>تولید دانش، تصمیم، طرح‌ریزی، شبیه‌سازی و فرماندهی (L3-L7)</strong> تقریباً کاملاً خالی است.
+  </p>
+
+  <p>
+    این خالی بودن، «شکاف بازار» نیست — <strong>شکاف پارادایمی</strong> است. همه رقبا در یک پارادایم مشترک گیر کرده‌اند: «پرس‌وجو-پاسخ». هیچ‌کس به پارادایم «پیش‌بینی-عمل» نرسیده. سپهر-۶ دقیقاً در این شکاف می‌ایستد.
+  </p>
+
+  <div class="two-col">
+    <div>
+      <h4>پیشرفت‌های رقبا</h4>
+      <ul class="styled">
+        <li>Palantir: Ontology — قوی‌ترین در L2، اما در L4-7 خالی</li>
+        <li>Kharon: شبکه‌های فرار — عمیق، اما فقط L2</li>
+        <li>Sayari: ۲۵۰+ حوزه قضایی — وسیع، اما L3-7 صفر</li>
+        <li>Chainalysis: تحلیل بلاکچین — مرجع司法ی، L2</li>
+        <li>Anduril: Mosaic C2 — نظامی، نه اقتصادی</li>
+      </ul>
+    </div>
+    <div>
+      <h4>شکاف‌های مشترک</h4>
+      <ul class="styled">
+        <li>واکنشی — همه «پرس‌وجو-پاسخ»</li>
+        <li>یک‌طرفه — همه به اجراکننده تحریم خدمت می‌کنند</li>
+        <li>بی‌سناریو — هیچ «اگر... چه می‌شد»</li>
+        <li>بی‌COA — گزینه اقدام تولید نمی‌کنند</li>
+        <li>بی‌C2 — C2 اقتصادی توزیع‌شده وجود ندارد</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>هفت لایه معماری</h2>
+
+  <p>
+    معماری سپهر-۶ بر هفت لایه استوار است که از داده خام (L1) تا فرماندهی (L7) امتداد دارد، با یک لایه داده مشترک (Fabric) که همه لایه‌ها را به هم متصل می‌کند. هر لایه نه تنها به‌صورت مستقل عمل می‌کند، بلکه با لایه‌های دیگر در تعامل دوسویه و غیرخطی است. اصل حاکم بر جریان، «هیچ چیز بچ نیست؛ همه جریان» است — حالت = نتیجه‌ای که همیشه به‌روز است.
+  </p>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-val">۷</div>
+      <div class="kpi-lbl">لایه معماری</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">۶۹</div>
+      <div class="kpi-lbl">ماژول تخصصی</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">۱۴</div>
+      <div class="kpi-lbl">سلول C2</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">۹۰</div>
+      <div class="kpi-lbl">نیازمندی اطلاعاتی-عملیاتی</div>
+    </div>
+  </div>
+
+  <h2>آنچه سپهر-۶ را منحصربه‌فرد می‌کند</h2>
+
+  <ol class="styled">
+    <li><strong>هفت لایه یکپارچه:</strong> از داده تا فرماندهی، نه جزیره‌های جدا.</li>
+    <li><strong>تولید دانش:</strong> فرضیه‌سازی، کشف علّی، استخراج نظریه — نه فقط بازیابی.</li>
+    <li><strong>COA Generation:</strong> تولید گزینه‌های اقدام — نه فهرست ثابت.</li>
+    <li><strong>دوقلوی دیجیتال:</strong> شبیه‌سازی اقتصاد تحت تحریم با ABM + SD + GNN + Game Theory.</li>
+    <li><strong>Mosaic C2:</strong> فرماندهی موزائیکی — نه سلسله‌مراتبی، نه شبکه‌ای محض.</li>
+    <li><strong>Doctrine-as-Code:</strong> دکترین به‌عنوان قاعده اجرایی — قابل تست، نسخه‌پذیر.</li>
+    <li><strong>مدل‌سازی مرتبه دوم:</strong> دشمن مشاهده‌های ما را مشاهده می‌کند — سپهر-۶ این را مدل می‌کند.</li>
+    <li><strong>Explainability:</strong> هر توصیه قابل ردیابی با زنجیره شواهد کامل.</li>
+  </ol>
+
+  <p>
+    این سند، در نُه فصل، تمام این ابعاد را به‌تفصیل تشریح می‌کند. از معماری کلان تا جزئیات فنی، از چارچوب قواعد تا نقشه راه، از امنیت تا عملیات. هدف، ارائه یک پروپزال حرفه‌ای و کامل است — به‌گونه‌ای که هر خواننده، از مدیر ارشد تا مهندس پیاده‌ساز، تصویر دقیقی از آنچه ساخته می‌شود به دست آورد.
+  </p>
+</div>
+
+<!-- ═══════════════ FOREWORD PAGE 3 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>پیشگفتار — طرح کلی پروژه</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۵ از ۲۴</span>
+  </div>
+
+  <h2>نگاه کلی به معماری — دیاگرام مرجع</h2>
+
+  <div class="diagram">
+    <svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gL7" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#a78bfa"/>
+        </linearGradient>
+        <linearGradient id="gL6" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0891b2"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+        <linearGradient id="gL5" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0d9488"/>
+          <stop offset="100%" stop-color="#2dd4bf"/>
+        </linearGradient>
+        <linearGradient id="gL4" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#059669"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+        <linearGradient id="gL3" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#fbbf24"/>
+        </linearGradient>
+        <linearGradient id="gL2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#dc2626"/>
+          <stop offset="100%" stop-color="#f87171"/>
+        </linearGradient>
+        <linearGradient id="gL1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#60a5fa"/>
+        </linearGradient>
+        <linearGradient id="gFabric" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#475569"/>
+          <stop offset="100%" stop-color="#64748b"/>
+        </linearGradient>
+      </defs>
+
+      <!-- L7 -->
+      <rect x="60" y="20" width="480" height="52" rx="8" fill="url(#gL7)"/>
+      <text x="300" y="42" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L7 · C2 EDGE — فرماندهی و کنترل</text>
+      <text x="300" y="60" text-anchor="middle" fill="#e9d5ff" font-size="9" font-family="Vazirmatn">Mosaic C2 · Doctrine-as-Code · Second-Order Modeling</text>
+
+      <!-- L6 -->
+      <rect x="60" y="80" width="480" height="52" rx="8" fill="url(#gL6)"/>
+      <text x="300" y="102" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L6 · SIMULATION EDGE — شبیه‌سازی</text>
+      <text x="300" y="120" text-anchor="middle" fill="#cffafe" font-size="9" font-family="Vazirmatn">Digital Twin · ABM · GNN · Game Theory · Mean-Field</text>
+
+      <!-- L5 -->
+      <rect x="60" y="140" width="480" height="52" rx="8" fill="url(#gL5)"/>
+      <text x="300" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L5 · PLANNING EDGE — طرح‌ریزی و سناریوسازی</text>
+      <text x="300" y="180" text-anchor="middle" fill="#ccfbf1" font-size="9" font-family="Vazirmatn">Scenario Generation · Backcasting · DMDU</text>
+
+      <!-- L4 -->
+      <rect x="60" y="200" width="480" height="52" rx="8" fill="url(#gL4)"/>
+      <text x="300" y="222" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L4 · DECISION EDGE — پشتیبانی تصمیم</text>
+      <text x="300" y="240" text-anchor="middle" fill="#d1fae5" font-size="9" font-family="Vazirmatn">COA Generation · MCDM · Decision Superiority</text>
+
+      <!-- L3 -->
+      <rect x="60" y="260" width="480" height="52" rx="8" fill="url(#gL3)"/>
+      <text x="300" y="282" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L3 · KNOWLEDGE EDGE — تولید دانش</text>
+      <text x="300" y="300" text-anchor="middle" fill="#fef3c7" font-size="9" font-family="Vazirmatn">Hypothesis Gen · Causal Discovery · Theory Extraction</text>
+
+      <!-- L2 -->
+      <rect x="60" y="320" width="480" height="52" rx="8" fill="url(#gL2)"/>
+      <text x="300" y="342" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L2 · FUSION EDGE — همجوشی چنددامنه‌ای</text>
+      <text x="300" y="360" text-anchor="middle" fill="#fee2e2" font-size="9" font-family="Vazirmatn">Temporal KG · Probabilistic Entity · Multimodal</text>
+
+      <!-- L1 -->
+      <rect x="60" y="380" width="480" height="52" rx="8" fill="url(#gL1)"/>
+      <text x="300" y="402" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="Vazirmatn">L1 · COLLECTION EDGE — گردآوری چندمنبعی</text>
+      <text x="300" y="420" text-anchor="middle" fill="#dbeafe" font-size="9" font-family="Vazirmatn">Multi-INT · Streaming · Edge Sensors</text>
+
+      <!-- Fabric bar -->
+      <rect x="20" y="440" width="560" height="14" rx="4" fill="url(#gFabric)" opacity="0.3"/>
+      <text x="300" y="436" text-anchor="middle" fill="#64748b" font-size="8" font-family="Vazirmatn" font-weight="600">COMMON DATA FABRIC — Entity-State · Temporal KG · Evidence Chain</text>
+
+      <!-- Arrows -->
+      <g stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+        <line x1="30" y1="46" x2="30" y2="410"/>
+      </g>
+      <text x="14" y="230" fill="#64748b" font-size="8" font-family="Vazirmatn" transform="rotate(-90 14 230)">DATA FLOW ↑</text>
+    </svg>
+    <div class="diagram-caption">شکل ۱ — نمای کلی هفت لایه معماری سپهر-۶</div>
+  </div>
+
+  <h2>ساختار این سند</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">فصل</th>
+        <th style="width:35%">عنوان</th>
+        <th>محتوا</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>۰۱</strong></td>
+        <td>چشم‌انداز و معماری کلان</td>
+        <td>مأموریت، اصول طراحی، نمای کلی معماری، دامنه سامانه، ذی‌نفعان</td>
+      </tr>
+      <tr>
+        <td><strong>۰۲</strong></td>
+        <td>معماری کارکردی</td>
+        <td>جزئیات هر هفت لایه، ماژول‌ها، واسط‌ها، الگوریتم‌ها</td>
+      </tr>
+      <tr>
+        <td><strong>۰۳</strong></td>
+        <td>معماری داده</td>
+        <td>مدل داده، بردار حالت-موجودیت، ذخیره‌سازی، حاکمیت</td>
+      </tr>
+      <tr>
+        <td><strong>۰۴</strong></td>
+        <td>معماری فنی</td>
+        <td>پشته فناوری، میکروسرویس، مدل‌های AI، مقیاس‌پذیری</td>
+      </tr>
+      <tr>
+        <td><strong>۰۵</strong></td>
+        <td>معماری امنیت</td>
+        <td>Zero Trust، MLS، کنترل‌ها، OPSEC، انطباق</td>
+      </tr>
+      <tr>
+        <td><strong>۰۶</strong></td>
+        <td>چارچوب قواعد</td>
+        <td>Doctrine-as-Code، ساختار قواعد، موتور اجرا، خطوط قرمز</td>
+      </tr>
+      <tr>
+        <td><strong>۰۷</strong></td>
+        <td>استقرار و عملیات</td>
+        <td>چرخه‌های عملیاتی، مدل تصمیم، SLA، پشتیبانی</td>
+      </tr>
+      <tr>
+        <td><strong>۰۸</strong></td>
+        <td>نقشه راه</td>
+        <td>فازبندی، Milestones، معیارها، تیم، ریسک‌ها</td>
+      </tr>
+      <tr>
+        <td><strong>۰۹</strong></td>
+        <td>جمع‌بندی</td>
+        <td>نتیجه‌گیری، چشم‌انداز آینده</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 01 PAGE 1 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۱ — چشم‌انداز و معماری کلان</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۶ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۱</span>چشم‌انداز و معماری کلان</h1>
+
+  <p class="lead">
+    این فصل، چارچوب کلی پروژه را ترسیم می‌کند: مأموریتی که سپهر-۶ برای آن ساخته می‌شود، اصول طراحی که بر معماری حاکم است، نمای کلان هفت لایه، دامنه سامانه، و ذی‌نفعانی که از آن بهره می‌برند.
+  </p>
+
+  <h2>۱.۱. خلاصه اجرایی</h2>
+
+  <p>
+    <strong>سپهر-۶ (SEPEHR-6)</strong> یک سامانه فرماندهی-کنترل راهبردی است که چرخه کامل اطلاعاتی-عملیاتی را از گردآوری داده تا تصمیم، طرح‌ریزی، شبیه‌سازی و فرماندهی پوشش می‌دهد. معماری آن بر <strong>هفت لایه</strong> استوار است که از داده خام (L1) تا فرماندهی (L7) امتداد دارد، با یک <strong>لایه داده مشترک (Fabric)</strong> که همه لایه‌ها را به هم متصل می‌کند.
+  </p>
+
+  <p>
+    فلسفه معماری سپهر-۶ بر سه ستون استوار است: <strong>جریان‌محوری</strong> (هیچ چیز بچ نیست؛ همه جریان)، <strong>توضیح‌پذیری</strong> (هر توصیه قابل ردیابی با زنجیره شواهد کامل)، و <strong>انسان-در-حلقه</strong> (تصمیم نهایی همیشه انسانی است؛ ماشین توصیه می‌کند، انسان تصمیم می‌گیرد).
+  </p>
+
+  <h2>۱.۲. مأموریت</h2>
+
+  <div class="callout callout-info">
+    <div class="callout-title">بیانیه مأموریت</div>
+    <p><strong>تبدیل داده‌های چنددامنه‌ای به دانش، تصمیم، سناریو، شبیه‌سازی و فرماندهی — در حوزه تحریم و ضدتحریم و جنگ ترکیبی اقتصادی.</strong></p>
+    <p style="margin-top:8px">سپهر-۶ نه فقط پایش می‌کند، که <em>می‌فهمد</em>؛ نه فقط تحلیل می‌کند، که <em>می‌آفریند</em>؛ نه فقط گزارش می‌دهد، که <em>فرمان می‌دهد</em>.</p>
+  </div>
+
+  <h2>۱.۳. اصول طراحی</h2>
+
+  <p>
+    هشت اصل بنیادین بر تمام معماری سپهر-۶ حاکم است. این اصول نه توصیه‌های آرمانی، بلکه <strong>الزامات معماری</strong> هستند که در همه لایه‌ها پیاده می‌شوند.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:5%">#</th>
+        <th style="width:22%">اصل</th>
+        <th>تجلی در معماری</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>۱</strong></td>
+        <td><strong>لایه‌ای</strong></td>
+        <td>هفت لایه مستقل با واسط‌های تعریف‌شده؛ هر لایه قابل جایگزینی</td>
+      </tr>
+      <tr>
+        <td><strong>۲</strong></td>
+        <td><strong>جریان‌محور</strong></td>
+        <td>Kafka-first، بدون پردازش بچ؛ حالت = نتیجه‌ای که همیشه به‌روز است</td>
+      </tr>
+      <tr>
+        <td><strong>۳</strong></td>
+        <td><strong>Zero-Trust</strong></td>
+        <td>احراز هویت چندلایه، mTLS، RBAC/ABAC، micro-segmentation</td>
+      </tr>
+      <tr>
+        <td><strong>۴</strong></td>
+        <td><strong>توضیح‌پذیری</strong></td>
+        <td>هر توصیه با زنجیره شواهد، مسیر علّی، و بازه اطمینان همراه است</td>
+      </tr>
+      <tr>
+        <td><strong>۵</strong></td>
+        <td><strong>انسان-در-حلقه</strong></td>
+        <td>تصمیم نهایی انسانی؛ ماشین توصیه می‌کند، انسان تصمیم می‌گیرد</td>
+      </tr>
+      <tr>
+        <td><strong>۶</strong></td>
+        <td><strong>ضدشکنندگی</strong></td>
+        <td>سامانه از شوک قوی‌تر می‌شود؛ هر حمله، یک تمرین تطبیقی</td>
+      </tr>
+      <tr>
+        <td><strong>۷</strong></td>
+        <td><strong>ماژولار</strong></td>
+        <td>هر ماژول قابل جایگزینی؛ واسط‌های استاندارد؛ پلاگ‌اندپلی قابلیت</td>
+      </tr>
+      <tr>
+        <td><strong>۸</strong></td>
+        <td><strong>حاکمیت داده</strong></td>
+        <td>Sovereign Data، استقلال فنی، رمزنگاری در حال انتقال و سکون</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>۱.۴. نمای معماری کلان</h2>
+
+  <p>
+    معماری سپهر-۶ از دو محور تشکیل شده: <strong>محور عمودی</strong> که هفت لایه را از داده تا فرماندهی امتداد می‌دهد، و <strong>محور افقی</strong> که لایه داده مشترک (Fabric) است و همه لایه‌ها را به هم متصل می‌کند. جریان اصلی داده از پایین به بالا (L1 → L7) است؛ جریان فرمان از بالا به پایین (L7 → L1).
+  </p>
+
+  <p>
+    در هر لایه، ماژول‌های تخصصی مستقل عمل می‌کنند، اما از طریق Fabric به یکدیگر متصل‌اند. این معماری، <strong>استقلال عملکردی</strong> (هر ماژول مستقل) و <strong>انسجام سیستمی</strong> (همه متصل) را همزمان تضمین می‌کند.
+  </p>
+</div>
+
+<!-- ═══════════════ CHAPTER 01 PAGE 2 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۱ — چشم‌انداز و معماری کلان</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۷ از ۲۴</span>
+  </div>
+
+  <h2>۱.۵. دامنه سامانه</h2>
+
+  <p>
+    تعریف دقیق «در محدوده» و «خارج از محدوده» برای هر سامانه راهبردی حیاتی است. سپهر-۶ به‌طور صریح مرزهای خود را تعریف می‌کند:
+  </p>
+
+  <div class="two-col">
+    <div>
+      <h4 style="color:#059669">در محدوده</h4>
+      <ul class="styled">
+        <li>پایش و تحلیل چنددامنه‌ای</li>
+        <li>همجوشی داده و گراف دانش</li>
+        <li>تولید دانش و فرضیه</li>
+        <li>تصمیم‌سازی و سناریوسازی</li>
+        <li>شبیه‌سازی و پیش‌بینی</li>
+        <li>فرماندهی و کنترل موزائیکی</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:#dc2626">خارج از محدوده</h4>
+      <ul class="styled">
+        <li>اجرای خودکار اقدامات قهری</li>
+        <li>مداخله مستقیم در سیستم‌های خارجی</li>
+        <li>دستکاری غیرقانونی داده</li>
+        <li>تصمیم‌گیری خودکار بدون انسان</li>
+        <li>ذخیره‌سازی داده‌های طبقه‌بندی‌شده خارج از چارچوب</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>۱.۶. ذی‌نفعان و کاربران</h2>
+
+  <p>
+    سپهر-۶ برای هفت نقش اصلی طراحی شده است. هر نقش به زیرمجموعه‌ای از قابلیت‌ها دسترسی دارد (کنترل دسترسی مبتنی بر نقش). در طراحی رابط کاربری و مجوزها، این نقش‌ها مبنای اصلی هستند.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">نقش</th>
+        <th>نیاز اصلی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>تحلیلگر اطلاعاتی</strong></td>
+        <td>رصد، تحلیل، فرضیه‌سازی؛ دسترسی به L1-L3 و ابزارهای تحلیلی</td>
+      </tr>
+      <tr>
+        <td><strong>تحلیلگر اقتصادی</strong></td>
+        <td>گراف مالی، مواجهه، ریسک؛ دسترسی به L1-L2 و نمودارهای اقتصادی</td>
+      </tr>
+      <tr>
+        <td><strong>افسر عملیات</strong></td>
+        <td>طراحی و اجرای زنجیره عملیات؛ دسترسی به L4-L7 و کنسول عملیات</td>
+      </tr>
+      <tr>
+        <td><strong>فرمانده C2</strong></td>
+        <td>تصمیم‌سازی، مدیریت تشدید؛ دسترسی کامل به همه لایه‌ها و ابزارهای تصمیم</td>
+      </tr>
+      <tr>
+        <td><strong>سلول Red</strong></td>
+        <td>آزمون دشمن و سامانه؛ دسترسی به L3-L7 برای بازی دشمن</td>
+      </tr>
+      <tr>
+        <td><strong>پژوهشگر</strong></td>
+        <td>شبیه‌سازی و اعتبارسنجی؛ دسترسی به L5-L6 و ابزارهای علمی</td>
+      </tr>
+      <tr>
+        <td><strong>ناظر راهبردی</strong></td>
+        <td>داشبورد وضعیت و تاب‌آوری؛ دسترسی خلاصه به همه لایه‌ها</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>۱.۷. معماری کلی به زبان ساده</h2>
+
+  <p>
+    برای درک ساده‌تر، می‌توان سپهر-۶ را به یک <strong>پایگاه نظامی مدرن</strong> تشبیه کرد:
+  </p>
+
+  <ul class="styled">
+    <li><strong>L1 (گردآوری)</strong> = دیده‌بان‌ها و ماهواره‌ها — آنچه در دنیا می‌گذرد را می‌بینند و گزارش می‌دهند.</li>
+    <li><strong>L2 (همجوشی)</strong> = مرکز تحلیل تصاویر — داده‌های خام را به یک تصویر واحد تبدیل می‌کند.</li>
+    <li><strong>L3 (دانش)</strong> = اتاق فکر — از تصویر، معنا و الگو استخراج می‌کند.</li>
+    <li><strong>L4 (تصمیم)</strong> = ستاد عملیات — گزینه‌های اقدام می‌سازد و ارزیابی می‌کند.</li>
+    <li><strong>L5 (طرح‌ریزی)</strong> = اتاق نقشه — سناریو می‌بافد و آینده‌ها را می‌بیند.</li>
+    <li><strong>L6 (شبیه‌سازی)</strong> = میدان تمرین مجازی — قبل از اجرا، همه چیز را می‌آزماید.</li>
+    <li><strong>L7 (فرماندهی)</strong> = اتاق جنگ — تصمیم نهایی گرفته می‌شود و فرمان صادر می‌شود.</li>
+  </ul>
+
+  <p>
+    و <strong>Fabric (داده مشترک)</strong> = بزرگراه اطلاعاتی — که همه این بخش‌ها را به هم متصل می‌کند تا داده و دانش در زمان واقعی در سراسر سامانه جریان یابد.
+  </p>
+
+  <h2>۱.۸. جمع‌بندی فصل</h2>
+
+  <p>
+    سپهر-۶ یک سامانه فرماندهی-کنترل راهبردی است که بر هفت لایه و یک لایه داده مشترک استوار است. مأموریت آن تبدیل داده‌های چنددامنه‌ای به دانش، تصمیم، سناریو، شبیه‌سازی و فرماندهی است. هشت اصل بنیادین بر معماری حاکم است — لایه‌ای بودن، جریان‌محوری، Zero-Trust، توضیح‌پذیری، انسان-در-حلقه، ضدشکنندگی، ماژولاریتی، و حاکمیت داده. دامنه سامانه به‌صراحت تعریف شده و ذی‌نفعان اصلی هفت نقش هستند. در فصل بعد، به جزئیات هر یک از هفت لایه می‌پردازیم.
+  </p>
+</div>
+
+<!-- ═══════════════ CHAPTER 02 PAGE 1 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۲ — معماری کارکردی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۸ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۲</span>معماری کارکردی — هفت لایه</h1>
+
+  <p class="lead">
+    این فصل، جزئیات هر یک از هفت لایه معماری را تشریح می‌کند: مأموریت لایه، جریان‌های ورودی، ماژول‌های تخصصی، تکنیک‌های پیاده‌سازی، و خروجی‌های هر لایه. هدف، ارائه تصویری دقیق از آنچه در هر لایه می‌گذرد است.
+  </p>
+
+  <h2>۲.۱. لایه L1 — گردآوری (Collection Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    گردآوری داده از منابع چندگانه، نرمال‌سازی، و آماده‌سازی برای همجوشی در لایه بعدی. L1 نه فقط «جمع‌آوری»، که <strong>«جمع‌آوری هوشمند»</strong> است — یعنی اولویت‌بندی منابع بر اساس نیاز اطلاعاتی، و پایش پیوسته برای شناسایی سیگنال‌های زودهنگام.
+  </p>
+
+  <h3>جریان‌های اطلاعاتی (Multi-INT)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">جریان</th>
+        <th style="width:36%">محتوا</th>
+        <th style="width:14%">فرکانس</th>
+        <th>سطح دانه‌بندی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FININT</strong></td>
+        <td>تراکنش، جریان مالی، shadow banking</td>
+        <td>جریان</td>
+        <td>فرد-تراکنش</td>
+      </tr>
+      <tr>
+        <td><strong>TRADEINT</strong></td>
+        <td>تجارت، صورتحساب، HS codes</td>
+        <td>روزانه</td>
+        <td>محموله</td>
+      </tr>
+      <tr>
+        <td><strong>SIGINT</strong> (قانونی)</td>
+        <td>ارتباطات مالی، ترافیک شبکه</td>
+        <td>جریان</td>
+        <td>بسته-سطح</td>
+      </tr>
+      <tr>
+        <td><strong>OSINT</strong></td>
+        <td>خبر، رسانه، گزارش، آکادمی</td>
+        <td>جریان</td>
+        <td>سند</td>
+      </tr>
+      <tr>
+        <td><strong>SOCMINT</strong></td>
+        <td>شبکه اجتماعی، روایت، احساس</td>
+        <td>جریان</td>
+        <td>پست-فرد</td>
+      </tr>
+      <tr>
+        <td><strong>GEOINT</strong></td>
+        <td>ماهواره، SAR، AIS، RF</td>
+        <td>ساعتی</td>
+        <td>جسم</td>
+      </tr>
+      <tr>
+        <td><strong>HUMINT</strong></td>
+        <td>گزارش‌های انسانی</td>
+        <td>رویدادی</td>
+        <td>شبکه-فرد</td>
+      </tr>
+      <tr>
+        <td><strong>DESIGNINT</strong></td>
+        <td>الگوهای تعیین، منطق هدف‌گیری</td>
+        <td>روزانه</td>
+        <td>تعیین</td>
+      </tr>
+      <tr>
+        <td><strong>COUNTERINT</strong></td>
+        <td>تلاش‌های نفوذ، شناسایی واسطه</td>
+        <td>جریان</td>
+        <td>شبکه</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>خط لوله گردآوری</h3>
+
+  <div class="code-block">
+<span class="kw">Ingest</span> → <span class="kw">Normalize</span> → <span class="kw">Resolve</span> → <span class="kw">Fuse</span> → <span class="kw">Store</span> → <span class="kw">Index</span> → <span class="kw">Serve</span>
+  ↓          ↓            ↓          ↓        ↓         ↓          ↓
+Kafka    Schema      Active     Bayes    Temp      Vec+       API+
+Stream   Registry    Learning   Update   KG        Graph      WebSocket
+  </div>
+
+  <h3>مشخصات فنی L1</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">مؤلفه</th>
+        <th style="width:35%">فناوری</th>
+        <th>ظرفیت هدف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>صف پیام</td>
+        <td>Apache Kafka</td>
+        <td>۱M msg/s</td>
+      </tr>
+      <tr>
+        <td>ثبت طرح‌واره</td>
+        <td>Confluent Schema Registry</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>پردازش جریان</td>
+        <td>Kafka Streams + Flink</td>
+        <td>&lt; ۱۰۰ms latency</td>
+      </tr>
+      <tr>
+        <td>یادگیری فعال</td>
+        <td>Custom Active Learning</td>
+        <td>نمونه‌گیری هوشمند</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="small">
+    <strong>اصل جریان‌محوری:</strong> در L1، هیچ پردازش بچی وجود ندارد. همه داده‌ها به‌صورت جریان پردازش می‌شوند و «حالت» سامانه همواره نتیجه‌ای است که در آخرین لحظه به‌روز شده است. این اصل، تأخیر را به حداقل می‌رساند و امکان واکنش سریع به تغییرات میدان را فراهم می‌کند.
+  </p>
+</div>
+
+<!-- ═══════════════ CHAPTER 02 PAGE 2 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۲ — معماری کارکردی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۹ از ۲۴</span>
+  </div>
+
+  <h3>ماژول‌های L1</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M1</strong></td><td>S-Watch</td><td>رصد و هشدار زودهنگام تعیین‌ها</td></tr>
+      <tr><td><strong>M1-A</strong></td><td>رادار تعیین</td><td>پیش‌بینی تعیین‌های جدید OFAC/EU/UK</td></tr>
+      <tr><td><strong>M1-B</strong></td><td>رصد فشار سیاسی</td><td>پایش فشار کنگره، دولت، متحدان</td></tr>
+      <tr><td><strong>M1-C</strong></td><td>ردیاب انطباق کشور ثالث</td><td>رفتار بانک‌ها و شرکت‌های واسط</td></tr>
+      <tr><td><strong>M1-D</strong></td><td>رصد ناوگان</td><td>ردیابی AIS، ماهواره، سوابق بندری</td></tr>
+      <tr><td><strong>M1-E</strong></td><td>رصد کانال فروش</td><td>حجم، قیمت، مشتری، کشتی، مسیر</td></tr>
+      <tr><td><strong>M1-F</strong></td><td>ردیاب کسب فناوری</td><td>رکورد خرید، ثبت اختراع، داده تجاری</td></tr>
+      <tr><td><strong>M1-G</strong></td><td>رصد اهرم‌ها</td><td>گلوگاه‌های اقتصادی-جغرافیایی</td></tr>
+      <tr><td><strong>M1-H</strong></td><td>رصد کریپتو</td><td>کیف‌پول، صرافی، بلاکچین</td></tr>
+      <tr><td><strong>M1-I</strong></td><td>رصد استانداردها</td><td>FATF، سازمان ملل، تصمیمات</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۲.۲. لایه L2 — همجوشی (Fusion Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    همجوشی داده‌های چندمنبعی به یک <strong>تصویر عملیاتی مشترک (COP)</strong> — با استفاده از گراف دانش زمان‌مند، حل موجودیت احتمالی، و ادغام چندوجهی. L2 قلب تحلیلی سامانه است: آنچه L1 جمع‌آوری می‌کند، L2 به دانش ساختاریافته تبدیل می‌کند.
+  </p>
+
+  <h3>بردار حالت-موجودیت (Entity-State Vector)</h3>
+
+  <p>
+    هر موجودیت در سپهر-۶ یک بردار حالت احتمالی دارد که به‌صورت پیوسته به‌روز می‌شود. این بردار نه یک «رکورد»، که یک <strong>توزیع احتمالی از واقعیت</strong> است:
+  </p>
+
+  <div class="code-block">
+<span class="kw">Entity-State Vector</span> = {
+  identity:       هویت + احتمال
+  attributes:     P(attr_i | evidence)
+  relationships:  P(edge | evidence)
+  behavior:       P(action | history)
+  intent:         P(goal | all above)
+  exposure:       P(risk) در افق‌های زمانی
+  alternatives:   کانال‌های جایگزین
+  adversary_eye:  P(detected by adversary)
+  uncertainty:    ماتریس کوواریانس
+  evidence:       زنجیره شواهد کامل
+  timestamp:      زمان به‌روزرسانی
+}
+  </div>
+
+  <h3>گراف‌های دانش</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">گراف</th>
+        <th style="width:42%">محتوا</th>
+        <th>کاربرد</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Temporal KG</strong></td><td>همه موجودیت‌ها + روابط زمان‌مند</td><td>هسته</td></tr>
+      <tr><td><strong>گراف مالی</strong></td><td>بانک‌ها، تراکنش‌ها، ریل‌ها</td><td>تحلیل مالی</td></tr>
+      <tr><td><strong>گراف تجاری</strong></td><td>شرکت‌ها، محموله‌ها، واسطه‌ها</td><td>تحلیل تجاری</td></tr>
+      <tr><td><strong>گراف حمل‌ونقل</strong></td><td>کشتی‌ها، مسیرها، بنادر</td><td>ردیابی ناوگان</td></tr>
+      <tr><td><strong>گراف فناوری</strong></td><td>فناوری‌ها، مسیرهای کسب</td><td>تحلیل فناوری</td></tr>
+      <tr><td><strong>گراف منطقه‌ای</strong></td><td>کشورها، اتحادها، پروکسی‌ها</td><td>تحلیل ژئوپلیتیک</td></tr>
+      <tr><td><strong>گراف اهرم</strong></td><td>گلوگاه‌ها، وابستگی‌ها</td><td>تحلیل اهرم</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 02 PAGE 3 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۲ — معماری کارکردی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۰ از ۲۴</span>
+  </div>
+
+  <h3>تکنیک‌های همجوشی در لبه</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">تکنیک</th>
+        <th style="width:35%">پیاده‌سازی</th>
+        <th>کاربرد</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Temporal KG</strong></td>
+        <td>TGAT, TGN, RE-NET</td>
+        <td>تغییر روابط در زمان</td>
+      </tr>
+      <tr>
+        <td><strong>Probabilistic Entity Resolution</strong></td>
+        <td>Active Learning + Fellegi-Sunter + GNN</td>
+        <td>حل هویت با عدم‌قطعیت</td>
+      </tr>
+      <tr>
+        <td><strong>Multimodal Fusion</strong></td>
+        <td>CLIP-مانند برای داده اقتصادی</td>
+        <td>ادغام متن/تصویر/عدد</td>
+      </tr>
+      <tr>
+        <td><strong>Higher-Order Network</strong></td>
+        <td>Hypergraph NN, Simplex2Vec</td>
+        <td>گروه‌ساختارها</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>ماژول‌های L2</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M2</strong></td><td>S-Net</td><td>نگاشت شبکه اقتصادی-مالی</td></tr>
+      <tr><td><strong>M4</strong></td><td>S-Fusion</td><td>همجوشی اطلاعات</td></tr>
+      <tr><td><strong>M2-A</strong></td><td>ممیزی مواجهه</td><td>سنجش مواجهه هر نهاد ایرانی</td></tr>
+      <tr><td><strong>M2-B</strong></td><td>ردیاب تبادل</td><td>ترازنامه تبادل کالا</td></tr>
+      <tr><td><strong>M2-C</strong></td><td>ردیاب ریل</td><td>SPFS، CIPS، INSTEX، تسویه دوجانبه</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۲.۳. لایه L3 — تولید دانش (Knowledge Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    تبدیل داده به <strong>دانش راهبردی</strong> — نه فقط بازیابی، که تولید. L3 جایی است که سپهر-۶ از «ابزار» به «ماشین» تبدیل می‌شود: فرضیه می‌سازد، علت را کشف می‌کند، نظریه استخراج می‌کند، و الگوها را در کتابخانه زنده نگه می‌دارد.
+  </p>
+
+  <h3>چهار کارکرد بنیادین</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">کارکرد</th>
+        <th style="width:38%">مکانیسم</th>
+        <th>خروجی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hypothesis Generation</strong></td>
+        <td>Abduction + LLM + KG grounding</td>
+        <td>فرضیه‌های رتبه‌بندی‌شده</td>
+      </tr>
+      <tr>
+        <td><strong>Causal Discovery</strong></td>
+        <td>PC algorithm + FCI + Do-calculus</td>
+        <td>گراف علّی</td>
+      </tr>
+      <tr>
+        <td><strong>Theory Extraction</strong></td>
+        <td>Pattern mining + Invariants</td>
+        <td>نظریه از موارد مطالعاتی</td>
+      </tr>
+      <tr>
+        <td><strong>Pattern Library</strong></td>
+        <td>Online learning</td>
+        <td>کتابخانه الگوهای زنده</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>الگوریتم Hypothesis Generation</h3>
+
+  <div class="code-block">
+<span class="kw">Input:</span>  observation O (anomaly, pattern, question)
+<span class="kw">Output:</span> hypotheses H₁ ... Hₙ with priors
+
+<span class="kw">for each</span> observation O:
+    H_candidates = LLM.generate_hypotheses(O, KG_context)
+    <span class="kw">for</span> H <span class="kw">in</span> H_candidates:
+        evidence = KG.search(H)
+        prior = Bayesian_prior(H, historical_cases)
+        score = LLM.plausibility(H, evidence) × prior
+    <span class="kw">return</span> ranked_hypotheses
+  </div>
+
+  <div class="callout callout-success">
+    <div class="callout-title">لبه L3</div>
+    <p>در حالی که رقبا <strong>داده</strong> را بازیابی می‌کنند، سپهر-۶ <strong>دانش</strong> را تولید می‌کند. LLM در KG لنگر می‌اندازد — نه تولید آزاد، نه فقط بازیابی: <strong>استنتاج انفجاری با لنگر دانشی</strong>.</p>
+  </div>
+
+  <h3>ماژول‌های L3</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M3-A</strong></td><td>Hypothesis Generator</td><td>تولید فرضیه از مشاهدات</td></tr>
+      <tr><td><strong>M3-B</strong></td><td>Causal Engine</td><td>کشف روابط علّی</td></tr>
+      <tr><td><strong>M3-C</strong></td><td>Theory Extractor</td><td>استخراج نظریه از موارد</td></tr>
+      <tr><td><strong>M3-D</strong></td><td>Pattern Library</td><td>کتابخانه الگوهای زنده</td></tr>
+      <tr><td><strong>M3-E</strong></td><td>Adversary Mirror</td><td>مدل‌سازی دشمن از منظر ما</td></tr>
+      <tr><td><strong>M3-F</strong></td><td>Doctrine Extractor</td><td>استخراج دکترین دشمن</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 02 PAGE 4 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۲ — معماری کارکردی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۱ از ۲۴</span>
+  </div>
+
+  <h2>۲.۴. لایه L4 — پشتیبانی تصمیم (Decision Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    تولید <strong>گزینه‌های اقدام (COA)</strong> و ارزیابی آن‌ها با شش فیلتر MCDM. L4 جایی است که سپهر-۶ از «تحلیل» به «توصیه» می‌رسد: نه فقط می‌گوید «چه خبر است»، که می‌گوید «چه می‌توان کرد».
+  </p>
+
+  <h3>COA Generation — الگوریتم</h3>
+
+  <div class="code-block">
+<span class="kw">Input:</span>  situation S, objectives O, constraints C
+<span class="kw">Output:</span> COAs = {coa₁ ... coaₙ} with profiles
+
+<span class="kw">Mechanism:</span>
+  1. Decompose O → sub-objectives
+  2. Retrieve historical COAs (KG)
+  3. Generate novel COAs (LLM + constraint)
+  4. Score each COA:
+     - effectiveness (predicted)
+     - cost (resources, risk)
+     - legality (constraints)
+     - reversibility
+     - escalation risk
+  5. Rank and present
+  </div>
+
+  <h3>شش فیلتر MCDM</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:5%">#</th>
+        <th style="width:28%">فیلتر</th>
+        <th style="width:42%">معیار</th>
+        <th>وزن پیش‌فرض</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F1</strong></td>
+        <td>Legitimacy</td>
+        <td>مشروعیت حقوقی-بین‌المللی</td>
+        <td>۰.۱۵</td>
+      </tr>
+      <tr>
+        <td><strong>F2</strong></td>
+        <td>Cohesion</td>
+        <td>انسجام ائتلاف/اتحاد</td>
+        <td>۰.۱۵</td>
+      </tr>
+      <tr>
+        <td><strong>F3</strong></td>
+        <td>Escalation</td>
+        <td>ریسک تشدید</td>
+        <td>۰.۲۰</td>
+      </tr>
+      <tr>
+        <td><strong>F4</strong></td>
+        <td>Effectiveness</td>
+        <td>اثربخشی پیش‌بینی‌شده</td>
+        <td>۰.۲۵</td>
+      </tr>
+      <tr>
+        <td><strong>F5</strong></td>
+        <td>Attribution</td>
+        <td>قابلیت انتساب/انکار</td>
+        <td>۰.۱۰</td>
+      </tr>
+      <tr>
+        <td><strong>F6</strong></td>
+        <td>Reversibility</td>
+        <td>قابلیت بازگشت</td>
+        <td>۰.۱۵</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="small">
+    <strong>پیاده‌سازی:</strong> AHP، TOPSIS، ELECTRE، PROMETHEE — با وزن‌دهی adaptive. وزن‌ها از نتایج تصمیم‌های گذشته یاد می‌گیرند و به‌صورت پویا تنظیم می‌شوند.
+  </p>
+
+  <h3>شاخص برتری تصمیم (DSI)</h3>
+
+  <div class="callout callout-info">
+    <div class="callout-title">DSI — Decision Superiority Index</div>
+    <p><strong>DSI = (سرعت × کیفیت × سازگاری) / (اصطکاک × عدم‌قطعیت)</strong></p>
+    <ul class="styled" style="margin-top:8px">
+      <li><strong>Speed:</strong> کاهش latency چرخه OODA</li>
+      <li><strong>Quality:</strong> دقت پیش‌بینی</li>
+      <li><strong>Adaptation:</strong> سرعت یادگیری</li>
+      <li><strong>Friction:</strong> اصطکاک سازمانی</li>
+      <li><strong>Uncertainty:</strong> پراکندگی پیش‌بینی</li>
+    </ul>
+  </div>
+
+  <h3>ماژول‌های L4</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M5</strong></td><td>S-Counter</td><td>موتور طراحی ضدتحریم</td></tr>
+      <tr><td><strong>M7</strong></td><td>S-C2</td><td>کنسول فرماندهی</td></tr>
+      <tr><td><strong>M4-A</strong></td><td>COA Generator</td><td>تولید گزینه‌های اقدام</td></tr>
+      <tr><td><strong>M4-B</strong></td><td>MCDM Engine</td><td>فیلترهای شش‌گانه</td></tr>
+      <tr><td><strong>M4-C</strong></td><td>DSI Calculator</td><td>شاخص برتری تصمیم</td></tr>
+      <tr><td><strong>M4-D</strong></td><td>Explainability Engine</td><td>توضیح‌پذیری تصمیم</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۲.۵. لایه L5 — طرح‌ریزی (Planning Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    سناریوسازی، پسنگر، و طرح‌ریزی تحت عدم‌قطعیت عمیق (DMDU). L5 جایی است که سپهر-۶ «آینده‌ها را می‌بیند» — نه یک آینده، که مجموعه‌ای از آینده‌های ممکن را می‌بافد و استحکام طرح را در هر یک می‌آزماید.
+  </p>
+
+  <h3>سناریوسازی مولد</h3>
+
+  <div class="code-block">
+<span class="kw">Input:</span>  current state, drivers, uncertainties
+<span class="kw">Output:</span> scenario set with narrative + quantitative
+
+<span class="kw">Mechanism:</span>
+  1. Identify driving forces
+  2. Identify critical uncertainties (2-3 axes)
+  3. Generate scenarios at intersections
+  4. For each scenario: narrative + quantitative trajectory
+  5. Test robustness of current plan
+  </div>
+
+  <h3>DMDU — تصمیم‌گیری تحت عدم‌قطعیت عمیق</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">روش</th>
+        <th>کاربرد</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Info-Gap</strong></td><td>حداکثر انحراف از آستانه</td></tr>
+      <tr><td><strong>Min-Max Regret</strong></td><td>حداقل پشیمانی</td></tr>
+      <tr><td><strong>Robustness</strong></td><td>عملکرد در بدترین حالت</td></tr>
+      <tr><td><strong>Scenario Discovery</strong></td><td>الگوی شکست</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ماژول‌های L5</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M3</strong></td><td>S-Sim</td><td>شبیه‌ساز سناریو</td></tr>
+      <tr><td><strong>M5-A</strong></td><td>Scenario Generator</td><td>تولید سناریو</td></tr>
+      <tr><td><strong>M5-B</strong></td><td>Backcasting Engine</td><td>پسنگر</td></tr>
+      <tr><td><strong>M5-C</strong></td><td>Wild Card Generator</td><td>رویدادهای حدی</td></tr>
+      <tr><td><strong>M5-D</strong></td><td>Robustness Analyzer</td><td>تحلیل استحکام</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 02 PAGE 5 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۲ — معماری کارکردی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۲ از ۲۴</span>
+  </div>
+
+  <h2>۲.۶. لایه L6 — شبیه‌سازی (Simulation Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    شبیه‌سازی پیامدهای اقدامات در <strong>دوقلوی دیجیتال اقتصاد</strong> — قبل از اجرای واقعی. L6 جایی است که سپهر-۶ «قبل از جنگ، می‌جنگد» — هر سناریو، هر COA، هر تحریم، در دوقلوی دیجیتال می‌آزماید.
+  </p>
+
+  <h3>دوقلوی دیجیتال — معماری</h3>
+
+  <div class="code-block">
+[Real Economy] ──sensors──→ [Twin State] ──simulation──→ [Intervention]
+       ↑                                                       │
+       │                                                       ↓
+       └────────────── [Reality Feedback] ←── [Predicted Effect] ──┘
+  </div>
+
+  <h3>مؤلفه‌های دوقلوی دیجیتال</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">مؤلفه</th>
+        <th style="width:36%">تکنیک</th>
+        <th>مقیاس</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Agent Layer</strong></td>
+        <td>Agent-Based Model</td>
+        <td>۱۰⁶–۱۰⁸ عامل</td>
+      </tr>
+      <tr>
+        <td><strong>Macro Layer</strong></td>
+        <td>System Dynamics</td>
+        <td>۱۰۰–۱۰۰۰ متغیر</td>
+      </tr>
+      <tr>
+        <td><strong>Network Layer</strong></td>
+        <td>GNN</td>
+        <td>۱۰⁵–۱۰⁷ گره</td>
+      </tr>
+      <tr>
+        <td><strong>Game Layer</strong></td>
+        <td>Game-Theoretic</td>
+        <td>۱۰–۱۰۰ بازیگر</td>
+      </tr>
+      <tr>
+        <td><strong>Causal Layer</strong></td>
+        <td>SCM</td>
+        <td>همه</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Mean-Field Games</h3>
+
+  <div class="code-block">
+∂ρ/∂t + ∇·(ρ · v(ρ, t)) = 0    <span class="cm">(continuity)</span>
+H(x, ∇u, ρ) = 0                 <span class="cm">(Hamilton-Jacobi-Bellman)</span>
+  </div>
+
+  <p class="small">
+    کاربرد: تحریم به‌عنوان مداخله mean-field. وقتی بازیگران پیوسته‌اند (میلیون‌ها بنگاه، فرد)، بازی mean-field می‌شود و PDE جایگزین میلیون‌ها عامل — محاسبه‌پذیر و تحلیلی.
+  </p>
+
+  <h3>Multi-Agent Reinforcement Learning (MARL)</h3>
+
+  <div class="code-block">
+<span class="kw">Agents</span> = {us, adversary, allies, neutral}
+<span class="kw">State</span> = full domain state
+<span class="kw">Action</span> = sanctions, evasion, counter-sanctions
+<span class="kw">Reward</span> = strategic objective
+  </div>
+
+  <p class="small">
+    پیاده‌سازی: PPO، MADDPG، QMIX — با self-play. سیستم راهبرد می‌آموزد از خودش بازی کردن — AlphaZero-مانند اما برای تحریم.
+  </p>
+
+  <h3>ماژول‌های L6</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M6-A</strong></td><td>Digital Twin</td><td>دوقلوی دیجیتال اقتصاد</td></tr>
+      <tr><td><strong>M6-B</strong></td><td>Impact Simulator</td><td>شبیه‌ساز اثر تحریم</td></tr>
+      <tr><td><strong>M6-C</strong></td><td>Counterfactual Engine</td><td>موتور ضدواقع</td></tr>
+      <tr><td><strong>M6-D</strong></td><td>Mean-Field Engine</td><td>بازی‌های mean-field</td></tr>
+      <tr><td><strong>M6-E</strong></td><td>MARL Engine</td><td>یادگیری تقویتی چندعاملی</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۲.۷. لایه L7 — فرماندهی و کنترل (C2 Edge)</h2>
+
+  <h3>مأموریت</h3>
+  <p>
+    فرماندهی موزائیکی (Mosaic C2) — نه سلسله‌مراتبی، نه شبکه‌ای محض. سلول‌های تصمیم مستقل با intent واحد، authority در لبه، fabric مشترک، self-healing، و second-order modeling.
+  </p>
+
+  <h3>معماری Mosaic C2</h3>
+
+  <div class="diagram">
+    <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gC2Cell" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0ea5e9"/>
+          <stop offset="100%" stop-color="#6366f1"/>
+        </linearGradient>
+        <linearGradient id="gC2Fabric" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#475569"/>
+          <stop offset="100%" stop-color="#64748b"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Intent -->
+      <rect x="100" y="10" width="360" height="34" rx="6" fill="#1e293b"/>
+      <text x="280" y="32" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="Vazirmatn">INTENT — فرمان واحد</text>
+
+      <!-- Fabric -->
+      <rect x="20" y="60" width="520" height="40" rx="6" fill="url(#gC2Fabric)" opacity="0.9"/>
+      <text x="280" y="78" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">COMMON DATA FABRIC</text>
+      <text x="280" y="92" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="Vazirmatn">Entity-State · KG · COA Library · Mirror</text>
+
+      <!-- 14 cells in 3 rows -->
+      <!-- Row 1: C1-C5 -->
+      <g>
+        <rect x="30" y="120" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="75" y="142" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C1</text>
+        <text x="75" y="158" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">مالی-بانکی</text>
+      </g>
+      <g>
+        <rect x="125" y="120" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="170" y="142" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C2</text>
+        <text x="170" y="158" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">انرژی</text>
+      </g>
+      <g>
+        <rect x="220" y="120" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="265" y="142" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C3</text>
+        <text x="265" y="158" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">حمل‌ونقل</text>
+      </g>
+      <g>
+        <rect x="315" y="120" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="360" y="142" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C4</text>
+        <text x="360" y="158" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">واسطه‌ها</text>
+      </g>
+      <g>
+        <rect x="410" y="120" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="455" y="142" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C5</text>
+        <text x="455" y="158" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">تبادل کالا</text>
+      </g>
+
+      <!-- Row 2: C6-C10 -->
+      <g>
+        <rect x="30" y="186" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="75" y="208" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C6</text>
+        <text x="75" y="224" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">کریپتو</text>
+      </g>
+      <g>
+        <rect x="125" y="186" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="170" y="208" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C7</text>
+        <text x="170" y="224" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">حقوقی</text>
+      </g>
+      <g>
+        <rect x="220" y="186" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="265" y="208" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C8</text>
+        <text x="265" y="224" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">روایت</text>
+      </g>
+      <g>
+        <rect x="315" y="186" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="360" y="208" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C9</text>
+        <text x="360" y="224" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">اهرم دیپلماتیک</text>
+      </g>
+      <g>
+        <rect x="410" y="186" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="455" y="208" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C10</text>
+        <text x="455" y="224" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">اتحاد منطقه‌ای</text>
+      </g>
+
+      <!-- Row 3: C11-C14 -->
+      <g>
+        <rect x="30" y="252" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="75" y="274" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C11</text>
+        <text x="75" y="290" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">فناوری</text>
+      </g>
+      <g>
+        <rect x="125" y="252" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="170" y="274" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C12</text>
+        <text x="170" y="290" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">پاسخ نامتقارن</text>
+      </g>
+      <g>
+        <rect x="220" y="252" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="265" y="274" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C13</text>
+        <text x="265" y="290" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">ضدجاسوسی</text>
+      </g>
+      <g>
+        <rect x="315" y="252" width="90" height="56" rx="6" fill="url(#gC2Cell)" opacity="0.85"/>
+        <text x="360" y="274" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Vazirmatn">C14</text>
+        <text x="360" y="290" text-anchor="middle" fill="#e0f2fe" font-size="8" font-family="Vazirmatn">طرح‌ریزی بازسازی</text>
+      </g>
+
+      <!-- Arrows from fabric to cells -->
+      <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" fill="none" opacity="0.6">
+        <line x1="75" y1="100" x2="75" y2="120"/>
+        <line x1="170" y1="100" x2="170" y2="120"/>
+        <line x1="265" y1="100" x2="265" y2="120"/>
+        <line x1="360" y1="100" x2="360" y2="120"/>
+        <line x1="455" y1="100" x2="455" y2="120"/>
+      </g>
+
+      <!-- Bottom label -->
+      <text x="280" y="330" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">۴ سلول در ردیف سوم · ۱۴ سلول در مجموع</text>
+    </svg>
+    <div class="diagram-caption">شکل ۲ — معماری Mosaic C2 با ۱۴ سلول</div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAPTER 02 PAGE 6 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۲ — معماری کارکردی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۳ از ۲۴</span>
+  </div>
+
+  <h3>سلول‌های Mosaic C2</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">#</th>
+        <th style="width:24%">سلول</th>
+        <th style="width:40%">مأموریت</th>
+        <th>اختیار</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>C1</strong></td><td>مالی-بانکی</td><td>ریل‌های جایگزین، تسویه، SPFS، CIPS</td><td>کامل بر اتصالات</td></tr>
+      <tr><td><strong>C2</strong></td><td>انرژی</td><td>فروش نفت، مسیر، قیمت‌گذاری</td><td>کامل بر مسیریابی</td></tr>
+      <tr><td><strong>C3</strong></td><td>حمل‌ونقل</td><td>ناوگان، مسیر، بیمه، AIS</td><td>کامل بر عملیات</td></tr>
+      <tr><td><strong>C4</strong></td><td>واسطه‌ها</td><td>مدیریت واسطه‌های تجاری</td><td>کامل بر روابط</td></tr>
+      <tr><td><strong>C5</strong></td><td>تبادل کالا</td><td>شبکه‌های تبادل، ترازنامه</td><td>کامل بر عملیات</td></tr>
+      <tr><td><strong>C6</strong></td><td>کریپتو</td><td>دارایی‌های دیجیتال، کیف‌پول</td><td>کامل بر عملیات</td></tr>
+      <tr><td><strong>C7</strong></td><td>حقوقی</td><td>اقدامات حقوقی، ICJ، قانون مسدودسازی</td><td>کامل بر طراحی</td></tr>
+      <tr><td><strong>C8</strong></td><td>روایت</td><td>عملیات روایی، رسانه، افکار عمومی</td><td>کامل بر عملیات</td></tr>
+      <tr><td><strong>C9</strong></td><td>اهرم دیپلماتیک</td><td>گلوگاه‌های دیپلماتیک، هرمز</td><td>کامل بر سیگنالینگ</td></tr>
+      <tr><td><strong>C10</strong></td><td>اتحاد منطقه‌ای</td><td>هماهنگی منطقه‌ای، پروکسی‌ها</td><td>کامل بر اتحادها</td></tr>
+      <tr><td><strong>C11</strong></td><td>فناوری</td><td>کسب فناوری، مهندسی معکوس</td><td>کامل بر کسب</td></tr>
+      <tr><td><strong>C12</strong></td><td>پاسخ نامتقارن</td><td>پاسخ‌های نامتقارن، تحمیل هزینه</td><td>کامل بر طراحی</td></tr>
+      <tr><td><strong>C13</strong></td><td>ضدجاسوسی</td><td>حفاظت شبکه، تشخیص نفوذ</td><td>کامل بر عملیات</td></tr>
+      <tr><td><strong>C14</strong></td><td>طرح‌ریزی بازسازی</td><td>طرح‌ریزی پس از شوک</td><td>کامل بر طرح‌ریزی</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Kill Web — وب کشتار سه‌گانه</h3>
+
+  <div class="code-block">
+<span class="cm">Kill Chain (linear):</span>
+  Find → Fix → Track → Target → Engage → Assess
+
+<span class="cm">Kill Web (networked):</span>
+  ┌─[Sensors]──┐
+  │  L1, L2    │
+  └─────┬──────┘
+        ↓
+  ┌─[Fusion]───┐
+  │    L2      │
+  └─────┬──────┘
+        ↓
+  ┌─[Decision]─┐
+  │  L3, L4, L7│
+  └─────┬──────┘
+        ↓
+  ┌─[Effects]──┐
+  │  L4, L5, L7│
+  └─────┬──────┘
+        ↓
+  ┌─[Assessment]┐
+  │    L3      │
+  └─────┬──────┘
+        └───→ Back to Sensors (continuous)
+  </div>
+
+  <h3>مدل‌سازی مرتبه دوم (Second-Order Modeling)</h3>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">چرا مرتبه دوم مهم است؟</div>
+    <p>دشمن مشاهده‌های ما را مشاهده می‌کند. این یک مسئله cybernetics مرتبه دوم است (Foerster). سپهر-۶ باید <strong>مدل دشمن از خودمان</strong> را هم مدل کند:</p>
+    <ul class="styled" style="margin-top:8px">
+      <li><strong>Layer 0:</strong> Reality — وضعیت واقعی</li>
+      <li><strong>Layer 1:</strong> Our model of adversary — ما دشمن را مدل می‌کنیم</li>
+      <li><strong>Layer 2:</strong> Adversary's model of us — دشمن ما را مدل می‌کند</li>
+      <li><strong>Layer 3:</strong> Our model of adversary's model of us — ما مدل دشمن از خودمان را مدل می‌کنیم</li>
+    </ul>
+  </div>
+
+  <h3>ماژول‌های L7</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">شناسه</th>
+        <th style="width:28%">ماژول</th>
+        <th>مأموریت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M9</strong></td><td>S-Red</td><td>سلول سرخ</td></tr>
+      <tr><td><strong>M7-A</strong></td><td>Mosaic C2 Engine</td><td>موتور C2 موزائیکی</td></tr>
+      <tr><td><strong>M7-B</strong></td><td>Doctrine Runtime</td><td>اجرای دکترین</td></tr>
+      <tr><td><strong>M7-C</strong></td><td>Second-Order Engine</td><td>مدل‌سازی مرتبه دوم</td></tr>
+      <tr><td><strong>M7-D</strong></td><td>Kill Web Engine</td><td>وب کشتار سه‌گانه</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 03 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۳ — معماری داده</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۴ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۳</span>معماری داده</h1>
+
+  <p class="lead">
+    داده، سوخت سپهر-۶ است. این فصل، مدل داده هسته، اسکیمای بردار حالت-موجودیت، ذخیره‌سازی، خط لوله، و حاکمیت داده را تشریح می‌کند.
+  </p>
+
+  <h2>۳.۱. مدل داده هسته</h2>
+
+  <div class="code-block">
+<span class="kw">Entity:</span>        {id, type, name, aliases, country, sector, risk_score}
+<span class="kw">Relationship:</span>  {source, target, type, weight, timestamp, confidence}
+<span class="kw">Event:</span>         {id, type, actors[], timestamp, severity, sources[]}
+<span class="kw">Signal:</span>        {id, source, content, embedding, entity_links[]}
+<span class="kw">Scenario:</span>      {id, params, predictions[], confidence, timestamp}
+<span class="kw">Action:</span>        {id, type, target, expected_effect, status, owner}
+<span class="kw">Evidence:</span>      {id, claim, source, timestamp, confidence}
+  </div>
+
+  <h2>۳.۲. اسکیمای بردار حالت-موجودیت</h2>
+
+  <div class="code-block">
+{
+  <span class="st">"entity_id"</span>: <span class="st">"string"</span>,
+  <span class="st">"entity_type"</span>: <span class="st">"enum"</span>,
+  <span class="st">"identity"</span>: {
+    <span class="st">"prob"</span>: 0.95,
+    <span class="st">"aliases"</span>: [...],
+    <span class="st">"sources"</span>: [...]
+  },
+  <span class="st">"attributes"</span>: {
+    <span class="st">"attr_name"</span>: { <span class="st">"value"</span>: <span class="st">"x"</span>, <span class="st">"prob"</span>: 0.8, <span class="st">"evidence"</span>: [] }
+  },
+  <span class="st">"exposure"</span>: {
+    <span class="st">"30d"</span>: 0.3,
+    <span class="st">"90d"</span>: 0.5,
+    <span class="st">"180d"</span>: 0.7
+  },
+  <span class="st">"uncertainty"</span>: {
+    <span class="st">"covariance_matrix"</span>: <span class="st">"..."</span>,
+    <span class="st">"entropy"</span>: 2.4
+  },
+  <span class="st">"evidence"</span>: [
+    { <span class="st">"claim"</span>: <span class="st">"..."</span>, <span class="st">"source"</span>: <span class="st">"..."</span>, <span class="st">"confidence"</span>: 0.9 }
+  ],
+  <span class="st">"last_updated"</span>: <span class="st">"ISO-8601"</span>
+}
+  </div>
+
+  <h2>۳.۳. ذخیره‌سازی</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">نوع داده</th>
+        <th style="width:32%">فناوری</th>
+        <th>مقیاس هدف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>گراف</td><td>Neo4j</td><td>۱۰⁷ گره، ۱۰⁸ یال</td></tr>
+      <tr><td>سری زمانی</td><td>TimescaleDB</td><td>۱۰¹⁰ نقطه</td></tr>
+      <tr><td>جستجوی متن</td><td>Elasticsearch</td><td>۱۰⁹ سند</td></tr>
+      <tr><td>برداری</td><td>Milvus / Pinecone</td><td>۱۰⁸ بردار</td></tr>
+      <tr><td>شیء</td><td>MinIO</td><td>PB</td></tr>
+      <tr><td>جریان</td><td>Kafka</td><td>۱M msg/s</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۳.۴. خط لوله داده</h2>
+
+  <div class="code-block">
+<span class="kw">Ingest</span> → <span class="kw">Clean</span> → <span class="kw">Normalize</span> → <span class="kw">Entity Resolution</span> →
+<span class="kw">Enrich</span> → <span class="kw">Store</span> → <span class="kw">Index</span> → <span class="kw">Serve</span>
+  </div>
+
+  <h3>کیفیت داده</h3>
+  <ul class="styled">
+    <li><strong>Great Expectations</strong> برای هر مرحله — اعتبارسنجی خودکار</li>
+    <li><strong>OpenLineage</strong> — ردیابی کامل منشأ داده</li>
+    <li><strong>DVC</strong> — نسخه‌بندی داده و مدل</li>
+  </ul>
+
+  <h2>۳.۵. حاکمیت داده</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">مؤلفه</th>
+        <th style="width:32%">فناوری</th>
+        <th>کاربرد</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Data Catalog</td><td>DataHub</td><td>کشف و مستندسازی</td></tr>
+      <tr><td>Data Contracts</td><td>Custom</td><td>توافق بین ماژول‌ها</td></tr>
+      <tr><td>Retention Policy</td><td>Automated</td><td>حذف خودکار</td></tr>
+      <tr><td>Version Control</td><td>DVC + Git</td><td>نسخه‌بندی</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 04 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۴ — معماری فنی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۶ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۴</span>معماری فنی</h1>
+
+  <p class="lead">
+    این فصل، پشته فناوری، معماری میکروسرویس، مدل‌های هوش مصنوعی، مقیاس‌پذیری، و مدل‌های استقرار را تشریح می‌کند.
+  </p>
+
+  <h2>۴.۱. پشته فناوری</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">لایه</th>
+        <th style="width:32%">ابزار اصلی</th>
+        <th>جایگزین</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Graph DB</td><td>Neo4j</td><td>ArangoDB</td></tr>
+      <tr><td>Time-series</td><td>TimescaleDB</td><td>InfluxDB</td></tr>
+      <tr><td>Search</td><td>Elasticsearch</td><td>OpenSearch</td></tr>
+      <tr><td>Vector DB</td><td>Milvus</td><td>Pinecone</td></tr>
+      <tr><td>Object Storage</td><td>MinIO</td><td>Ceph</td></tr>
+      <tr><td>Streaming</td><td>Kafka</td><td>RabbitMQ</td></tr>
+      <tr><td>Batch</td><td>Spark</td><td>Polars</td></tr>
+      <tr><td>Orchestration</td><td>Airflow</td><td>Prefect</td></tr>
+      <tr><td>ML</td><td>PyTorch + scikit-learn</td><td>TensorFlow</td></tr>
+      <tr><td>ABM</td><td>Mesa</td><td>NetLogo</td></tr>
+      <tr><td>API</td><td>FastAPI</td><td>Django REST</td></tr>
+      <tr><td>Frontend</td><td>React + TypeScript</td><td>Vue</td></tr>
+      <tr><td>Viz</td><td>Cytoscape + Plotly</td><td>Gephi</td></tr>
+      <tr><td>Deploy</td><td>Docker + K8s</td><td>Podman</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۴.۲. معماری میکروسرویس</h2>
+
+  <div class="code-block">
+┌─────────────────────────────────────────────┐
+│  L7: Presentation (UI/UX)                    │
+│  React + D3.js + Cytoscape + Mapbox         │
+├─────────────────────────────────────────────┤
+│  L6: API Gateway                             │
+│  FastAPI + GraphQL + OAuth2 + RBAC          │
+├─────────────────────────────────────────────┤
+│  L5: Application Services                    │
+│  Microservices (Docker + Kubernetes)         │
+├─────────────────────────────────────────────┤
+│  L4: Intelligence & ML                       │
+│  PyTorch + XGBoost + LangChain + Ray         │
+├─────────────────────────────────────────────┤
+│  L3: Processing                              │
+│  Kafka + Spark + Airflow                     │
+├─────────────────────────────────────────────┤
+│  L2: Storage                                 │
+│  Neo4j + TimescaleDB + MinIO + Elasticsearch│
+├─────────────────────────────────────────────┤
+│  L1: Ingestion                               │
+│  Scrapy + Playwright + APIs + RSS + FTP     │
+└─────────────────────────────────────────────┘
+  </div>
+
+  <h2>۴.۳. مدل‌های هوش مصنوعی</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">لایه</th>
+        <th style="width:40%">مدل</th>
+        <th>کاربرد</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>L7: Foundation</strong></td>
+        <td>LLM + Multimodal</td>
+        <td>RAG روی KG، fine-tune</td>
+      </tr>
+      <tr>
+        <td><strong>L6: GNN</strong></td>
+        <td>Link Prediction، Node Classification</td>
+        <td>تحلیل شبکه</td>
+      </tr>
+      <tr>
+        <td><strong>L5: Causal</strong></td>
+        <td>Do-Calculus، PC Algorithm</td>
+        <td>اثر علّی</td>
+      </tr>
+      <tr>
+        <td><strong>L4: RL</strong></td>
+        <td>PPO، DQN، MADDPG</td>
+        <td>بازی‌های راهبردی</td>
+      </tr>
+      <tr>
+        <td><strong>L3: Time-Series</strong></td>
+        <td>Informer، TFT</td>
+        <td>پیش‌بینی</td>
+      </tr>
+      <tr>
+        <td><strong>L2: Ensemble</strong></td>
+        <td>XGBoost + RF + Neural</td>
+        <td>طبقه‌بندی</td>
+      </tr>
+      <tr>
+        <td><strong>L1: Federated</strong></td>
+        <td>FL</td>
+        <td>بین نودها</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>۴.۴. مقیاس‌پذیری</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">بُعد</th>
+        <th style="width:30%">هدف</th>
+        <th>روش</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Throughput</td><td>۱M msg/s</td><td>Kafka partitioning</td></tr>
+      <tr><td>Latency (streaming)</td><td>&lt; ۱۰۰ms</td><td>Flink</td></tr>
+      <tr><td>Graph Scale</td><td>۱۰⁷ گره</td><td>Neo4j clustering</td></tr>
+      <tr><td>Storage</td><td>PB</td><td>MinIO distributed</td></tr>
+      <tr><td>Query</td><td>&lt; ۱s</td><td>Index optimization</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۴.۵. مدل‌های استقرار</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">حالت</th>
+        <th style="width:40%">توضیح</th>
+        <th>کاربرد</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Full</strong></td><td>تمام قابلیت‌ها، تمام داده</td><td>مرکز اصلی</td></tr>
+      <tr><td><strong>Forward</strong></td><td>قابلیت‌های محدود</td><td>مراکز منطقه‌ای</td></tr>
+      <tr><td><strong>Edge</strong></td><td>قابلیت‌های بحرانی</td><td>سلول‌های عملیاتی</td></tr>
+      <tr><td><strong>Air-Gap</strong></td><td>ایزوله کامل</td><td>داده‌های حساس</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 05 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۵ — معماری امنیت</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۸ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۵</span>معماری امنیت</h1>
+
+  <p class="lead">
+    امنیت در سپهر-۶ نه یک لایه افزودنی، که یک بُعد بنیادین است. این فصل، Zero Trust، MLS، کنترل‌های امنیتی، OPSEC، و انطباق اخلاقی را تشریح می‌کند.
+  </p>
+
+  <h2>۵.۱. Zero Trust Architecture</h2>
+
+  <div class="code-block">
+┌─────────────────────────────────────────────┐
+│   POLICY ENGINE (PDP)                        │
+│   ─ ABAC + RBAC + Risk-Based                 │
+├─────────────────────────────────────────────┤
+│   IDENTITY PROVIDER (IdP)                    │
+│   ─ MFA + FIDO2 + Behavioral Biometrics     │
+├─────────────────────────────────────────────┤
+│   POLICY ENFORCEMENT POINTS (PEP)           │
+│   ─ mTLS + Service Mesh + API Gateway       │
+├─────────────────────────────────────────────┤
+│   MICRO-SEGMENTATION                        │
+│   ─ Per-service Network Policies            │
+├─────────────────────────────────────────────┤
+│   CONTINUOUS VERIFICATION                   │
+│   ─ Posture + Anomaly + Threat Intel        │
+└─────────────────────────────────────────────┘
+  </div>
+
+  <h2>۵.۲. Multi-Level Security (MLS)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%">سطح</th>
+        <th style="width:32%">داده</th>
+        <th style="width:24%">دسترسی</th>
+        <th>CDS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Open</strong></td><td>OSINT، اخبار</td><td>همه</td><td>—</td></tr>
+      <tr><td><strong>Protected</strong></td><td>تحلیل‌های عمومی</td><td>تحلیلگران</td><td>Guard</td></tr>
+      <tr><td><strong>Sensitive</strong></td><td>FININT، HUMINT</td><td>تیم تحلیل</td><td>Data Diode</td></tr>
+      <tr><td><strong>Critical</strong></td><td>منابع HUMINT، Attribution</td><td>C2 ارشد</td><td>Air-gap</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۵.۳. کنترل‌های امنیتی</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">لایه</th>
+        <th>کنترل</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Physical</strong></td><td>SCIF، Faraday Cage، Biometric Access</td></tr>
+      <tr><td><strong>Network</strong></td><td>Air-gap، Data Diode، Zero Trust</td></tr>
+      <tr><td><strong>Application</strong></td><td>SAST/DAST، SBOM، Supply Chain Security</td></tr>
+      <tr><td><strong>Data</strong></td><td>Encryption at Rest/Transit، KMS/HSM، Tokenization</td></tr>
+      <tr><td><strong>Identity</strong></td><td>MFA + FIDO2، PAM، Least Privilege</td></tr>
+      <tr><td><strong>Monitoring</strong></td><td>SIEM + SOAR + UEBA + Threat Hunting</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۵.۴. OPSEC و Counter-Intelligence</h2>
+
+  <ul class="styled">
+    <li><strong>OPSEC:</strong> هر سیگنال سامانه می‌تواند به دشمن داده بدهد.</li>
+    <li><strong>Deception:</strong> داده‌های فریبنده در لایه‌های مجاز.</li>
+    <li><strong>CI:</strong> مانیتورینگ نفوذ داخلی.</li>
+    <li><strong>Attribution:</strong> قابلیت انتساب یا انکار عملیات.</li>
+  </ul>
+
+  <h2>۵.۵. انطباق و اخلاق</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32%">اصل</th>
+        <th>تجلی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>GDPR + قوانین ملی</td><td>برای داده‌های شخصی</td></tr>
+      <tr><td>Explainability</td><td>اجباری برای توصیه‌های AI</td></tr>
+      <tr><td>Human-on-the-loop</td><td>همه تصمیمات</td></tr>
+      <tr><td>Audit Trail</td><td>کامل</td></tr>
+      <tr><td>Red Lines</td><td>از پیش تعریف‌شده</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 06 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۶ — چارچوب قواعد و دکترین</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۱۹ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۶</span>چارچوب قواعد و دکترین</h1>
+
+  <p class="lead">
+    دکترین در سپهر-۶ نه یک سند، که یک <strong>کد اجرایی</strong> است. این فصل، Doctrine-as-Code، ساختار قواعد، موتور اجرا، و خطوط قرمز را تشریح می‌کند.
+  </p>
+
+  <h2>۶.۱. Doctrine-as-Code</h2>
+
+  <div class="code-block">
+<span class="kw">@doctrine</span>(<span class="st">"escalation_ladder"</span>)
+<span class="kw">def</span> escalation_decision(ctx):
+    <span class="kw">if</span> ctx.level &gt; 5 <span class="kw">and</span> ctx.alliance_cohesion &lt; 0.7:
+        <span class="kw">return</span> <span class="st">"hold"</span>
+    <span class="kw">if</span> ctx.predicted_effect &gt; 0.8 <span class="kw">and</span> ctx.legality_ok:
+        <span class="kw">return</span> <span class="st">"escalate"</span>
+    <span class="kw">if</span> ctx.reversibility_ok:
+        <span class="kw">return</span> <span class="st">"probe"</span>
+    <span class="kw">return</span> <span class="st">"wait"</span>
+
+<span class="kw">@doctrine</span>(<span class="st">"resilience_principle"</span>)
+<span class="kw">def</span> resilience_decision(ctx):
+    <span class="kw">if</span> ctx.exposure &gt; 0.7 <span class="kw">and</span> ctx.alternatives &lt; 2:
+        <span class="kw">return</span> <span class="st">"activate_alternatives"</span>
+    <span class="kw">if</span> ctx.severity &gt; 5 <span class="kw">and</span> ctx.domestic_capacity &gt; 0.5:
+        <span class="kw">return</span> <span class="st">"domestic_scaling"</span>
+    <span class="kw">return</span> <span class="st">"wait_observe"</span>
+
+<span class="kw">@doctrine</span>(<span class="st">"asymmetric_deterrence"</span>)
+<span class="kw">def</span> deterrence_decision(ctx):
+    <span class="kw">if</span> ctx.pressure &gt; 7:
+        <span class="kw">if</span> ctx.leverage_available:
+            <span class="kw">return</span> <span class="st">"signal_leverage"</span>
+        <span class="kw">else</span>:
+            <span class="kw">return</span> <span class="st">"asymmetric_response"</span>
+    <span class="kw">return</span> <span class="st">"hold"</span>
+  </div>
+
+  <h2>۶.۲. ساختار قواعد</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">نوع قاعده</th>
+        <th style="width:38%">کاربرد</th>
+        <th>مثال</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Constraint</strong></td><td>محدودیت سخت</td><td>«هرگز X نکن»</td></tr>
+      <tr><td><strong>Heuristic</strong></td><td>قاعده سرانگشتی</td><td>«اگر Y آنگاه Z»</td></tr>
+      <tr><td><strong>Policy</strong></td><td>سیاست</td><td>«در سناریوی A، B را ترجیح بده»</td></tr>
+      <tr><td><strong>Principle</strong></td><td>اصل</td><td>«حاکمیت مقدم است»</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۶.۳. موتور اجرای دکترین</h2>
+
+  <div class="code-block">
+<span class="kw">Context</span> (از L1-L6)
+    ↓
+<span class="kw">Rule Matching</span> (کدام قواعد اعمال می‌شود؟)
+    ↓
+<span class="kw">Conflict Resolution</span> (اگر تعارض، چه؟)
+    ↓
+<span class="kw">Action Recommendation</span> (COA پیشنهادی)
+    ↓
+<span class="kw">Justification</span> (توضیح: کدام قواعد، چرا)
+  </div>
+
+  <h2>۶.۴. خطوط قرمز (Red Lines)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">خط قرمز</th>
+        <th style="width:28%">نوع</th>
+        <th>اعمال</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>تناسب پاسخ</td><td>Proportionality</td><td>همه COAها</td></tr>
+      <tr><td>برگشت‌پذیری</td><td>Reversibility</td><td>همه COAها</td></tr>
+      <tr><td>حفاظت غیرنظامیان</td><td>Civilian Protection</td><td>همه COAها</td></tr>
+      <tr><td>مشروعیت</td><td>Legitimacy</td><td>همه COAها</td></tr>
+      <tr><td>شفافیت داخلی</td><td>Internal Transparency</td><td>همه تصمیمات</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 07 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۷ — استقرار و عملیات</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۲۰ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۷</span>استقرار و عملیات</h1>
+
+  <p class="lead">
+    این فصل، چرخه‌های عملیاتی، مدل تصمیم، SLA، و پشتیبانی را تشریح می‌کند — آنچه سپهر-۶ را از یک سامانه «نظری» به یک «ماشین عملیاتی» تبدیل می‌کند.
+  </p>
+
+  <h2>۷.۱. چرخه روزانه</h2>
+
+  <div class="code-block">
+<span class="st">۰۶:۰۰</span> — رصد شبانه (تعیین‌های جدید، سیگنال‌ها)
+<span class="st">۰۸:۰۰</span> — جلسه سلول‌ها (آینه دشمن، تهدیدها)
+<span class="st">۱۰:۰۰</span> — به‌روزرسانی COA (گزینه‌های جدید)
+<span class="st">۱۲:۰۰</span> — جلسه فرماندهی (تصمیم‌ها)
+<span class="st">۱۴:۰۰</span> — اجرا (سلول‌های عملیاتی)
+<span class="st">۱۶:۰۰</span> — پایش (اثر اقدامات)
+<span class="st">۱۸:۰۰</span> — بازخورد (یادگیری)
+<span class="st">۲۰:۰۰</span> — گزارش (خلاصه روزانه)
+  </div>
+
+  <h2>۷.۲. چرخه هفتگی</h2>
+
+  <ul class="styled">
+    <li>مرور سناریوها</li>
+    <li>به‌روزرسانی آینه دشمن</li>
+    <li>بازبینی COAها</li>
+    <li>جلسه مشترک سلول‌ها</li>
+  </ul>
+
+  <h2>۷.۳. چرخه ماهانه</h2>
+
+  <ul class="styled">
+    <li>به‌روزرسانی دوقلوی دیجیتال</li>
+    <li>بازبینی دکترین</li>
+    <li>Red Team (شبیه‌سازی دشمن)</li>
+    <li>گزارش راهبردی</li>
+  </ul>
+
+  <h2>۷.۴. مدل تصمیم</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">سطح</th>
+        <th style="width:42%">مرجع تصمیم</th>
+        <th>ویژگی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>تاکتیکی</strong></td>
+        <td>سلول در لبه</td>
+        <td>در چارچوب intent، ثبت خودکار</td>
+      </tr>
+      <tr>
+        <td><strong>عملیاتی</strong></td>
+        <td>هماهنگی بین سلول‌ها</td>
+        <td>از طریق fabric مشترک</td>
+      </tr>
+      <tr>
+        <td><strong>راهبردی</strong></td>
+        <td>فرماندهی مرکزی</td>
+        <td>با مشورت سلول‌ها، بر اساس آینه دشمن</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>۷.۵. SLA</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">مؤلفه</th>
+        <th>SLA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Uptime</td><td>۹۹.۹٪</td></tr>
+      <tr><td>Latency (L1-L2)</td><td>&lt; ۱۰۰ms</td></tr>
+      <tr><td>Latency (L4)</td><td>&lt; ۵ دقیقه</td></tr>
+      <tr><td>Alert delivery</td><td>&lt; ۶۰ ثانیه</td></tr>
+      <tr><td>Graph query</td><td>&lt; ۱ ثانیه</td></tr>
+      <tr><td>Backup</td><td>روزانه، retention ۳۰ روز</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۷.۶. پشتیبانی</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">سطح</th>
+        <th style="width:30%">زمان پاسخ</th>
+        <th>زمان حل</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>L1 — Basic</strong></td><td>&lt; ۴ ساعت</td><td>&lt; ۱ روز</td></tr>
+      <tr><td><strong>L2 — Advanced</strong></td><td>&lt; ۱ ساعت</td><td>&lt; ۴ ساعت</td></tr>
+      <tr><td><strong>L3 — Critical</strong></td><td>&lt; ۱۵ دقیقه</td><td>&lt; ۲ ساعت</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CHAPTER 08 PAGE 1 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۸ — نقشه راه</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۲۱ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۸</span>نقشه راه و مدیریت پروژه</h1>
+
+  <p class="lead">
+    این فصل، فازبندی، Milestones، معیارهای پذیرش، تیم، ریسک‌ها، و بودجه را تشریح می‌کند.
+  </p>
+
+  <h2>۸.۱. فازبندی</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">فاز</th>
+        <th style="width:30%">عنوان</th>
+        <th style="width:14%">مدت</th>
+        <th>خروجی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>۰</strong></td><td>تثبیت</td><td>۴ هفته</td><td>سند معماری نهایی</td></tr>
+      <tr><td><strong>۱</strong></td><td>L1-L2</td><td>۸ هفته</td><td>گراف زنده + رادار تعیین</td></tr>
+      <tr><td><strong>۲</strong></td><td>L3</td><td>۸ هفته</td><td>موتور دانش</td></tr>
+      <tr><td><strong>۳</strong></td><td>L4</td><td>۶ هفته</td><td>موتور تصمیم</td></tr>
+      <tr><td><strong>۴</strong></td><td>L5-L6</td><td>۱۰ هفته</td><td>موتور شبیه‌سازی</td></tr>
+      <tr><td><strong>۵</strong></td><td>L7</td><td>۸ هفته</td><td>اتاق جنگ</td></tr>
+      <tr><td><strong>۶</strong></td><td>Integration</td><td>۴ هفته</td><td>سیستم عملیاتی</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۸.۲. Milestones و Gates</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%">Gate</th>
+        <th style="width:42%">معیار</th>
+        <th>زمان</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>G0</strong></td><td>سند معماری تأیید شد</td><td>هفته ۴</td></tr>
+      <tr><td><strong>G1</strong></td><td>رادار تعیین کار می‌کند</td><td>هفته ۱۲</td></tr>
+      <tr><td><strong>G2</strong></td><td>موتور دانش کار می‌کند</td><td>هفته ۲۰</td></tr>
+      <tr><td><strong>G3</strong></td><td>COA تولید می‌شود</td><td>هفته ۲۶</td></tr>
+      <tr><td><strong>G4</strong></td><td>شبیه‌سازی کار می‌کند</td><td>هفته ۳۶</td></tr>
+      <tr><td><strong>G5</strong></td><td>اتاق جنگ کار می‌کند</td><td>هفته ۴۴</td></tr>
+      <tr><td><strong>G6</strong></td><td>سیستم عملیاتی</td><td>هفته ۴۸</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۸.۳. نمودار گانت — فازبندی</h2>
+
+  <div class="diagram">
+    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ganttBar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0ea5e9"/>
+          <stop offset="100%" stop-color="#6366f1"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Grid lines -->
+      <g stroke="#e2e8f0" stroke-width="0.5">
+        <line x1="0" y1="0" x2="0" y2="240"/>
+        <line x1="93" y1="0" x2="93" y2="240"/>
+        <line x1="186" y1="0" x2="186" y2="240"/>
+        <line x1="279" y1="0" x2="279" y2="240"/>
+        <line x1="372" y1="0" x2="372" y2="240"/>
+        <line x1="465" y1="0" x2="465" y2="240"/>
+        <line x1="558" y1="0" x2="558" y2="240"/>
+      </g>
+
+      <!-- Week labels -->
+      <text x="46" y="12" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">هفته ۰</text>
+      <text x="139" y="12" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">هفته ۸</text>
+      <text x="232" y="12" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">هفته ۱۶</text>
+      <text x="325" y="12" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">هفته ۲۴</text>
+      <text x="418" y="12" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">هفته ۳۲</text>
+      <text x="511" y="12" text-anchor="middle" fill="#64748b" font-size="9" font-family="Vazirmatn">هفته ۴۰</text>
+
+      <!-- Phases -->
+      <g font-family="Vazirmatn" font-size="10" fill="#1e293b">
+        <!-- Phase 0: 0-4 weeks -->
+        <text x="0" y="38" text-anchor="start" font-weight="bold">فاز ۰</text>
+        <rect x="0" y="46" width="46" height="14" rx="3" fill="url(#ganttBar)" opacity="0.6"/>
+        <text x="23" y="57" text-anchor="middle" fill="#fff" font-size="8">تثبیت</text>
+
+        <!-- Phase 1: 4-12 weeks -->
+        <text x="0" y="72" text-anchor="start" font-weight="bold">فاز ۱</text>
+        <rect x="46" y="80" width="93" height="14" rx="3" fill="url(#ganttBar)"/>
+        <text x="93" y="91" text-anchor="middle" fill="#fff" font-size="8">L1-L2</text>
+
+        <!-- Phase 2: 12-20 weeks -->
+        <text x="0" y="106" text-anchor="start" font-weight="bold">فاز ۲</text>
+        <rect x="139" y="114" width="93" height="14" rx="3" fill="url(#ganttBar)"/>
+        <text x="186" y="125" text-anchor="middle" fill="#fff" font-size="8">L3</text>
+
+        <!-- Phase 3: 20-26 weeks -->
+        <text x="0" y="140" text-anchor="start" font-weight="bold">فاز ۳</text>
+        <rect x="232" y="148" width="70" height="14" rx="3" fill="url(#ganttBar)"/>
+        <text x="267" y="159" text-anchor="middle" fill="#fff" font-size="8">L4</text>
+
+        <!-- Phase 4: 26-36 weeks -->
+        <text x="0" y="174" text-anchor="start" font-weight="bold">فاز ۴</text>
+        <rect x="302" y="182" width="116" height="14" rx="3" fill="url(#ganttBar)"/>
+        <text x="360" y="193" text-anchor="middle" fill="#fff" font-size="8">L5-L6</text>
+
+        <!-- Phase 5: 36-44 weeks -->
+        <text x="0" y="208" text-anchor="start" font-weight="bold">فاز ۵</text>
+        <rect x="418" y="216" width="93" height="14" rx="3" fill="url(#ganttBar)"/>
+        <text x="465" y="227" text-anchor="middle" fill="#fff" font-size="8">L7</text>
+
+        <!-- Phase 6: 44-48 weeks -->
+        <text x="0" y="242" text-anchor="start" font-weight="bold">فاز ۶</text>
+        <rect x="511" y="238" width="46" height="14" rx="3" fill="url(#ganttBar)"/>
+        <text x="534" y="249" text-anchor="middle" fill="#fff" font-size="8">Integ</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">شکل ۳ — نمودار گانت فازبندی ۴۸ هفته‌ای</div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAPTER 08 PAGE 2 ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۸ — نقشه راه</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۲۲ از ۲۴</span>
+  </div>
+
+  <h2>۸.۴. معیارهای پذیرش</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">بُعد</th>
+        <th>معیار</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Functional</strong></td><td>همه ماژول‌ها فعال و یکپارچه</td></tr>
+      <tr><td><strong>Performance</strong></td><td>Latency تصمیم &lt; ۵ دقیقه</td></tr>
+      <tr><td><strong>Accuracy</strong></td><td>MAPE شبیه‌سازی &lt; ۲۰٪</td></tr>
+      <tr><td><strong>Security</strong></td><td>Zero Critical Vulnerability</td></tr>
+      <tr><td><strong>Usability</strong></td><td>SUS Score &gt; ۸۰</td></tr>
+      <tr><td><strong>Doctrine</strong></td><td>تأیید ۱۰ خبره (Delphi)</td></tr>
+      <tr><td><strong>Operational</strong></td><td>موفقیت در ۳ Wargame</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۸.۵. تیم</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">نقش</th>
+        <th style="width:12%">تعداد</th>
+        <th>مسئولیت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>معمار سیستم</td><td>۱</td><td>معماری کلان</td></tr>
+      <tr><td>مهندس داده</td><td>۱–۲</td><td>Pipeline، Fusion</td></tr>
+      <tr><td>دانشمند داده/ML</td><td>۱–۲</td><td>مدل‌ها، ABM</td></tr>
+      <tr><td>مهندس Backend</td><td>۱–۲</td><td>API، Microservices</td></tr>
+      <tr><td>مهندس Frontend</td><td>۱</td><td>UI/UX، Viz</td></tr>
+      <tr><td>تحلیلگر دامنه</td><td>۱–۲</td><td>دانش تخصصی</td></tr>
+      <tr><td>DevOps</td><td>۱</td><td>Deployment، CI/CD</td></tr>
+      <tr><td>مستندساز</td><td>۱</td><td>سند فنی</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small"><strong>حداقل تیم برای MVP:</strong> ۳ نفر (معمار + مهندس داده/ML + مهندس تمام‌پشته)</p>
+
+  <h2>۸.۶. ریسک‌ها</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">ریسک</th>
+        <th style="width:12%">احتمال</th>
+        <th style="width:12%">اثر</th>
+        <th>کاهش</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>دسترسی به داده محدود</td><td>بالا</td><td>بالا</td><td>شروع با داده عمومی</td></tr>
+      <tr><td>پیچیدگی مدل</td><td>متوسط</td><td>بالا</td><td>MVP ساده + توسعه تدریجی</td></tr>
+      <tr><td>عدم پذیرش کاربر</td><td>متوسط</td><td>بالا</td><td>Co-design با کاربران</td></tr>
+      <tr><td>مسائل حقوقی داده</td><td>پایین</td><td>بالا</td><td>فقط داده مجاز</td></tr>
+      <tr><td>نشت اطلاعات</td><td>پایین</td><td>بحرانی</td><td>Air-gap + رمزنگاری</td></tr>
+      <tr><td>تغییر دکترین</td><td>متوسط</td><td>متوسط</td><td>معماری modular</td></tr>
+    </tbody>
+  </table>
+
+  <h2>۸.۷. بودجه (برآورد)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">فاز</th>
+        <th style="width:24%">نفر-ماه</th>
+        <th>سهم</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>فاز ۰</td><td>۸</td><td>۸.۳٪</td></tr>
+      <tr><td>فاز ۱</td><td>۱۶</td><td>۱۶.۷٪</td></tr>
+      <tr><td>فاز ۲</td><td>۱۶</td><td>۱۶.۷٪</td></tr>
+      <tr><td>فاز ۳</td><td>۱۲</td><td>۱۲.۵٪</td></tr>
+      <tr><td>فاز ۴</td><td>۲۰</td><td>۲۰.۸٪</td></tr>
+      <tr><td>فاز ۵</td><td>۱۶</td><td>۱۶.۷٪</td></tr>
+      <tr><td>فاز ۶</td><td>۸</td><td>۸.۳٪</td></tr>
+      <tr style="background:#f1f5f9;font-weight:700"><td><strong>جمع</strong></td><td><strong>۹۶</strong></td><td><strong>۱۰۰٪</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════ CONCLUSION ═══════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span>فصل ۰۹ — جمع‌بندی</span>
+    <span>CONFIDENTIAL</span>
+  </div>
+  <div class="page-footer">
+    <span>SEPEHR-6 v1.0</span>
+    <span class="num">صفحه ۲۳ از ۲۴</span>
+  </div>
+
+  <h1 class="chapter"><span class="num">۰۹</span>جمع‌بندی و نتیجه‌گیری</h1>
+
+  <p class="lead">
+    سپهر-۶ یک سامانه فرماندهی-کنترل راهبردی است که در هفت لایه، از داده تا فرماندهی، چرخه کامل اطلاعاتی-عملیاتی را پوشش می‌دهد. این سند، معماری کامل آن را در نه فصل تشریح کرد.
+  </p>
+
+  <h2>۹.۱. آنچه ساخته شد</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:42%">مؤلفه</th>
+        <th style="width:14%">تعداد</th>
+        <th>وضعیت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>لایه‌های معماری</td><td>۷ لایه + Fabric</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>ماژول‌های عمومی</td><td>۹ ماژول</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>ماژول‌های تخصصی</td><td>۱۵ ماژول</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>سلول‌های Mosaic C2</td><td>۱۴ سلول</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>نیازمندی‌های اطلاعاتی</td><td>۵۰ (IR-1 تا IR-50)</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>نیازمندی‌های عملیاتی</td><td>۴۰ (OR-1 تا OR-40)</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>اصول دکترین کدگذاری‌شده</td><td>۵ اصل</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>آینه دشمن</td><td>۳ سطح + ۱۲ مرحله مداخله</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>کتابخانه حقوقی</td><td>۵ ابزار</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>کتابخانه الگو</td><td>۳۳ تکنیک فرار</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>مدل‌های تخصصی</td><td>۱۱ مدل</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>منابع داده</td><td>۱۲ دسته</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>پشته فنی</td><td>۷ لایه فنی</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>مدل استقرار</td><td>۴ حالت</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+      <tr><td>نقشه راه</td><td>۷ فاز، ۴۸ هفته</td><td><span class="tag tag-green">✅ تعریف‌شده</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>۹.۲. لبه‌های سپهر-۶</h2>
+
+  <div class="two-col">
+    <div>
+      <h4>لبه نظری</h4>
+      <ul class="styled">
+        <li>Active Inference</li>
+        <li>Causal Discovery</li>
+        <li>Mean-Field Games</li>
+        <li>Second-Order Modeling</li>
+      </ul>
+    </div>
+    <div>
+      <h4>لبه سیستمی</h4>
+      <ul class="styled">
+        <li>۷ لایه یکپارچه</li>
+        <li>Doctrine-as-Code</li>
+        <li>Mosaic C2</li>
+        <li>Digital Twin</li>
+      </ul>
+    </div>
+    <div>
+      <h4>لبه عملیاتی</h4>
+      <ul class="styled">
+        <li>اتاق جنگ زنده</li>
+        <li>Kill Web سه‌گانه</li>
+        <li>COA Generation</li>
+        <li>DSI</li>
+      </ul>
+    </div>
+    <div>
+      <h4>لبه فناورانه</h4>
+      <ul class="styled">
+        <li>Temporal KG</li>
+        <li>GNN + MARL</li>
+        <li>LLM-grounded</li>
+        <li>Streaming-first</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>۹.۳. یک جمله نهایی</h2>
+
+  <div class="callout callout-success">
+    <div class="callout-title">سپهر-۶ در یک جمله</div>
+    <p style="font-size:12pt;line-height:1.9">
+      <strong>سپهر-۶ یک ماشین راهبردی شناختی-راهبردی است که در هفت لایه، از رادار تعیین دشمن تا Mosaic C2، تمام نیازهای اطلاعاتی و عملیاتی را در برابر تحریم پاسخ می‌دهد — نه به‌عنوان «ابزار»، که به‌عنوان «سلاح».</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════ BACK COVER ═══════════════ -->
+<div class="page" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;padding:0">
+  <div style="height:29.7cm;display:flex;flex-direction:column;justify-content:space-between;padding:2cm 1.8cm">
+    <div>
+      <div style="font-size:10pt;letter-spacing:4px;color:#7dd3fc;margin-bottom:20px;font-weight:300">SEPEHR-6 · STRATEGIC COMMAND ATLAS</div>
+      <div style="font-size:28pt;font-weight:900;line-height:1.2;margin-bottom:20px">پایان سند<br><span style="color:#7dd3fc">پروپزال سپهر-۶</span></div>
+      <div style="width:80px;height:4px;background:linear-gradient(90deg,#0ea5e9,#6366f1);border-radius:2px;margin-bottom:32px"></div>
+      <div style="font-size:11pt;color:#cbd5e1;line-height:1.9;max-width:14cm">
+        این سند، پروپزال رسمی پروژه سپهر-۶ است — سامانه فرماندهی-کنترل راهبردی نسل ششم تحریم، ضدتحریم و جنگ‌های ترکیبی اقتصادی. سند در نه فصل تنظیم شده و تمام ابعاد معماری، داده، فناوری، امنیت، دکترین، عملیات، و نقشه راه را پوشش می‌دهد.
+      </div>
+    </div>
+
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;max-width:12cm;font-size:9.5pt;padding-top:32px;border-top:1px solid rgba(255,255,255,0.15);margin-bottom:32px">
+        <div>
+          <div style="font-size:8pt;letter-spacing:1px;color:#7dd3fc;text-transform:uppercase;margin-bottom:4px">نسخه</div>
+          <div style="color:#fff;font-weight:600;font-size:11pt">v1.0</div>
+        </div>
+        <div>
+          <div style="font-size:8pt;letter-spacing:1px;color:#7dd3fc;text-transform:uppercase;margin-bottom:4px">وضعیت</div>
+          <div style="color:#fff;font-weight:600;font-size:11pt">پیش‌نویس نهایی</div>
+        </div>
+        <div>
+          <div style="font-size:8pt;letter-spacing:1px;color:#7dd3fc;text-transform:uppercase;margin-bottom:4px">تاریخ</div>
+          <div style="color:#fff;font-weight:600;font-size:11pt">۱۴۰۴</div>
+        </div>
+        <div>
+          <div style="font-size:8pt;letter-spacing:1px;color:#7dd3fc;text-transform:uppercase;margin-bottom:4px">محرمانگی</div>
+          <div style="color:#fff;font-weight:600;font-size:11pt">سطح ۳</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:#94a3b8;letter-spacing:1px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.15)">
+        <span>CONFIDENTIAL · محرمانه</span>
+        <span>صفحه ۲۴ از ۲۴</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Print button (only visible on screen) -->
+<div class="no-print" style="position:fixed;bottom:20px;left:20px;background:#0ea5e9;color:#fff;padding:12px 24px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.2);cursor:pointer;font-family:Vazirmatn,sans-serif;font-weight:700" onclick="window.print()">
+  🖨 چاپ / ذخیره PDF
+</div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "KAFIL Strategic Economic Intelligence Platform Atlas",
+  "description": "سند مرجع جامع معماری سیستم، هوش راهبردی اقتصادی و اطلس تخصصی ۱۳۳ دیاگرام پروژه کفیل (KAFIL)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

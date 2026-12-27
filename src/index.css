@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+:root {
+  --kafil-desk: #E4DFD6;
+  --kafil-paper: #FDFCF8;
+  --kafil-parchment: #F5F2EB;
+  --kafil-obsidian: #11141B;
+  --kafil-ink: #1D222D;
+  --kafil-muted: #656A76;
+  --kafil-rule: #D7D0C4;
+  --kafil-rule-soft: #EAE5DB;
+  --kafil-copper: #A6431A;
+  --kafil-copper-bright: #C86432;
+  --kafil-teal: #0E5E6F;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color: var(--kafil-obsidian);
+    background-color: var(--kafil-desk);
+    font-feature-settings: "kern" 1, "liga" 1;
+    scroll-behavior: smooth;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Vazirmatn', 'Plus Jakarta Sans', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+}
+
+.font-latin {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: embed;
+  letter-spacing: -0.01em;
+}
+
+.font-editorial {
+  font-family: 'Plus Jakarta Sans', 'Noto Naskh Arabic', 'Vazirmatn', serif;
+}
+
+.prose-editorial {
+  font-family: 'Plus Jakarta Sans', 'Noto Naskh Arabic', 'Vazirmatn', serif;
+  line-height: 1.82;
+  text-align: justify;
+  color: var(--kafil-ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   KAFIL Atelier InDesign Editorial System — Table, Surface & Folio Overrides
+   Harmonizes all 82 pages into a bespoke Swiss–Persian monograph aesthetic
+   without altering A4 vertical geometry or breaking pagination.
+   ============================================================================ */
+.kafil-monograph table {
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--kafil-obsidian);
+  border-bottom: 1.5px solid var(--kafil-obsidian);
+}
+
+.kafil-monograph thead tr {
+  background-color: #141821 !important;
+  color: #F7F4EE !important;
+  border-bottom: 1.5px solid var(--kafil-copper) !important;
+}
+
+.kafil-monograph thead tr.bg-slate-100 {
+  background-color: #EFECE3 !important;
+  color: var(--kafil-obsidian) !important;
+  border-bottom: 1.5px solid var(--kafil-obsidian) !important;
+}
+
+.kafil-monograph th {
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.kafil-monograph tbody tr:nth-child(even):not([class*="bg-"]) {
+  background-color: #FAF8F3;
+}
+
+.kafil-monograph tfoot tr.bg-\[\#0B192C\] {
+  background-color: #141821 !important;
+  color: #F7F4EE !important;
+  border-top: 1.5px solid var(--kafil-copper) !important;
+}
+
+/* Unify legacy slate/cobalt utility surfaces inside monograph to warm archival InDesign tokens */
+.kafil-monograph .bg-\[\#0B192C\] {
+  background-color: #141821 !important;
+}
+.kafil-monograph .text-\[\#0B192C\] {
+  color: #11141B !important;
+}
+.kafil-monograph .border-\[\#0B192C\] {
+  border-color: #11141B !important;
+}
+.kafil-monograph .text-\[\#1D4ED8\] {
+  color: #0E5E6F !important;
+}
+.kafil-monograph .bg-\[\#1D4ED8\] {
+  background-color: #0E5E6F !important;
+}
+.kafil-monograph .border-\[\#1D4ED8\] {
+  border-color: #0E5E6F !important;
+}
+.kafil-monograph .border-t-\[\#1D4ED8\] {
+  border-top-color: #0E5E6F !important;
+}
+.kafil-monograph .text-\[\#B45309\],
+.kafil-monograph .text-\[\#F59E0B\] {
+  color: #A6431A !important;
+}
+.kafil-monograph .border-t-\[\#B45309\] {
+  border-top-color: #A6431A !important;
+}
+.kafil-monograph .bg-\[\#F8FAFC\],
+.kafil-monograph .bg-slate-50,
+.kafil-monograph .bg-slate-50\/70 {
+  background-color: #F6F3EC !important;
+}
+.kafil-monograph .bg-slate-100 {
+  background-color: #EFECE3 !important;
+}
+.kafil-monograph .bg-blue-50\/40,
+.kafil-monograph .bg-blue-50,
+.kafil-monograph .bg-sky-50,
+.kafil-monograph .bg-sky-100 {
+  background-color: #EDF4F6 !important;
+}
+.kafil-monograph .bg-amber-50\/50,
+.kafil-monograph .bg-amber-50 {
+  background-color: #F8EFE6 !important;
+}
+.kafil-monograph .bg-emerald-50\/40,
+.kafil-monograph .bg-emerald-50,
+.kafil-monograph .bg-emerald-100 {
+  background-color: #EDF5F1 !important;
+}
+.kafil-monograph .bg-rose-50\/40,
+.kafil-monograph .bg-rose-50 {
+  background-color: #FAF0F2 !important;
+}
+.kafil-monograph .text-\[\#0F766E\],
+.kafil-monograph .text-emerald-700,
+.kafil-monograph .text-emerald-800 {
+  color: #136F52 !important;
+}
+.kafil-monograph .text-rose-700,
+.kafil-monograph .text-rose-800 {
+  color: #8E243B !important;
+}
+.kafil-monograph .text-amber-700,
+.kafil-monograph .text-amber-800 {
+  color: #A6431A !important;
+}
+.kafil-monograph .text-sky-950,
+.kafil-monograph .text-\[\#0E7490\] {
+  color: #0E5E6F !important;
+}
+.kafil-monograph .border-\[\#0F766E\],
+.kafil-monograph .border-t-\[\#0F766E\] {
+  border-color: #136F52 !important;
+  border-top-color: #136F52 !important;
+}
+.kafil-monograph .border-slate-300,
+.kafil-monograph .border-slate-200,
+.kafil-monograph .border-sky-200,
+.kafil-monograph .border-amber-200,
+.kafil-monograph .border-emerald-200,
+.kafil-monograph .border-rose-200 {
+  border-color: #D7D0C4 !important;
+}
+.kafil-monograph div[class*="border-t-2"] {
+  border-top-width: 1px !important;
+}
+.kafil-monograph .divide-slate-200 > :not(:last-child) {
+  border-color: #E6E0D5 !important;
+}
+.kafil-monograph .rounded,
+.kafil-monograph .rounded-lg,
+.kafil-monograph .rounded-xl {
+  border-radius: 2px !important;
+}
+
+/* Editorial Dark Plates retain bright optical copper/gold contrast */
+.kafil-monograph .a4-page-dark {
+  background: #0F1218 !important;
+  color: #F6F3EC !important;
+}
+.kafil-monograph .a4-page-dark .text-\[\#F59E0B\],
+.kafil-monograph .a4-page-cover .text-\[\#F59E0B\] {
+  color: #D97742 !important;
+}
+
+/* Strict A4 Portrait Print Geometry with Alternating RTL Duplex Book-Binding Margins */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  background: var(--kafil-paper);
+  color: var(--kafil-obsidian);
+  margin: 0 auto 28px auto;
+  /* Default RTL Recto (Odd pages): 22mm inner right spine gutter, 16mm outer left edge, 18mm top/bottom */
+  padding: 18mm 22mm 18mm 16mm;
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(17, 20, 27, 0.06),
+    0 18px 42px -12px rgba(17, 20, 27, 0.14);
+  border: 1px solid #CFC8BA;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.a4-page-dark {
+  background: #0F1218 !important;
+  color: #F6F3EC !important;
+}
+
+/* Duplex Odd Pages (Recto — spine on right in RTL) */
+.a4-sheet-container > .a4-page:nth-child(odd),
+.a4-page[data-duplex-side='recto'] {
+  padding: 18mm 22mm 18mm 16mm;
+}
+
+/* Duplex Even Pages (Verso — spine on left in RTL) */
+.a4-sheet-container > .a4-page:nth-child(even),
+.a4-page[data-duplex-side='verso'] {
+  padding: 18mm 16mm 18mm 22mm;
+}
+
+.a4-page-cover {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 28px auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(15, 18, 24, 0.18),
+    0 24px 56px -14px rgba(15, 18, 24, 0.34);
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.a4-page:last-child,
+.a4-page-cover:last-child {
+  margin-bottom: 0;
+  page-break-after: auto;
+  break-after: auto;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .a4-sheet-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .a4-page,
+  .a4-page-cover {
+    width: 210mm !important;
+    height: 297mm !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .a4-page:last-child,
+  .a4-page-cover:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .a4-page-dark,
+  .a4-page-cover {
+    background: #0F1218 !important;
+    color: #F6F3EC !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
