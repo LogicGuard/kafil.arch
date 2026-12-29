@@ -9,6 +9,7 @@ import {
   Code2,
   Database,
   FileCode2,
+  ExternalLink,
   GitBranch,
   Layers3,
   Network,
@@ -36,6 +37,7 @@ import {
   getImplementationClassTone,
   type SourceModule,
 } from './referenceModel';
+import { KAFIL_REFERENCE_BASELINE } from './referenceBaseline';
 
 type RegistryTab = 'systems' | 'sysml' | 'modules' | 'services' | 'dependencies' | 'requirements' | 'views';
 
