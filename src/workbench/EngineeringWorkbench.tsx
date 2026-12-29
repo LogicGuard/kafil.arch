@@ -202,7 +202,7 @@ function Overview({ onNavigate }: { onNavigate: (view: WorkbenchView) => void })
               <div className="mt-2 text-[10px] text-slate-400">مخزن معماری: LogicGuard/kafil-system-architecture</div>
               <div className="mt-3 rounded-lg bg-black/20 p-3">
                 <div className="text-[9px] text-slate-500">COMMIT SHA</div>
-                <div className="mt-1 break-all font-mono text-[10px] text-teal-200" dir="ltr">{KAFIL_REFERENCE_BASELINE.architectureBaselineCommit}</div>
+                <div className="mt-1 break-all font-mono text-[10px] text-teal-200" dir="ltr">{KAFIL_REFERENCE_BASELINE.repositories.architecture.commitSha}</div>
               </div>
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] text-slate-400">
@@ -351,7 +351,7 @@ function ArchitectureCanvas({
       </svg>
       <div className="relative mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-[9px] text-slate-400">
         <span>برای انتخاب هر لایه یا ماژول روی گره کلیک کن.</span>
-        <span className="font-mono" dir="ltr">BASELINE {KAFIL_REFERENCE_BASELINE.architectureBaselineCommit.slice(0, 10)}</span>
+        <span className="font-mono" dir="ltr">BASELINE {KAFIL_REFERENCE_BASELINE.repositories.architecture.commitSha.slice(0, 10)}</span>
       </div>
     </div>
   );
@@ -637,7 +637,7 @@ function PresentationStudio() {
           <div className="grid gap-3 sm:grid-cols-2">
             {sections.filter((section) => selected.includes(section.id)).map((section, index) => <div key={section.id} className={presenterMode ? 'rounded-xl border border-white/10 bg-white/5 p-4' : 'rounded-xl border border-slate-100 bg-slate-50 p-4'}><div className="font-mono text-[9px] text-teal-600" dir="ltr">SECTION {String(index + 1).padStart(2, '0')}</div><div className="mt-2 text-sm font-black">{section.title}</div><p className={presenterMode ? 'mt-2 text-[10px] leading-6 text-slate-300' : 'mt-2 text-[10px] leading-6 text-slate-500'}>{section.description}</p></div>)}
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-current/10 pt-4 text-[9px] opacity-60"><span>مبنای مرجع: {KAFIL_REFERENCE_BASELINE.architectureRepository}</span><span className="font-mono" dir="ltr">{selected.length} SECTIONS SELECTED</span></div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-current/10 pt-4 text-[9px] opacity-60"><span>مبنای مرجع: {KAFIL_REFERENCE_BASELINE.repositories.architecture.owner + '/' + KAFIL_REFERENCE_BASELINE.repositories.architecture.name}</span><span className="font-mono" dir="ltr">{selected.length} SECTIONS SELECTED</span></div>
         </div>
       </div>
     </div>
@@ -647,10 +647,10 @@ function PresentationStudio() {
 function AssuranceDesk() {
   const baseline = KAFIL_REFERENCE_BASELINE;
   const rows = [
-    { label: 'مرجع SysML v2', value: baseline.assurance.sysmlParserCurrentHead, note: 'وضعیت Manifest در HEAD جاری', tone: 'warning' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture/blob/main/sysml/model-manifest.json' },
-    { label: 'آخرین اجرای موفق Parser', value: baseline.assurance.lastSuccessfulParserRun, note: 'اجرای موفق مربوط به Commit قدیمی‌تر است؛ برای HEAD جاری کافی نیست.', tone: 'info' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture/actions' },
+    { label: 'مرجع SysML v2', value: baseline.assurance.sysmlParser.currentHeadStatus, note: 'وضعیت Manifest در HEAD جاری', tone: 'warning' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture/blob/main/sysml/model-manifest.json' },
+    { label: 'آخرین اجرای موفق Parser', value: baseline.assurance.sysmlParser.lastSuccessfulRunId, note: 'اجرای موفق مربوط به Commit قدیمی‌تر است؛ برای HEAD جاری کافی نیست.', tone: 'info' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture/actions' },
     { label: 'رندر نمودارهای Mermaid', value: '72 / 72', note: 'رندر قبلی موفق؛ بازبینی بصری و انطباق با مدل باز است.', tone: 'warning' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture/tree/main/docs/diagrams' },
-    { label: 'پذیرش مبنای معماری', value: baseline.assurance.ownerAcceptance, note: 'تصمیم مالک سامانه هنوز در مبنای مرجع ثبت نشده است.', tone: 'neutral' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture' },
+    { label: 'پذیرش مبنای معماری', value: baseline.assurance.architectureOwnerAcceptance, note: 'تصمیم مالک سامانه هنوز در مبنای مرجع ثبت نشده است.', tone: 'neutral' as const, link: 'https://github.com/LogicGuard/kafil-system-architecture' },
   ];
   return (
     <div className="space-y-5">
@@ -659,8 +659,8 @@ function AssuranceDesk() {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h3 className="text-sm font-black text-slate-900">مخازن و نسخه‌های مبنا</h3>
           <div className="mt-4 space-y-4">
-            <div className="rounded-xl bg-slate-50 p-3"><div className="mb-1 flex items-center justify-between"><span className="text-[10px] font-bold text-slate-600">اپلیکیشن مهندسی</span><StatusPill label="WORKING BRANCH" tone="info" /></div><a href="https://github.com/LogicGuard/kafil.arch/tree/feat/engineering-workbench-foundation" target="_blank" rel="noreferrer" className="text-xs font-bold text-slate-900 hover:text-teal-800" dir="ltr">LogicGuard/kafil.arch <ExternalLink size={11} className="mr-1 inline" /></a><div className="mt-2 break-all font-mono text-[9px] text-slate-500" dir="ltr">{baseline.applicationBaselineCommit}</div></div>
-            <div className="rounded-xl bg-slate-50 p-3"><div className="mb-1 flex items-center justify-between"><span className="text-[10px] font-bold text-slate-600">مخزن مرجع معماری</span><StatusPill label="READ ONLY SNAPSHOT" tone="good" /></div><a href="https://github.com/LogicGuard/kafil-system-architecture/tree/main" target="_blank" rel="noreferrer" className="text-xs font-bold text-slate-900 hover:text-teal-800" dir="ltr">LogicGuard/kafil-system-architecture <ExternalLink size={11} className="mr-1 inline" /></a><div className="mt-2 break-all font-mono text-[9px] text-slate-500" dir="ltr">{baseline.architectureBaselineCommit}</div></div>
+            <div className="rounded-xl bg-slate-50 p-3"><div className="mb-1 flex items-center justify-between"><span className="text-[10px] font-bold text-slate-600">اپلیکیشن مهندسی</span><StatusPill label="WORKING BRANCH" tone="info" /></div><a href="https://github.com/LogicGuard/kafil.arch/tree/feat/engineering-workbench-foundation" target="_blank" rel="noreferrer" className="text-xs font-bold text-slate-900 hover:text-teal-800" dir="ltr">LogicGuard/kafil.arch <ExternalLink size={11} className="mr-1 inline" /></a><div className="mt-2 break-all font-mono text-[9px] text-slate-500" dir="ltr">{baseline.repositories.application.commitSha}</div></div>
+            <div className="rounded-xl bg-slate-50 p-3"><div className="mb-1 flex items-center justify-between"><span className="text-[10px] font-bold text-slate-600">مخزن مرجع معماری</span><StatusPill label="READ ONLY SNAPSHOT" tone="good" /></div><a href="https://github.com/LogicGuard/kafil-system-architecture/tree/main" target="_blank" rel="noreferrer" className="text-xs font-bold text-slate-900 hover:text-teal-800" dir="ltr">LogicGuard/kafil-system-architecture <ExternalLink size={11} className="mr-1 inline" /></a><div className="mt-2 break-all font-mono text-[9px] text-slate-500" dir="ltr">{baseline.repositories.architecture.commitSha}</div></div>
           </div>
           <div className="mt-4 rounded-xl border border-teal-100 bg-teal-50 p-3 text-[10px] leading-6 text-teal-900">قاعده یکپارچگی: داده‌های مرجع در مخزن معماری نگهداری می‌شوند؛ اپلیکیشن فقط Snapshot نسخه‌بندی‌شده را می‌خواند. هر تغییر منبع باید از مسیر بازبینی‌شده به مخزن مرجع برگردد.</div>
         </div>
@@ -731,7 +731,7 @@ export function EngineeringWorkbench({ onOpenMonograph }: { onOpenMonograph: () 
                 <div><div className="flex items-center gap-2"><h1 className="text-sm font-black text-slate-900">{active.title}</h1><span className="hidden rounded-md bg-teal-50 px-2 py-1 font-mono text-[8px] font-bold text-teal-800 sm:inline" dir="ltr">KASW</span></div><p className="mt-1 text-[9px] text-slate-500">{active.description}</p></div>
               </div>
               <div className="flex items-center gap-2">
-                <div className="hidden items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-2 text-[9px] text-slate-500 md:flex"><GitCommitHorizontal size={12} /><span className="font-mono" dir="ltr">{KAFIL_REFERENCE_BASELINE.architectureBaselineCommit.slice(0, 7)}</span></div>
+                <div className="hidden items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-2 text-[9px] text-slate-500 md:flex"><GitCommitHorizontal size={12} /><span className="font-mono" dir="ltr">{KAFIL_REFERENCE_BASELINE.repositories.architecture.commitSha.slice(0, 7)}</span></div>
                 <button onClick={onOpenMonograph} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[9px] font-bold text-slate-700 hover:border-teal-300 hover:text-teal-800"><FileBarChart size={13} /> مونوگراف</button>
               </div>
             </div>
@@ -752,7 +752,7 @@ export function EngineeringWorkbench({ onOpenMonograph }: { onOpenMonograph: () 
             {activeView === 'assurance' && <AssuranceDesk />}
             <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 text-[9px] text-slate-400">
               <span>KAFIL / Systems Engineering & Simulation Workbench</span>
-              <span className="font-mono" dir="ltr">REFERENCE {KAFIL_REFERENCE_BASELINE.architectureBaselineCommit.slice(0, 12)} · APP CATALOG {sourceModulesInCanvas}</span>
+              <span className="font-mono" dir="ltr">REFERENCE {KAFIL_REFERENCE_BASELINE.repositories.architecture.commitSha.slice(0, 12)} · APP CATALOG {sourceModulesInCanvas}</span>
             </footer>
           </main>
         </div>
