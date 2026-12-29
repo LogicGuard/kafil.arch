@@ -1,0 +1,908 @@
+{
+  "catalogueId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
+  "version": "0.5.0",
+  "status": "PROPOSED_LOGICAL_SYSTEM_DECOMPOSITION",
+  "date": "2026-12-29",
+  "systemOfInterest": "KAFIL Platform",
+  "acceptedContext": {
+    "boundary": "PLATFORM",
+    "deployment": "ON_PREMISES",
+    "softwareArchitectureStyle": "MICROSERVICES",
+    "functionalArchitecture": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7"
+    ],
+    "commonDataFabric": "F0_HORIZONTAL_NOT_LAYER_8"
+  },
+  "decompositionRules": [
+    "A functional layer is not automatically a logical system, bounded context, module, service or deployment unit.",
+    "The seven domain system candidates are primary responsibility groupings aligned to source functional layers for traceability; allocation may cross layers after detailed analysis.",
+    "Candidate service families are not accepted system boundaries or deployment units.",
+    "F0 is a horizontal foundation system and must not be represented as L8.",
+    "The Edge federation is a bounded subsystem of the platform with a central control plane and separately trusted site execution plane.",
+    "Every module mapping in this release is a proposed primary traceability allocation based on source layer, not a completed internal design.",
+    "Source IDs remain immutable and are always paired with canonical module IDs where collisions occur.",
+    "Implementation gates from the source module catalogue remain binding review constraints; this decomposition grants no implementation permission."
+  ],
+  "partitions": [
+    {
+      "partitionId": "KAFIL-PART-DOM-01",
+      "name": "Domain Capability Subsystem",
+      "systemIds": [
+        "KAFIL-SYS-DOM-001",
+        "KAFIL-SYS-DOM-002",
+        "KAFIL-SYS-DOM-003",
+        "KAFIL-SYS-DOM-004",
+        "KAFIL-SYS-DOM-005",
+        "KAFIL-SYS-DOM-006",
+        "KAFIL-SYS-DOM-007"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "partitionId": "KAFIL-PART-PLT-01",
+      "name": "Platform Foundation Subsystem",
+      "systemIds": [
+        "KAFIL-SYS-PLT-001",
+        "KAFIL-SYS-PLT-002",
+        "KAFIL-SYS-PLT-003",
+        "KAFIL-SYS-PLT-004",
+        "KAFIL-SYS-PLT-005",
+        "KAFIL-SYS-PLT-006"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "partitionId": "KAFIL-PART-EDGE-01",
+      "name": "Federated Edge Subsystem",
+      "systemIds": [
+        "KAFIL-SYS-EDG-001",
+        "KAFIL-SYS-EDG-002"
+      ],
+      "status": "PROPOSED"
+    }
+  ],
+  "systems": [
+    {
+      "systemId": "KAFIL-SYS-DOM-001",
+      "name": "Source Acquisition & Registration",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L1"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Provide controlled registration and acquisition of explicitly approved source feeds and source records, preserving authorization reference, provenance, source quality and intake history.",
+      "includedResponsibilities": [
+        "Source catalogue and source metadata references",
+        "Approved connector lifecycle and connector configuration",
+        "Source record registration and ingestion job lifecycle",
+        "Input schema and basic integrity checks",
+        "Source provenance and intake status"
+      ],
+      "explicitExclusions": [
+        "Unapproved collection or arbitrary crawling",
+        "Covert acquisition",
+        "Person-level profiling or target discovery",
+        "Autonomous downstream decision or action"
+      ],
+      "logicalInputs": [
+        "Approved source feeds and datasets",
+        "Source scope/purpose/rights metadata",
+        "Connector configuration and schema versions"
+      ],
+      "logicalOutputs": [
+        "Provenance-bearing source records",
+        "Validated observation envelopes",
+        "Ingestion and quality status events"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-COL-01",
+        "KAFIL-SVC-COL-02"
+      ],
+      "allocationNote": "L1 is the primary functional alignment only; module ownership and service boundaries remain proposed.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-001-source-acquisition-registration.md",
+      "componentRegister": "system-catalog/SYS-DOM-001-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-001-interface-register.csv",
+      "logicalComponentCount": 11,
+      "logicalInterfaceCount": 12
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-002",
+      "name": "Data Integration & Evidence",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L2"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Transform authorized records into consistent, traceable and uncertainty-aware institutional or system-level evidence products.",
+      "includedResponsibilities": [
+        "Schema normalization and data-quality reconciliation",
+        "Corporate, institutional and non-person system-record deduplication where authorized",
+        "Temporal and aggregate relationship construction",
+        "Evidence package assembly and lineage references",
+        "Conflict, uncertainty and provenance preservation"
+      ],
+      "explicitExclusions": [
+        "Natural-person identity resolution",
+        "Covert tracking or targeting",
+        "Unverified assertion of legal evidentiary sufficiency",
+        "Direct writes into another domain's authoritative store"
+      ],
+      "logicalInputs": [
+        "Validated source records",
+        "Approved schemas and reference data",
+        "Source provenance and data classification"
+      ],
+      "logicalOutputs": [
+        "Normalized records",
+        "Versioned aggregate/system-level projections",
+        "Evidence and lineage packages",
+        "Data-quality and reconciliation events"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-FUS-01",
+        "KAFIL-SVC-FUS-02",
+        "KAFIL-SVC-FUS-03",
+        "KAFIL-SVC-FUS-04",
+        "KAFIL-SVC-FUS-05"
+      ],
+      "allocationNote": "The DA1/DM1 DDD source mismatch and detailed aggregate ownership prevent final domain/write-model ownership.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-002-data-integration-evidence.md",
+      "componentRegister": "system-catalog/SYS-DOM-002-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-DOM-002-interface-register.csv",
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-003",
+      "name": "Knowledge & Analytical Products",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L3"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Produce explainable, reproducible and uncertainty-aware analytical products from governed evidence for enterprise, economic, infrastructure and service-resilience contexts.",
+      "includedResponsibilities": [
+        "Hypothesis and claim lifecycle",
+        "Causal analysis with assumptions and confounder disclosure",
+        "Aggregate trend and pattern analysis",
+        "Institutional/systemic risk and resilience analysis",
+        "Analytical explanation, uncertainty and limitations"
+      ],
+      "explicitExclusions": [
+        "Individual political, behavioral or personal risk profiling",
+        "Adversarial doctrine or evasion-playbook operationalization",
+        "Target selection or harmful optimization",
+        "Treating model output as verified fact"
+      ],
+      "logicalInputs": [
+        "Versioned evidence packages",
+        "Governed data products and historical aggregates",
+        "Approved analytical methods and model versions"
+      ],
+      "logicalOutputs": [
+        "Analysis packages",
+        "Hypothesis/claim records",
+        "Causal and trend products",
+        "Uncertainty, quality and model limitation statements"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-KNW-02",
+        "KAFIL-SVC-KNW-03"
+      ],
+      "allocationNote": "Causal may be a subdomain or separate bounded context; this remains unresolved.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-003-knowledge-analytical-products.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-DOM-003-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-DOM-003-interface-register.csv",
+      "logicalComponentCount": 9,
+      "logicalInterfaceCount": 10,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-004",
+      "name": "Decision Support & Human Review",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L4"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Support accountable human evaluation of lawful enterprise, economic, compliance and resilience options, retaining rationale, evidence and approvals.",
+      "includedResponsibilities": [
+        "Decision case and review package management",
+        "Transparent multi-criteria comparison",
+        "Risk and sensitivity review",
+        "Evidence-linked explanation",
+        "Human approval, rejection, deferral and audit record"
+      ],
+      "explicitExclusions": [
+        "Autonomous consequential decisions",
+        "Unreviewed action execution",
+        "Coercive or harmful option optimization",
+        "Bypassing separation of duties or policy controls"
+      ],
+      "logicalInputs": [
+        "Reviewed analytical packages",
+        "Declared objectives and constraints",
+        "Applicable policy and approval requirements"
+      ],
+      "logicalOutputs": [
+        "Decision records and rationale",
+        "Human approval state",
+        "Review and audit events",
+        "Approved context for high-level planning"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-DEC-02",
+        "KAFIL-SVC-DEC-03",
+        "KAFIL-SVC-DEC-04"
+      ],
+      "allocationNote": "This system is decision-support only. Human authority remains external to automated model scoring.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-004-decision-support-human-review.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-DOM-004-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-DOM-004-interface-register.csv",
+      "logicalComponentCount": 8,
+      "logicalInterfaceCount": 10,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-005",
+      "name": "Planning & Resilience Analysis",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L5"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Compare high-level continuity, capacity, resilience and recovery scenarios using explicit assumptions and non-coercive objectives.",
+      "includedResponsibilities": [
+        "Scenario set and assumption management",
+        "Backcasting and horizon analysis",
+        "Robustness and sensitivity assessment",
+        "Resource-envelope and timeline comparison",
+        "Uncertainty-aware resilience planning"
+      ],
+      "explicitExclusions": [
+        "Targeted operational action plans",
+        "Coercive resource allocation",
+        "Optimization intended to cause real-world harm",
+        "Automatic execution of plans"
+      ],
+      "logicalInputs": [
+        "Human-approved decision context",
+        "Validated system/economic models",
+        "Resource, timeline and policy constraints"
+      ],
+      "logicalOutputs": [
+        "Versioned plan alternatives",
+        "Scenario assumptions",
+        "Resource-envelope estimates",
+        "Robustness and sensitivity reports"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-SVC-PLN-02"
+      ],
+      "allocationNote": "Planning is a functional alignment; DA1/DM1 source contexts differ on where Planning resides.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-005-planning-resilience-analysis.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-DOM-005-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-DOM-005-interface-register.csv",
+      "logicalComponentCount": 8,
+      "logicalInterfaceCount": 10,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-006",
+      "name": "Simulation & Digital Twin",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L6"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Build and execute reproducible system-level simulations for economic, infrastructure, enterprise and service-continuity resilience analysis.",
+      "includedResponsibilities": [
+        "Digital-twin model versioning and calibration evidence",
+        "System-dynamics and aggregate economic simulation",
+        "Counterfactual and impact analysis within approved scopes",
+        "Network/service-continuity resilience simulation",
+        "Reproducible runs, uncertainty and validation results"
+      ],
+      "explicitExclusions": [
+        "Operational targeting or tactical action simulation",
+        "Harmful adversarial strategy optimization",
+        "Real-world external actuation",
+        "Unvalidated agent policies applied to real systems"
+      ],
+      "logicalInputs": [
+        "Approved model packages",
+        "Versioned scenarios and parameters",
+        "Governed aggregate datasets"
+      ],
+      "logicalOutputs": [
+        "Simulation run records",
+        "Outcome distributions and sensitivities",
+        "Calibration and validation reports",
+        "Model limitation statements"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-SIM-02",
+        "KAFIL-SVC-SIM-03",
+        "KAFIL-SVC-SIM-04",
+        "KAFIL-SVC-SIM-05"
+      ],
+      "allocationNote": "All service boundaries, model ownership and execution profiles remain candidate designs.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-006-simulation-digital-twin.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-DOM-006-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-DOM-006-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 10,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-DOM-007",
+      "name": "Workflow & Accountable Coordination",
+      "partition": "DOMAIN_CAPABILITY_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "L7"
+      ],
+      "maturity": "PROPOSED_LOGICAL_SYSTEM_CANDIDATE",
+      "mission": "Coordinate human-governed review workflows, authorized defensive validation activities, service status, alerts and after-action learning.",
+      "includedResponsibilities": [
+        "Workflow state and task coordination",
+        "Human review queues and accountable hand-offs",
+        "Authorized defensive exercise orchestration at a non-operational level",
+        "Service/safety/governance alert lifecycle",
+        "Operational history and after-action review"
+      ],
+      "explicitExclusions": [
+        "Autonomous command execution",
+        "Direct control of external assets or actors",
+        "Coercive escalation ladders",
+        "Offensive cyber actions or real-world targeting"
+      ],
+      "logicalInputs": [
+        "Approved workflow requests",
+        "Human decisions and review outcomes",
+        "Service health, safety and governance events"
+      ],
+      "logicalOutputs": [
+        "Governed workflow state changes",
+        "Review tasks and acknowledgement status",
+        "Alert and incident records",
+        "After-action learning records"
+      ],
+      "candidateServices": [
+        "KAFIL-SVC-OPS-01",
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-SVC-OPS-03",
+        "KAFIL-SVC-OPS-04",
+        "KAFIL-SVC-OPS-05"
+      ],
+      "allocationNote": "Policy runtime service KAFIL-SVC-OPS-02 and source module M7-B need cross-cutting ownership reconciliation with platform trust/policy.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-DOM-007-workflow-accountable-coordination.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-DOM-007-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-DOM-007-interface-register.csv",
+      "logicalComponentCount": 8,
+      "logicalInterfaceCount": 10,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-001",
+      "name": "Common Data Fabric (F0)",
+      "partition": "PLATFORM_FOUNDATION_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "F0"
+      ],
+      "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
+      "mission": "Provide shared, governed data and integration substrate across domain systems without owning their authoritative business facts.",
+      "includedResponsibilities": [
+        "Durable event transport and replay",
+        "Schema registry and contract compatibility",
+        "Data catalogue, lineage and quality metadata",
+        "Immutable/versioned shared data-product distribution",
+        "Evidence integrity receipts and references"
+      ],
+      "explicitExclusions": [
+        "Ownerless shared business database",
+        "Cross-domain authoritative writes",
+        "Bypassing domain authorization",
+        "Uncontrolled raw-data export"
+      ],
+      "logicalInputs": [
+        "Domain-published contracts and products",
+        "Schema and lineage metadata",
+        "Integrity receipts and event envelopes"
+      ],
+      "logicalOutputs": [
+        "Versioned events and data products",
+        "Schema/compatibility decisions",
+        "Lineage and integrity references"
+      ],
+      "candidateServices": [
+        "KAFIL-F0-SVC-01",
+        "KAFIL-F0-SVC-02",
+        "KAFIL-F0-SVC-03",
+        "KAFIL-F0-SVC-04",
+        "KAFIL-F0-SVC-05"
+      ],
+      "allocationNote": "Eight F0 source/engineering variants remain unreconciled; this is a candidate grouping, not a canonical accepted F0 design.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-001-common-data-fabric.md",
+      "componentRegister": "system-catalog/F0-component-register.csv",
+      "interfaceRegister": "system-catalog/F0-interface-register.csv",
+      "sourceCrosswalk": "traceability/f0-source-to-canonical-crosswalk.csv",
+      "machineReadableArchitecture": "system-catalog/f0-architecture-reconciliation.json",
+      "logicalComponentCount": 6,
+      "logicalInterfaceCount": 12,
+      "sourceVariantCounts": {
+        "F0_ARCH_2": 2,
+        "F0_ENGINES_PLUS_LEDGER": 7,
+        "F0_CANDIDATE_CAPABILITIES": 8
+      },
+      "f0ModuleCountAddedToVerticalCatalogue": 0,
+      "designNote": "Six proposed logical components; six unnamed historical engines remain unrecovered; ESV and evidence-integrity ownership boundaries remain open."
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-002",
+      "name": "Identity, Access & Trust Services",
+      "partition": "PLATFORM_FOUNDATION_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "CROSS_CUTTING"
+      ],
+      "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
+      "mission": "Establish trusted human, workload, service and device identities; evaluate scoped authentication and authorization context; issue, validate and revoke trust credentials through centrally governed authorities.",
+      "includedResponsibilities": [
+        "Federate human identities from approved enterprise identity providers; consume upstream proofing and lifecycle state rather than becoming an identity-proofing authority.",
+        "Provision, suspend, deprovision and reconcile user, group, service, workload and device identities with attributable lifecycle events.",
+        "Enforce authentication assurance, secure sessions, step-up authentication and audience/resource-bound access tokens.",
+        "Issue and validate short-lived cryptographic workload identities and mutual-TLS trust for on-premises services and approved Edge nodes.",
+        "Resolve subject, actor, action, resource, environment, purpose, classification and delegated-authority context for authorization.",
+        "Provide central policy decision point (PDP) integration; evaluate signed/versioned policies issued by SYS-PLT-003 and return permit/deny/hold plus obligations.",
+        "Integrate certificate, signing-key and trust-anchor lifecycle with approved PKI/HSM/KMS boundaries without exposing private key material.",
+        "Propagate credential expiry, revocation, node posture and trust-state changes to enforcement points and protected audit."
+      ],
+      "explicitExclusions": [
+        "Human identity proofing or creation of authoritative employee/contractor identity; enterprise identity provider remains authoritative.",
+        "Authoring, approving, signing, broadening or revoking governance policy content; SYS-PLT-003 owns that lifecycle.",
+        "Owning domain workflow rules or human decision authority; OPS-02 only evaluates L7 workflow constraints.",
+        "Self-issued trust by remote Edge nodes or offline authority expansion.",
+        "Treating network location, IP address, user-agent string or a payload-supplied classification label as identity or authorization.",
+        "Allowing authentication success to imply data permission or purpose approval."
+      ],
+      "logicalInputs": [
+        "Federated enterprise identity assertions and lifecycle events",
+        "Approved workload/node attestation and device posture evidence",
+        "Signed, versioned governance policy bundles from SYS-PLT-003",
+        "Authorization request context from API, domain, F0 and Edge enforcement points",
+        "PKI/HSM/KMS trust-anchor, certificate and revocation status"
+      ],
+      "logicalOutputs": [
+        "Authenticated principal and actor context with issuer, assurance, expiry and provenance",
+        "Short-lived workload/device trust credentials and mutual-TLS identity",
+        "Authorization decision receipts with policy version/digest, reason codes and obligations",
+        "Trust-state, credential lifecycle and revocation events",
+        "Fail-closed enforcement disposition when identity, policy, purpose or trust evidence is missing or stale"
+      ],
+      "candidateServices": [
+        "KAFIL-F0-SVC-07"
+      ],
+      "allocationNote": "KAFIL-F0-SVC-07 is an identity/policy enforcement integration candidate, not an identity source of truth. OPS-02/M7-B remains in L7 and evaluates bounded workflow-specific rules; it does not own policy bundles, identity proofing, trust roots or central authorization governance.",
+      "adjacentConsumers": [
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-SVC-DEC-01",
+        "all domain service PEPs",
+        "F0-C01/F0-C04",
+        "SYS-PLT-005",
+        "SYS-EDG-001/002"
+      ],
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-002-identity-access-trust.md",
+      "componentRegister": "system-catalog/SYS-PLT-002-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-002-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN",
+      "designNote": "Logical architecture is defined; enterprise IdP, SPIFFE issuer implementation, PDP engine, PKI/HSM, token service, session store and enforcement adapters remain technology candidates pending threat modelling and on-prem evaluation."
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-003",
+      "name": "Governance, Privacy & Assurance",
+      "partition": "PLATFORM_FOUNDATION_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "CROSS_CUTTING"
+      ],
+      "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
+      "mission": "Establish accountable governance for policy, permitted processing purposes, data classification and marking, privacy/minimization, retention/deletion/legal hold, human authority, risk acceptance and control assurance; publish immutable signed governance policy bundles for centrally enforced use.",
+      "includedResponsibilities": [
+        "Maintain authoritative policy/control catalogue, policy ownership, version history and lifecycle state.",
+        "Register explicit processing purposes, permitted operations, data/product scopes, jurisdiction references and approval/expiry conditions.",
+        "Define multi-dimensional data classification and handling markings; distinguish sensitivity from personal-data, contractual, export, jurisdiction and operational tags.",
+        "Review privacy impact, necessity, proportionality, data minimization, aggregation and re-identification risk before new or materially changed processing.",
+        "Define retention schedules, deletion disposition, legal-hold conditions and verifiable disposition evidence; do not override a legal hold.",
+        "Record accountable authority, delegated roles, approval chains, separation of duties and exact subject/version/digest approved.",
+        "Manage risk, exceptions and residual-risk acceptance with accountable owner, scope, expiry and review; exceptions cannot relax restricted module gates or law.",
+        "Map governance and security/privacy controls to selected frameworks and collect objective assessment evidence.",
+        "Compile, sign and publish immutable policy bundles through central PKI/HSM integration; manage compatibility, revocation and supersession.",
+        "Define protected audit requirements and access/retention policy while SYS-PLT-006 operates the telemetry/audit pipeline and domain services remain accountable for originating business facts."
+      ],
+      "explicitExclusions": [
+        "Replacing accountable legal, privacy, security, data-owner or executive decision-makers.",
+        "Automated legal determinations or an automated grant of organizational authority.",
+        "Operating the identity provider, token/session service or workload trust-root.",
+        "Executing authorization decisions at the application/data boundary; SYS-PLT-002 and trusted PEPs enforce decisions.",
+        "Owning domain source records, evidence packages, business aggregates or operational logs.",
+        "Suppressing audit evidence, silently rewriting history or bypassing retention/legal-hold obligations.",
+        "Treating framework mapping or policy presence as proof of compliance."
+      ],
+      "logicalInputs": [
+        "Organizational mandates, contracts, jurisdictional/legal references and approved delegations",
+        "Data/product inventories, source rights, lineage, processing purposes and classification evidence",
+        "Threat models, privacy impact assessments, control test results and risk findings",
+        "Human approval/rejection/deferral records and exception requests",
+        "Audit, processing and model lifecycle evidence from domain and platform systems"
+      ],
+      "logicalOutputs": [
+        "Immutable governance policy/control versions and approval evidence",
+        "Signed policy bundle manifests with digest, scope, validity and revocation metadata",
+        "Purpose, classification, minimization, retention and legal-hold decisions",
+        "Separation-of-duty authorization and human authority references",
+        "Risk/exception decisions and residual-risk records",
+        "Control-to-requirement mappings, assessment evidence and assurance status"
+      ],
+      "candidateServices": [],
+      "allocationNote": "Governance is an organizational authority model supported by this logical system, not an autonomous microservice that makes legal decisions. GOV-C02/GOV-C10 are proposed internal components; actual policy owner and approver roles remain TBD. OPS-02 is not the PolicyBundle owner.",
+      "candidateAuthorities": [
+        "Accountable Governance Authority",
+        "Data Owners",
+        "Privacy Reviewer",
+        "Security Authority",
+        "Legal/Compliance Authority",
+        "Risk Owner"
+      ],
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-003-governance-privacy-assurance.md",
+      "componentRegister": "system-catalog/SYS-PLT-003-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-003-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN",
+      "designNote": "Governance lifecycle, processing purpose, classification, privacy and retention are specified logically; policy catalogue, workflow, signing service, control library and evidence store products remain unselected."
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-004",
+      "name": "AI/ML Enablement & Model Governance",
+      "partition": "PLATFORM_FOUNDATION_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "CROSS_CUTTING"
+      ],
+      "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
+      "mission": "Govern the end-to-end lifecycle of analytical and generative AI/ML assets—from intended-use registration and data lineage through reproducible build, evaluation, human risk approval, cryptographic release, centrally controlled deployment, monitoring, revocation and retirement—across on-prem and approved Edge sites.",
+      "includedResponsibilities": [
+        "Versioned model inventory, model cards, intended-use and prohibited-use metadata, inference signatures and dependency/runtime constraints.",
+        "Dataset, feature, prompt, retrieval corpus, embedding, tokenizer, transformation, source and evaluation lineage references; no ownership of domain source data.",
+        "Reproducible and policy-gated build/training pipeline orchestration adapters, artifact manifests, configuration and environment capture.",
+        "Evaluation harness for quality, calibration, robustness, uncertainty, regression, safety and reproducibility with immutable evidence.",
+        "Security evaluation for model artifacts, dependencies, prompt/RAG pipelines, tool-call boundaries and supply-chain integrity within authorized test scope.",
+        "Model risk classification, privacy/data rights review references and accountable human approval gates.",
+        "Software/model artifact SBOM, build provenance, digest, signing and verification integration with centrally controlled PKI/HSM and transparency evidence where available.",
+        "Immutable model release manifest binding artifact digest, model card, evaluation, approvals, site/runtime compatibility, policy bundle, validity and rollback policy.",
+        "Staged deployment orchestration interface for central/Edge runtimes, including canary, health gates, quarantine and controlled rollback.",
+        "Model monitoring, drift/regression signals, incident correlation, release suspension/revocation, replacement and retirement evidence."
+      ],
+      "explicitExclusions": [
+        "Owning domain-specific model meaning, calibration facts, simulation runs, analytical claims or source/business data; domain systems remain authoritative for those.",
+        "Autonomous training, model promotion, approval or release based only on evaluation scores or model confidence.",
+        "Treating an AI/LLM/agent output as authorization, legal determination or authority to execute consequential actions.",
+        "Unreviewed training or fine-tuning on restricted, personal, contract-restricted or unlicensed data.",
+        "Deploying a model to Edge without centrally signed site-bound release and validity lease.",
+        "Allowing an Edge node to sign, promote, broaden the use scope or extend its own model/policy validity.",
+        "Building or running unrestricted autonomous agents, offensive cyber models, target-selection models or coercive optimization."
+      ],
+      "logicalInputs": [
+        "Approved source/product datasets and purpose/classification/retention references from SYS-PLT-003/F0-C03.",
+        "Domain model candidates, calibration/simulation results and evidence packages from SYS-DOM-003/006.",
+        "Source code, build recipe, dependency lockfiles, container/runtime images, SBOM and build provenance.",
+        "Evaluation datasets, benchmark definitions, safety/robustness/security assessment results and risk findings.",
+        "Human approval records, signed policy-bundle references and PKI/HSM signing handles.",
+        "Central runtime and Edge site hardware/software compatibility, capacity and posture evidence from SYS-PLT-006 and SYS-EDG-001/002."
+      ],
+      "logicalOutputs": [
+        "Immutable model registration/version references and current model card versions.",
+        "Dataset/feature/prompt/index lineage and reproducible build/evaluation provenance.",
+        "Signed model release manifests with artifact digest, approvals, scope and validity.",
+        "Authorized central/Edge deployment requests and staged rollout/rollback status references.",
+        "Monitoring/drift/evaluation events, release suspension/revocation and retirement evidence."
+      ],
+      "candidateServices": [],
+      "allocationNote": "PLT-004 is the central model lifecycle and governance control plane, not a universal model runtime or a service that owns domain models. SIM-01 owns CalibrationRun and CalibratedModelCandidate; PLT-004 owns the platform ModelRegistry/ModelVersion release lifecycle. PLT-006 and Edge runtimes execute serving/inference under approved signed manifests. ModelVersionPublished is a system-level event from PLT-004, not a SIM-01 service event.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-004-ai-ml-model-governance.md",
+      "componentRegister": "system-catalog/SYS-PLT-004-component-register.csv",
+      "interfaceRegister": "system-catalog/SYS-PLT-004-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN",
+      "designNote": "Logical model lifecycle control plane is proposed. Registry, pipeline orchestrator, model/eval store, OCI artifact registry, policy engine, inference runtimes, signing service and monitoring stack are candidates only; no model artifact is approved or deployed by this definition."
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-005",
+      "name": "Integration & API Mediation",
+      "partition": "PLATFORM_FOUNDATION_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "CROSS_CUTTING"
+      ],
+      "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
+      "mission": "Provide controlled interfaces to approved external/enterprise systems and mediate versioned API contracts, ingress, egress and protocol adaptation.",
+      "includedResponsibilities": [
+        "API gateway and service mediation",
+        "Approved enterprise/source adapters",
+        "Schema validation and version routing",
+        "Rate/volume controls and egress policy enforcement integration",
+        "Integration observability and contract discovery"
+      ],
+      "explicitExclusions": [
+        "Arbitrary crawling or unrestricted egress",
+        "Direct external database coupling",
+        "Bypassing identity, purpose or data-class controls"
+      ],
+      "logicalInputs": [
+        "Approved interface registrations",
+        "Versioned OpenAPI/event contracts",
+        "Identity, policy and schema metadata"
+      ],
+      "logicalOutputs": [
+        "Mediated requests/responses",
+        "Validated integration envelopes",
+        "Interface health and conformance telemetry"
+      ],
+      "candidateServices": [
+        "KAFIL-F0-SVC-06"
+      ],
+      "allocationNote": "Physical endpoints, protocols, gateway products and network paths have not been selected.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-005-integration-api-mediation.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-PLT-005-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-PLT-005-interface-register.csv",
+      "logicalComponentCount": 9,
+      "logicalInterfaceCount": 11,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-PLT-006",
+      "name": "Platform Runtime & Service Operations",
+      "partition": "PLATFORM_FOUNDATION_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "CROSS_CUTTING"
+      ],
+      "maturity": "PROPOSED_CROSS_CUTTING_SYSTEM_CANDIDATE",
+      "mission": "Operate the on-prem platform runtime and provide deployment, observability, incident response, backup, recovery and capacity management.",
+      "includedResponsibilities": [
+        "Compute and workload orchestration foundation",
+        "Platform configuration and secrets integration",
+        "Central logs, metrics, traces and audit pipelines",
+        "CI/CD, signed build and release controls",
+        "Backup/restore, disaster recovery and capacity operations"
+      ],
+      "explicitExclusions": [
+        "Undocumented production claims",
+        "Uncontrolled production changes",
+        "Treating dashboards as verification evidence"
+      ],
+      "logicalInputs": [
+        "Approved deployment artefacts",
+        "Runtime configurations and service SLOs",
+        "Service telemetry and incident reports"
+      ],
+      "logicalOutputs": [
+        "Runtime platform services",
+        "Health/capacity/incident telemetry",
+        "Release and recovery evidence"
+      ],
+      "candidateServices": [
+        "KAFIL-F0-SVC-08"
+      ],
+      "allocationNote": "On-prem hardware, orchestration distribution, storage and observability products remain unselected.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-PLT-006-platform-runtime-service-operations.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-PLT-006-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-PLT-006-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-EDG-001",
+      "name": "Central Edge Fleet & Release Management",
+      "partition": "FEDERATED_EDGE_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "EDGE_CONTROL_PLANE"
+      ],
+      "maturity": "PROPOSED_EDGE_SYSTEM_CANDIDATE",
+      "mission": "Centrally enroll, qualify, configure, govern and supervise Edge sites and release only approved signed workloads, models and policy bundles.",
+      "includedResponsibilities": [
+        "Fleet/site inventory and node lifecycle",
+        "Device trust and attestation policy integration",
+        "Signed policy and configuration distribution",
+        "Model/workload release staging and revocation",
+        "Sync gateway, fleet telemetry and quarantine management"
+      ],
+      "explicitExclusions": [
+        "Delegating central authority to Edge",
+        "Unreviewed policy/model promotion",
+        "Remote direct database access from Edge",
+        "Unbounded disconnected operation"
+      ],
+      "logicalInputs": [
+        "Site qualification and enrollment evidence",
+        "Approved policy/model/workload releases",
+        "Edge node status and signed synchronization batches"
+      ],
+      "logicalOutputs": [
+        "Signed scoped release bundles",
+        "Enrollment and lifecycle decisions",
+        "Central receipts, quarantine and fleet status"
+      ],
+      "candidateServices": [],
+      "allocationNote": "Maps conceptually to EDGE-M01…EDGE-M10; all are candidate central capabilities, not implemented services.",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-EDG-001-central-edge-fleet-release-management.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-EDG-001-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-EDG-001-interface-register.csv",
+      "logicalComponentCount": 10,
+      "logicalInterfaceCount": 12,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "verificationStatus": "NOT_RUN"
+    },
+    {
+      "systemId": "KAFIL-SYS-EDG-002",
+      "name": "Federated Edge Site Execution",
+      "partition": "FEDERATED_EDGE_SUBSYSTEM",
+      "primaryFunctionalAlignment": [
+        "EDGE_DATA_PLANE"
+      ],
+      "maturity": "PROPOSED_EDGE_SYSTEM_CANDIDATE",
+      "mission": "Provide a separately trusted local execution environment for approved source validation, minimization, bounded aggregate processing, advisory inference, encrypted buffering and controlled synchronization.",
+      "includedResponsibilities": [
+        "Local approved-source gateway",
+        "Schema/integrity validation and minimization",
+        "Allow-listed aggregate preprocessing and approved inference",
+        "Encrypted bounded local storage and event buffer",
+        "Store-and-forward synchronization and local observability",
+        "Signed update verification, safe degraded mode and quarantine"
+      ],
+      "explicitExclusions": [
+        "Local policy authoring or scope expansion",
+        "Consequential decision approval",
+        "Autonomous external action",
+        "Person-level surveillance, targeting or personal risk scoring",
+        "Unbounded raw-data export"
+      ],
+      "logicalInputs": [
+        "Signed site/node configuration",
+        "Approved source scope and schemas",
+        "Signed model and policy packages",
+        "Central synchronization receipts"
+      ],
+      "logicalOutputs": [
+        "Advisory inference products",
+        "Approved aggregate output batches",
+        "Local health, attestation and audit telemetry"
+      ],
+      "candidateServices": [],
+      "allocationNote": "Maps conceptually to EDGE-C01…EDGE-C14; device composition, hardware, software stack and site profiles are not designed.",
+      "technologyArchitectureStatus": "PROPOSED_REFERENCE_NO_SELECTION",
+      "technologyArchitectureDocument": "docs/08-deployment-infrastructure/16-edge-technology-architecture.md",
+      "systemDefinitionDocument": "docs/08-deployment-infrastructure/17-edge-site-execution-system-definition.md",
+      "technologyDecisionRegister": "system-catalog/edge-technology-decision-register.csv",
+      "profileTechnologyAllocation": "system-catalog/edge-profile-technology-allocation.csv",
+      "componentTechnologyMapping": "system-catalog/edge-component-technology-mapping.csv",
+      "technologyDecisionCount": 22,
+      "siteProfileCount": 5,
+      "mappedLogicalEdgeComponentCount": 14,
+      "technologySelectionStatus": "NOT_SELECTED",
+      "siteQualificationStatus": "NOT_QUALIFIED",
+      "detailedDesignStatus": "PROPOSED_SYSTEM_DEFINITION_DRAFT",
+      "detailedDesignDocument": "docs/04-logical-architecture/systems/SYS-EDG-002-federated-edge-site-execution.md",
+      "componentRegister": "system-catalog/KAFIL-SYS-EDG-002-component-register.csv",
+      "interfaceRegister": "system-catalog/KAFIL-SYS-EDG-002-interface-register.csv",
+      "logicalComponentCount": 12,
+      "logicalInterfaceCount": 14,
+      "verificationStatus": "NOT_RUN"
+    }
+  ],
+  "moduleAllocationSummary": {
+    "sourceModules": 69,
+    "candidateLogicalSystemGroups": 7,
+    "candidateServiceFamilies": 26,
+    "candidateServiceMappedModules": 68,
+    "implementationGateCounts": {
+      "RESTRICTED_REDESIGN": 20,
+      "ALLOWED_WITH_GUARDS": 23,
+      "AUTHORIZED_DEFENSIVE_ONLY": 2,
+      "GUARDED_HIGH_LEVEL": 18,
+      "GUARDED_HUMAN_GOVERNED": 5,
+      "EXCLUDE_OPERATIONAL_IMPLEMENTATION": 1
+    },
+    "proposedPrimaryAllocationCounts": {
+      "KAFIL-SYS-DOM-001": 12,
+      "KAFIL-SYS-DOM-002": 10,
+      "KAFIL-SYS-DOM-003": 10,
+      "KAFIL-SYS-DOM-004": 9,
+      "KAFIL-SYS-DOM-005": 8,
+      "KAFIL-SYS-DOM-006": 10,
+      "KAFIL-SYS-DOM-007": 10
+    },
+    "excludedFromOperationalAllocation": [
+      "L7::M7-D"
+    ],
+    "note": "Counts are inventory/traceability statistics, not approval, completion, implementation or qualification evidence."
+  },
+  "designGaps": [
+    "System boundaries and names have not been accepted by the System Owner.",
+    "Detailed decomposition below the logical-system level is not yet designed.",
+    "DA1/DM1 bounded-context conflict remains open.",
+    "F0 source decomposition and ownership remain unresolved.",
+    "M7-B / KAFIL-SVC-OPS-02 policy ownership crosses domain and platform trust concerns.",
+    "The 26 service families remain candidate deployable units.",
+    "27 source modules lack detailed input/output records in the inspected legacy architecture source; 42 matched records contain source discrepancies.",
+    "System-to-requirement allocation is not yet complete because source requirement recovery is partial.",
+    "Edge hardware, OS, runtime, local data stores, network, cryptographic trust anchor, inference engine and site profile remain not designed."
+  ],
+  "references": [
+    "docs/00-governance/06-controlled-architecture-baseline.md",
+    "docs/03-functional-architecture/01-seven-layer-functional-architecture.md",
+    "docs/04-logical-architecture/02-ddd-context-map.md",
+    "docs/04-logical-architecture/03-candidate-microservice-decomposition.md",
+    "module-catalog/69-module-source-catalog.json",
+    "module-catalog/candidate-service-catalog.json",
+    "module-catalog/edge-service-allocation.json"
+  ],
+  "systemDefinitionProgress": {
+    "totalSystems": 15,
+    "systemDefinitionDrafts": 15,
+    "systemsWithoutDefinitionDocument": 0,
+    "ownerAcceptedSystems": 0,
+    "newDefinitionDrafts": [
+      "KAFIL-SYS-DOM-003",
+      "KAFIL-SYS-DOM-004",
+      "KAFIL-SYS-DOM-005",
+      "KAFIL-SYS-DOM-006",
+      "KAFIL-SYS-DOM-007",
+      "KAFIL-SYS-PLT-005",
+      "KAFIL-SYS-PLT-006",
+      "KAFIL-SYS-EDG-001",
+      "KAFIL-SYS-EDG-002"
+    ],
+    "logicalComponentCount": 143,
+    "logicalInterfaceCount": 171,
+    "parserValidationStatus": "NOT_PARSER_VALIDATED",
+    "note": "All 15 logical system candidates now have definition documents. This is documentation coverage only; all remain proposed pending owner/domain/security/operations review. No implementation, parser validation or verification is claimed."
+  },
+  "definitionCoverageStatus": "15_OF_15_SYSTEM_DEFINITION_DOCUMENTS_DRAFTED",
+  "ownerAcceptanceStatus": "PENDING_SYSTEM_OWNER_AND_DOMAIN_REVIEW"
+}
