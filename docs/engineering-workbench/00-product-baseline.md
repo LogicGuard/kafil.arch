@@ -45,11 +45,11 @@ The reference repository README reports:
 
 - Seven functional layers (L1–L7) and a horizontal Common Data Fabric (F0).
 - A 69-module source catalogue and 133 imported diagram specifications.
-- 26 registered textual SysML v2 packages; parser validation is explicitly reported as not yet executed.
+- The current `main` tree contains 47 `.sysml` files. The manifest registers 46 packages; its status is `PENDING_CI_GLOBAL_MODEL_VALIDATION`. It records a previous successful parser run against commit `06f2ecc`, while the current `main` head is `89ec5a0` and triggers a new full validation run. The README's older 26-package count is stale.
 - Logical OpenAPI and AsyncAPI contracts, requirement traceability, architecture decisions, governance and validation registers.
 - Architecture issues and candidate service decompositions remain subject to review; proposed items must not be represented as approved or production-verified.
 
-These are repository-reported facts and require independent validation before they are treated as verified product capabilities.
+These are repository-reported facts and require independent validation before they are treated as verified product capabilities. The engineering repository already contains a dedicated KASW architecture proposal at `docs/00-governance/18-engineering-workbench-architecture.md` and a visualization/simulation phase-entry plan at `docs/00-governance/15-visualization-and-simulation-phase-entry-plan.md`. KASW is explicitly outside the KAFIL operational platform boundary. Its proposed logical architecture has five cooperating subsystems (baseline/provenance intake, model assurance, architecture visualization, scenario/simulation, governance/evidence) plus an isolated execution zone. This product charter must be treated as an application-repository implementation assessment aligned to that existing KASW design, not as a replacement architecture.
 
 ## 4. Product principles
 
@@ -155,7 +155,7 @@ Each element should have a stable identifier, type, name, description, lifecycle
 | WB-GAP-001 | Current application entry mounts the monograph, not the SysML visualizer | Product experience is report-centric | Design a workspace shell and preserve monograph as a mode/export |
 | WB-GAP-002 | Architecture data is distributed across TypeScript data modules | Model semantics and persistence may be coupled to presentation | Inventory data contracts and define adapters |
 | WB-GAP-003 | Existing SysML visualizer uses hard-coded node/connector arrays | Visual state can diverge from authoritative model | Replace with model-driven projections |
-| WB-GAP-004 | SysML parser validation is reported as not executed in the reference repository | Model conformance is unknown | Establish parser/toolchain validation gate |
+| WB-GAP-004 | Reference repository has a prior parser pass recorded for an older commit, but the current manifest remains pending global validation | Current-head parser status is not established by the historical pass | Verify the CI run for the exact current HEAD and preserve its report |
 | WB-GAP-005 | No test script is declared in the inspected application package manifest | Regression confidence is unclear | Audit existing tests and add explicit test commands |
 | WB-GAP-006 | AI dependency exists but full AI workflow is not yet evidenced | Presence of SDK may be mistaken for integrated copilot | Trace actual call sites, API boundary and secret handling |
 | WB-GAP-007 | Three.js is installed, but its product role is not established | Unnecessary 3D complexity or unused dependency | Decide 2D/3D use cases after interaction requirements |
@@ -192,4 +192,7 @@ The product is not considered complete until:
 
 ---
 
-**Current status:** Stage 0 in progress. This charter records the initial assessment and proposed target; it does not claim that the workbench, simulation engine or any unimplemented capability already exists.
+**Current status:** Stage 0 in progress. The KASW logical architecture and phase-entry plan already exist in the engineering reference repository; the application repository is a separate, much smaller React atlas/report application and does not yet implement that full workbench. This charter records the initial application assessment and alignment; it does not claim that the workbench, simulation engine or any unimplemented capability already exists.
+
+**Reference repository HEAD inspected:** `LogicGuard/kafil-system-architecture@89ec5a00156e7d292f493ca6a2073c87ce15be98`.
+**Application working branch:** `feat/engineering-workbench-foundation`.
