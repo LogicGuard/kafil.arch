@@ -437,7 +437,7 @@ function ArchitectureExplorer() {
         </div>
       ) : mode === '3d' ? (
         <div className="grid gap-4 2xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.7fr)]">
-          <Architecture3DCanvas selectedLayerId={selectedLayerId} onSelectLayer={(id) => { setSelectedLayerId(id); setSelectedModuleId(null); }} />
+          <Architecture3DCanvas selectedLayerId={selectedLayerId} onSelectLayer={(id) => { setSelectedLayerId(id); setSelectedModuleId(null); }} onSelectModule={(canonicalModuleId) => { const allocationLayer = KAFIL_SOURCE_MODULES.find((module) => module.canonicalId === canonicalModuleId)?.layer; if (allocationLayer) setSelectedLayerId(allocationLayer); setSelectedModuleId(canonicalModuleId); setQuery(canonicalModuleId); setMode('catalog'); }} />
           <div className="space-y-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex items-center justify-between"><StatusPill label="3D LAYER INSPECTOR" tone="info" /><span className="font-mono text-[10px] text-slate-400" dir="ltr">{selectedLayer.code}</span></div>
