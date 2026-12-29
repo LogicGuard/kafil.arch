@@ -25,8 +25,8 @@
 - The 2D SVG canvas shows F0 as a horizontal Common Data Fabric and L1–L7 as seven functional layers.
 - The module catalogue uses 69 canonical source records from the architecture repository, not the older presentation catalogue.
 - The module inspector retains canonical ID, legacy source ID, source mission, source mechanism, source target, implementation class, implementation boundary, engineering status and source blob provenance.
-- A Three.js 3D atlas provides orbit, zoom and selection of all 69 canonical module nodes, with selection routed back to the canonical module inspector. The geometry is a projection of the source catalogue; it is not a SysML parser or proof of semantic conformance.
-- The Model Registry exposes 3 proposed partitions (7/6/2), 15 logical-system candidates, 47 SysML manifest packages, 69 module allocations and implementation gates, 38 service candidates and operating profiles, 15 system interfaces and 72 diagram-to-SysML candidate mappings.
+- A Three.js 3D atlas provides orbit, zoom and selection of all 69 canonical module nodes, with selection routed back to the canonical module inspector. Three.js is lazy-loaded only when the 3D view is opened. The geometry is a projection of the source catalogue; it is not a SysML parser or proof of semantic conformance.
+- The Model Registry exposes 3 proposed partitions (7/6/2), 15 logical-system candidates, 47 SysML manifest packages, 69 module allocations and implementation gates, 38 service candidates and operating profiles, 15 logical interfaces with producer/consumer, identity, contract, protocol and error-handling fields, and 72 diagram-to-SysML candidate mappings.
 - A service dependency topology visualizes 38 candidate service nodes by L1–L7, draws only explicit source-register dependencies, and reports unresolved external references rather than inventing endpoints.
 - The registry visibly distinguishes proposals, restricted/excluded gates, missing design records, external library references, parser state, semantic status and unreviewed view mappings. It does not label candidate systems or diagram mappings as accepted.
 
@@ -57,7 +57,7 @@ Pinned reference inventory:
 - 47 SysML source files and 47 package entries in the current model manifest.
 - 72 Mermaid source views and 133 historical/source diagram specifications; these are separate inventories.
 
-The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMANTICALLY_VALIDATED`. It records a previous successful parser run for a different commit. Older documentation contains inconsistent counts (including 46 packages); the application uses the current manifest and flags the documentation discrepancy. A new pinned MontiCore parser job is running against the current reference integration branch; no parser pass for the captured HEAD is claimed. Static baseline checks, JSON Schema Draft 2020-12 compilation (57 schemas), OpenAPI/AsyncAPI lint and Mermaid 12.2.0 rendering (72 views) have passed on the integration branch; these checks do not imply SysML semantic conformance or visual model acceptance.
+The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMANTICALLY_VALIDATED`. It records a previous successful parser run for a different commit. An earlier diagnostic CI run parsed each file independently and failed to resolve cross-package references; that run is not a valid global-model verdict. The validator has now been corrected to invoke the pinned MontiCore CLI once against the complete `sysml/` directory, allowing the CLI to create symbol tables for all ASTs before resolving cross-package references. The new global-context run is in progress; no parser pass for the current HEAD is claimed yet. Static baseline checks, JSON Schema Draft 2020-12 compilation (57 schemas), OpenAPI/AsyncAPI lint and Mermaid 12.2.0 rendering (72 views) are separate checks and do not imply SysML semantic conformance or visual model acceptance.
 
 ## 3. Architecture decisions for the next implementation increment
 
@@ -71,7 +71,7 @@ The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMAN
 
 ## 4. Known gaps — deliberately not represented as implemented
 
-- No full SysML v2 parser/interchange adapter is wired into the React application.
+- No full SysML v2 parser/interchange adapter is wired into the React application; package text remains linked to the pinned source commit and parser validation is performed in the reference-repository CI.
 - The typed adapter and registry cover the imported source inventories, but there is not yet a complete global semantic model graph for all 47 packages, parts, ports, connectors, behaviors and verification elements.
 - The 72 Mermaid mappings are candidate package links; element-level source-ID matching, visual review and semantic conformance remain incomplete.
 - No production simulation worker, sandbox, scheduler, model calibration workflow or independent simulation validation exists in the application.
@@ -114,7 +114,7 @@ The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMAN
 
 ## 6. Current gate
 
-**Delivered:** initial shell, read-only dual-repository snapshot, 2D/3D projections for all 69 canonical modules, model registry for systems/SysML/services/traceability, 38-service dependency topology, deterministic service-continuity preview, seeded Monte Carlo preview, presentation storyboard and assurance dashboard. Application CI passed TypeScript, unit tests and production build on the current branch commit noted above.
+**Delivered:** initial shell, read-only dual-repository snapshot, 2D/3D projections for all 69 canonical modules, model registry for systems/SysML/modules/interfaces/services/requirements/traceability, 38-service dependency topology, deterministic service-continuity preview, seeded Monte Carlo preview, presentation storyboard and assurance dashboard. Application CI passed TypeScript, unit tests and production build on the latest previously checked app commit; the interface-registry increment is being rechecked.
 
 **Not yet passed:** parser validation of the current reference HEAD, full SysML semantic model/import, element-level diagram conformance, production-isolated KASW-X simulation, scientific calibration/independent result validation, persistent run evidence and architecture owner acceptance.
 
