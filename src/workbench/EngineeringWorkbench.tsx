@@ -648,7 +648,7 @@ function SimulationLab() {
                   <div className="mt-2 flex justify-between font-mono text-[7px] text-slate-400" dir="ltr"><span>{monteCarloResult.p10ContinuityPercent.toFixed(0)}%</span><span>{monteCarloResult.p90ContinuityPercent.toFixed(0)}%</span></div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[9px]">
-                  <div className="rounded-lg bg-amber-50 p-2"><div className="text-[8px] text-amber-800">P(CONTINUITY < 95%)</div><div className="mt-1 font-mono font-bold text-amber-950" dir="ltr">{monteCarloResult.probabilityBelow95Percent.toFixed(1)}%</div></div>
+                  <div className="rounded-lg bg-amber-50 p-2"><div className="text-[8px] text-amber-800">P(CONTINUITY BELOW 95%)</div><div className="mt-1 font-mono font-bold text-amber-950" dir="ltr">{monteCarloResult.probabilityBelow95Percent.toFixed(1)}%</div></div>
                   <div className="rounded-lg bg-slate-50 p-2"><div className="text-[8px] text-slate-500">MEAN UNSERVED</div><div className="mt-1 font-mono font-bold text-slate-900" dir="ltr">{monteCarloResult.meanUnservedDemand.toFixed(1)}</div></div>
                 </div>
                 <div className="break-all font-mono text-[7px] text-slate-400" dir="ltr">{monteCarloResult.engine} · SEED {monteCarloResult.options.seed}</div>
