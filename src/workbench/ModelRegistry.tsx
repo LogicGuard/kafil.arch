@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeftRight,
   Boxes,
   CheckCircle2,
   ChevronDown,
@@ -28,6 +29,7 @@ import {
   KAFIL_SERVICE_OPERATING_PROFILES,
   KAFIL_SYSML_MANIFEST,
   KAFIL_SYSTEM_DECOMPOSITION,
+  KAFIL_SYSTEM_INTERFACES,
   getPackagesByDependency,
   getSystemForModule,
   getSystemModules,
@@ -39,12 +41,13 @@ import {
 } from './referenceModel';
 import { KAFIL_REFERENCE_BASELINE } from './referenceBaseline';
 
-type RegistryTab = 'systems' | 'sysml' | 'modules' | 'services' | 'dependencies' | 'requirements' | 'views';
+type RegistryTab = 'systems' | 'sysml' | 'modules' | 'interfaces' | 'services' | 'dependencies' | 'requirements' | 'views';
 
 const TABS: Array<{ id: RegistryTab; label: string; icon: typeof Network }> = [
   { id: 'systems', label: 'تجزیه سیستم‌ها', icon: Boxes },
   { id: 'sysml', label: 'بسته‌های SysML', icon: Code2 },
   { id: 'modules', label: 'ردیابی ماژول‌ها', icon: Layers3 },
+  { id: 'interfaces', label: 'رجیستری رابط‌ها', icon: ArrowLeftRight },
   { id: 'services', label: 'کاتالوگ سرویس‌ها', icon: Workflow },
   { id: 'dependencies', label: 'توپولوژی وابستگی', icon: Network },
   { id: 'requirements', label: 'نیازمندی و شواهد', icon: ShieldCheck },
@@ -284,6 +287,93 @@ function ModuleTraceTab() {
           </table>
           {rows.length === 0 && <div className="p-8 text-center text-[10px] text-slate-500">نتیجه‌ای پیدا نشد.</div>}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function InterfaceRegistryTab() {
+  const [query, setQuery] = useState('');
+  const [classFilter, setClassFilter] = useState('ALL');
+  const [selectedId, setSelectedId] = useState(KAFIL_SYSTEM_INTERFACES[0]?.interface_id ?? '');
+  const records = KAFIL_SYSTEM_INTERFACES;
+  const classes = ['ALL', ...Array.from(new Set(records.map((record) => record.interface_class)))];
+  const filtered = records.filter((record) => {
+    const q = query.trim().toLowerCase();
+    const fields = [
+      record.interface_id,
+      record.producer_scope,
+      record.consumer_scope,
+      record.direction,
+      record.interface_class,
+      record.information_exchange,
+      record.identity_authority,
+      record.authorization_and_purpose,
+      record.schema_or_contract,
+      record.protocol_or_transport,
+      record.error_and_recovery,
+      record.status,
+    ];
+    return (!q || fields.some((value) => value.toLowerCase().includes(q)))
+      && (classFilter === 'ALL' || record.interface_class === classFilter);
+  });
+  const selected = records.find((record) => record.interface_id === selectedId) ?? filtered[0];
+  const external = (scope: string) =>
+    scope.includes('external') || scope.includes('Any ') || scope.includes('All ')
+      || scope.includes('Approved ') || scope.includes('Authorized ');
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <Metric icon={ArrowLeftRight} label="Logical interfaces" value={String(records.length)} detail="رجیستری سطح سیستم" />
+        <Metric icon={Network} label="Interface classes" value={String(classes.length - 1)} detail="کلاس‌های تبادل ثبت‌شده" />
+        <Metric icon={ShieldAlert} label="Not designed" value={String(records.filter((record) => record.status === 'LOGICAL_ONLY_NOT_DESIGNED').length)} detail="قرارداد/پروتکل اجرایی انتخاب نشده" />
+        <Metric icon={CircleHelp} label="Protocol decisions" value={String(records.filter((record) => record.protocol_or_transport === 'NOT_SELECTED').length)} detail="نیازمند طراحی و کنترل رابط" />
+      </div>
+      <div className="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-white p-3">
+        <div className="min-w-[220px] flex-1"><SearchBox value={query} onChange={setQuery} placeholder="جست‌وجوی سیستم تولیدکننده، مصرف‌کننده، کلاس یا قرارداد..." /></div>
+        <select value={classFilter} onChange={(event) => setClassFilter(event.target.value)} className="max-w-[260px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[9px]">
+          {classes.map((value) => <option key={value} value={value}>{value === 'ALL' ? 'همه کلاس‌های رابط' : value}</option>)}
+        </select>
+      </div>
+      <div className="grid gap-3 2xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-100 p-3"><span className="text-[10px] font-black">System Interface Control Register</span><span className="font-mono text-[9px] text-slate-500" dir="ltr">{filtered.length} / {records.length}</span></div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[900px] border-collapse text-right">
+              <thead className="sticky top-0 z-10 bg-slate-100 text-[8px] text-slate-600"><tr><th className="p-2">Interface ID</th><th className="p-2">Producer scope</th><th className="p-2">Consumer scope</th><th className="p-2">Direction</th><th className="p-2">Class</th><th className="p-2">Status</th></tr></thead>
+              <tbody>{filtered.map((record) => <tr key={record.interface_id} onClick={() => setSelectedId(record.interface_id)} className={'cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50 ' + (selectedId === record.interface_id ? 'bg-teal-50/70' : '')}>
+                <td className="p-2 font-mono text-[8px] font-bold text-teal-800" dir="ltr">{record.interface_id}</td>
+                <td className="max-w-[250px] p-2 text-[8px] leading-5 text-slate-700">{record.producer_scope}</td>
+                <td className="max-w-[250px] p-2 text-[8px] leading-5 text-slate-700">{record.consumer_scope}</td>
+                <td className="p-2 font-mono text-[8px] text-slate-600" dir="ltr">{record.direction}</td>
+                <td className="p-2 font-mono text-[8px] text-slate-600" dir="ltr">{record.interface_class}</td>
+                <td className="p-2"><RecordStatus value={record.status} /></td>
+              </tr>)}</tbody>
+            </table>
+            {filtered.length === 0 && <div className="p-8 text-center text-[10px] text-slate-500">رابطی با این فیلتر پیدا نشد.</div>}
+          </div>
+        </div>
+        {selected ? (
+          <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2"><div><div className="font-mono text-[9px] font-bold text-teal-800" dir="ltr">{selected.interface_id}</div><h3 className="mt-1 text-sm font-black text-slate-900">{selected.interface_class}</h3></div><RecordStatus value={selected.status} /></div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">PRODUCER</div><p className="mt-1 text-[9px] leading-5 text-slate-700">{selected.producer_scope}</p></div>
+              <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">CONSUMER</div><p className="mt-1 text-[9px] leading-5 text-slate-700">{selected.consumer_scope}</p></div>
+            </div>
+            <div><div className="text-[8px] font-bold text-slate-500">INFORMATION EXCHANGE</div><p className="mt-1 text-[9px] leading-6 text-slate-700">{selected.information_exchange}</p></div>
+            <div><div className="text-[8px] font-bold text-slate-500">IDENTITY AUTHORITY</div><p className="mt-1 text-[9px] leading-6 text-slate-700">{selected.identity_authority}</p></div>
+            <div className="rounded-lg border border-cyan-100 bg-cyan-50 p-3"><div className="text-[8px] font-bold text-cyan-900">AUTHORIZATION AND PURPOSE</div><p className="mt-1 text-[9px] leading-6 text-cyan-950">{selected.authorization_and_purpose}</p></div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rounded-lg border border-slate-100 p-3"><div className="text-[8px] text-slate-500">SCHEMA / CONTRACT</div><p className="mt-1 text-[9px] leading-5 text-slate-700">{selected.schema_or_contract}</p></div>
+              <div className="rounded-lg border border-slate-100 p-3"><div className="text-[8px] text-slate-500">PROTOCOL / TRANSPORT</div><p className="mt-1 font-mono text-[8px] leading-5 text-slate-700" dir="ltr">{selected.protocol_or_transport}</p></div>
+            </div>
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3"><div className="text-[8px] font-bold text-amber-900">ERROR AND RECOVERY</div><p className="mt-1 text-[9px] leading-6 text-amber-950">{selected.error_and_recovery}</p></div>
+            <div className="text-[8px] text-slate-500">جهت رابط و نوع تبادل: <span className="font-mono text-slate-700" dir="ltr">{selected.direction}</span></div>
+          </div>
+        ) : <div className="rounded-xl border border-dashed border-slate-200 bg-white p-6 text-[10px] text-slate-500">رابطی انتخاب نشده است.</div>}
+      </div>
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-[9px] leading-6 text-amber-950">
+        این رجیستری قرارداد سطح منطقی است. پروتکل، Schema، مسیر احراز هویت و semantics خطا که به‌صورت TBD یا NOT_SELECTED آمده‌اند، هنوز طراحی/تأیید اجرایی نشده‌اند؛ هیچ endpoint یا اتصال زنده از این رکوردها استنتاج نمی‌شود.
       </div>
     </div>
   );
@@ -618,6 +708,7 @@ export function ModelRegistry() {
       {activeTab === 'systems' && <SystemDecompositionTab />}
       {activeTab === 'sysml' && <SysMLPackagesTab />}
       {activeTab === 'modules' && <ModuleTraceTab />}
+      {activeTab === 'interfaces' && <InterfaceRegistryTab />}
       {activeTab === 'services' && <ServiceCatalogTab />}
       {activeTab === 'dependencies' && <ServiceDependencyTopologyTab />}
       {activeTab === 'requirements' && <RequirementTraceTab />}
