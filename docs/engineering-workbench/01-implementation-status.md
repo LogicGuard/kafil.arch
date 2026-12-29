@@ -27,6 +27,7 @@
 - The module inspector retains canonical ID, legacy source ID, source mission, source mechanism, source target, implementation class, implementation boundary, engineering status and source blob provenance.
 - A Three.js 3D atlas provides orbit, zoom and selection of all 69 canonical module nodes, with selection routed back to the canonical module inspector. The geometry is a projection of the source catalogue; it is not a SysML parser or proof of semantic conformance.
 - The Model Registry exposes 3 proposed partitions (7/6/2), 15 logical-system candidates, 47 SysML manifest packages, 69 module allocations and implementation gates, 38 service candidates and operating profiles, 15 system interfaces and 72 diagram-to-SysML candidate mappings.
+- A service dependency topology visualizes 38 candidate service nodes by L1–L7, draws only explicit source-register dependencies, and reports unresolved external references rather than inventing endpoints.
 - The registry visibly distinguishes proposals, restricted/excluded gates, missing design records, external library references, parser state, semantic status and unreviewed view mappings. It does not label candidate systems or diagram mappings as accepted.
 
 ### Simulation preview
@@ -76,7 +77,7 @@ The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMAN
 - No production simulation worker, sandbox, scheduler, model calibration workflow or independent simulation validation exists in the application.
 - The browser preview has no persistent run store and is not a KASW-X execution.
 - Gemini is not yet connected to controlled model-query and reviewable model-mutation workflows. The SDK dependency alone is not treated as an implemented copilot.
-- The latest application CI run is checking TypeScript, tests and production build; no green result is claimed until the exact branch HEAD completes all three jobs.
+- Application CI passed on commit `85c4622bc1130bfc1e230d0f02a494f2f5152f97`: TypeScript check, unit tests and production build all completed successfully. This validates the application branch build/tests, not semantic approval of the KAFIL architecture.
 - Authentication, multi-user collaboration, database persistence, audit store and deployment qualification remain open.
 
 ## 5. Next engineering increments
@@ -113,8 +114,8 @@ The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMAN
 
 ## 6. Current gate
 
-**Delivered:** initial shell, read-only dual-repository snapshot, 2D/3D projections for all 69 canonical modules, model registry for systems/SysML/services/traceability, deterministic service-continuity preview, seeded Monte Carlo preview, presentation storyboard and assurance dashboard.
+**Delivered:** initial shell, read-only dual-repository snapshot, 2D/3D projections for all 69 canonical modules, model registry for systems/SysML/services/traceability, 38-service dependency topology, deterministic service-continuity preview, seeded Monte Carlo preview, presentation storyboard and assurance dashboard. Application CI passed TypeScript, unit tests and production build on the current branch commit noted above.
 
-**Not yet passed:** application CI for the latest branch HEAD, parser validation of the current reference HEAD, full SysML semantic model/import, element-level diagram conformance, production-isolated KASW-X simulation, scientific calibration/independent result validation, persistent run evidence and architecture owner acceptance.
+**Not yet passed:** parser validation of the current reference HEAD, full SysML semantic model/import, element-level diagram conformance, production-isolated KASW-X simulation, scientific calibration/independent result validation, persistent run evidence and architecture owner acceptance.
 
 This status is intentionally conservative. A visible feature is not treated as a validated engineering capability until its corresponding evidence exists.
