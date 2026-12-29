@@ -7,6 +7,7 @@ import { getSourceModulesForLayer } from './referenceModel';
 interface Architecture3DCanvasProps {
   selectedLayerId: string;
   onSelectLayer: (layerId: string) => void;
+  onSelectModule: (canonicalModuleId: string) => void;
 }
 
 function makeTextSprite(text: string, color: string, background = 'rgba(12, 23, 32, 0.82)') {
@@ -38,16 +39,18 @@ function makeTextSprite(text: string, color: string, background = 'rgba(12, 23, 
   return sprite;
 }
 
-export function Architecture3DCanvas({ selectedLayerId, onSelectLayer }: Architecture3DCanvasProps) {
+export function Architecture3DCanvas({ selectedLayerId, onSelectLayer, onSelectModule }: Architecture3DCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const callbackRef = useRef(onSelectLayer);
+  const moduleCallbackRef = useRef(onSelectModule);
   const selectedRef = useRef(selectedLayerId);
   const layerMeshesRef = useRef<Map<string, THREE.Mesh>>(new Map());
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   useEffect(() => {
     callbackRef.current = onSelectLayer;
-  }, [onSelectLayer]);
+    moduleCallbackRef.current = onSelectModule;
+  }, [onSelectLayer, onSelectModule]);
 
   useEffect(() => {
     selectedRef.current = selectedLayerId;
@@ -165,19 +168,21 @@ export function Architecture3DCanvas({ selectedLayerId, onSelectLayer }: Archite
         scene.add(layerLabel);
       }
 
-      const modules = getSourceModulesForLayer(layer.code).slice(0, 5);
-      const positions = [-2.3, -1.15, 0, 1.15, 2.3];
+      const modules = getSourceModulesForLayer(layer.code);
       modules.forEach((module, moduleIndex) => {
+        const angle = (moduleIndex / Math.max(1, modules.length)) * Math.PI * 2 - Math.PI / 2;
+        const moduleX = Math.cos(angle) * 2.55;
+        const moduleZ = Math.sin(angle) * 0.82;
         const gateMaterial = module.implementationClass === 'ALLOWED_WITH_GUARDS' || module.implementationClass === 'GUARDED_HUMAN_GOVERNED'
           ? '#3b998e'
           : module.implementationClass === 'EXCLUDE_OPERATIONAL_IMPLEMENTATION'
             ? '#a46a56'
             : '#526c7a';
         const node = new THREE.Mesh(
-          new THREE.BoxGeometry(0.54, 0.3, 0.54),
+          new THREE.BoxGeometry(0.34, 0.22, 0.34),
           new THREE.MeshStandardMaterial({ color: gateMaterial, metalness: 0.42, roughness: 0.38 }),
         );
-        node.position.set(positions[moduleIndex], y + 0.31, 0);
+        node.position.set(moduleX, y + 0.29, moduleZ);
         node.userData.layerId = layer.id;
         node.userData.moduleId = module.canonicalId;
         scene.add(node);
@@ -192,8 +197,8 @@ export function Architecture3DCanvas({ selectedLayerId, onSelectLayer }: Archite
 
         const nodeLabel = makeTextSprite(module.sourceId, '#d9eeeb');
         if (nodeLabel) {
-          nodeLabel.position.set(positions[moduleIndex], y + 0.68, 0.12);
-          nodeLabel.scale.set(0.72, 0.2, 1);
+          nodeLabel.position.set(moduleX, y + 0.52, moduleZ + 0.02);
+          nodeLabel.scale.set(0.48, 0.14, 1);
           scene.add(nodeLabel);
         }
       });
@@ -253,8 +258,14 @@ export function Architecture3DCanvas({ selectedLayerId, onSelectLayer }: Archite
       pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const intersections = raycaster.intersectObjects(pickables, false);
-      const layerId = intersections[0]?.object.userData.layerId;
-      if (typeof layerId === 'string' && layerId !== 'FABRIC') callbackRef.current(layerId);
+      const picked = intersections[0]?.object;
+      const moduleId = picked?.userData.moduleId;
+      const layerId = picked?.userData.layerId;
+      if (typeof moduleId === 'string') {
+        moduleCallbackRef.current(moduleId);
+      } else if (typeof layerId === 'string' && layerId !== 'FABRIC') {
+        callbackRef.current(layerId);
+      }
     };
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
@@ -312,10 +323,10 @@ export function Architecture3DCanvas({ selectedLayerId, onSelectLayer }: Archite
       )}
       <div className="pointer-events-none absolute right-4 top-4 rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-[9px] leading-5 text-slate-300 backdrop-blur">
         <div className="font-mono text-teal-300" dir="ltr">3D SYSTEM ATLAS</div>
-        چرخش: کشیدن · بزرگ‌نمایی: اسکرول · انتخاب: کلیک روی لایه
+        چرخش: کشیدن · بزرگ‌نمایی: اسکرول · انتخاب: کلیک روی لایه یا ماژول
       </div>
       <div className="pointer-events-none absolute bottom-4 left-4 rounded-lg border border-white/10 bg-slate-950/70 px-3 py-2 text-[8px] font-mono text-slate-400" dir="ltr">
-        THREE.JS / WEBGL · READ-ONLY MODEL VIEW
+        THREE.JS / WEBGL · 69 CANONICAL MODULE NODES
       </div>
     </div>
   );
