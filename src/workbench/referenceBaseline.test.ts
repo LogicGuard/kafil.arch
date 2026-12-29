@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import baseline from './reference-baseline.json';
+
+test('application uses a pinned two-repository baseline snapshot', () => {
+  assert.equal(baseline.snapshotId, 'KAFIL-BASELINE-2026-12-29-001');
+  assert.match(baseline.repositories.application.commitSha, /^[a-f0-9]{40}$/);
+  assert.match(baseline.repositories.architecture.commitSha, /^[a-f0-9]{40}$/);
+  assert.equal(baseline.repositories.architecture.name, 'kafil-system-architecture');
+});
+
+test('snapshot declares read-only and isolated simulation constraints', () => {
+  assert.equal(baseline.constraints.repositoryImportMode, 'READ_ONLY_PINNED_SNAPSHOT');
+  assert.equal(baseline.constraints.operationalKafilNetworkAccess, false);
+  assert.equal(baseline.constraints.externalActuation, false);
+  assert.equal(baseline.constraints.humanReviewForConsequentialUse, true);
+  assert.equal(baseline.sourceArtifacts[0].itemCount, 69);
+});
