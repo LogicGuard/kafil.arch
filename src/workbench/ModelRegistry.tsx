@@ -1,8 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowDown,
-  ArrowUpRight,
   Boxes,
   CheckCircle2,
   ChevronDown,
@@ -255,7 +253,6 @@ function ModuleTraceTab() {
   const [query, setQuery] = useState('');
   const [gate, setGate] = useState('ALL');
   const rows = KAFIL_MODULE_SYSTEM_ALLOCATIONS.filter((record) => {
-    const source = KAFIL_MODULE_SYSTEM_ALLOCATIONS.length ? record : null;
     const q = query.trim().toLowerCase();
     const system = getSystemForModule(record.canonical_module_id);
     const fields = [record.canonical_module_id, record.source_module_id, record.source_layer, record.primary_system_candidate_id, record.candidate_service_id, record.implementation_gate, record.internal_design_status, system?.name ?? ''];
@@ -376,7 +373,6 @@ function DiagramMapTab() {
 
 export function ModelRegistry() {
   const [activeTab, setActiveTab] = useState<RegistryTab>('systems');
-  const moduleCounts = KAFIL_SYSTEM_DECOMPOSITION.moduleAllocationSummary.implementationGateCounts;
   const [showSourceDetails, setShowSourceDetails] = useState(false);
   return (
     <div className="space-y-5">
