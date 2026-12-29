@@ -33,7 +33,8 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react';
-import { ARCHITECTURE_LAYERS, type ArchitectureModule, type LayerSpec } from '../engine/architecture';
+import { ARCHITECTURE_LAYERS, type LayerSpec } from '../engine/architecture';
+import { KAFIL_SOURCE_MODULES, getImplementationClassLabel, getImplementationClassTone, getSourceModulesForLayer, type SourceModule } from './referenceModel';
 import { KafilVectorLogo } from '../components/brand/KafilVectorLogo';
 import { KAFIL_REFERENCE_BASELINE } from './referenceBaseline';
 import {
@@ -46,7 +47,7 @@ import {
 type WorkbenchView = 'overview' | 'architecture' | 'simulation' | 'studio' | 'assurance';
 
 const operationalLayers = ARCHITECTURE_LAYERS.filter((layer) => layer.id !== 'FABRIC');
-const sourceModulesInCanvas = ARCHITECTURE_LAYERS.reduce((total, layer) => total + layer.modules.length, 0);
+const sourceModulesInCanvas = KAFIL_SOURCE_MODULES.length;
 
 const navigation: Array<{ id: WorkbenchView; label: string; subtitle: string; icon: LucideIcon }> = [
   { id: 'overview', label: 'نمای کلی', subtitle: 'وضعیت مبنا و پروژه', icon: LayoutDashboard },
@@ -282,7 +283,7 @@ function ArchitectureCanvas({
 }: {
   selectedLayerId: string;
   onSelectLayer: (layerId: string) => void;
-  onSelectModule: (module: ArchitectureModule, layer: LayerSpec) => void;
+  onSelectModule: (module: SourceModule, layer: LayerSpec) => void;
 }) {
   const rowTop = (index: number) => 106 + index * 73;
   return (
@@ -291,11 +292,11 @@ function ArchitectureCanvas({
       <div className="relative mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[10px] font-bold text-slate-300">
           <span className="h-2 w-2 rounded-full bg-teal-400" />
-          MODEL-DERIVED VIEW / LAYER DECOMPOSITION
+          MODEL-DERIVED VIEW / CANONICAL SOURCE CATALOG
         </div>
         <div className="flex gap-3 text-[9px] text-slate-400">
-          <span className="flex items-center gap-1"><span className="h-1.5 w-4 rounded bg-teal-400" /> جریان داده</span>
-          <span className="flex items-center gap-1"><span className="h-1.5 w-4 rounded border border-dashed border-orange-300" /> زیرساخت افقی F0</span>
+          <span className="flex items-center gap-1"><span className="h-1.5 w-4 rounded bg-teal-400" /> جریان اطلاعاتی</span>
+          <span className="flex items-center gap-1"><span className="h-1.5 w-4 rounded border border-dashed border-orange-300" /> F0 افقی</span>
         </div>
       </div>
       <svg viewBox="0 0 940 630" role="img" aria-label="دیاگرام لایه‌ای معماری کفیل" className="relative z-10 w-full">
@@ -316,6 +317,7 @@ function ArchitectureCanvas({
         {operationalLayers.map((layer, index) => {
           const y = rowTop(index);
           const selected = layer.id === selectedLayerId;
+          const layerModules = getSourceModulesForLayer(layer.code);
           return (
             <g key={layer.id} role="button" tabIndex={0} aria-label={'انتخاب ' + layer.titleFa} onClick={() => onSelectLayer(layer.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') onSelectLayer(layer.id); }} className="cursor-pointer">
               {index < operationalLayers.length - 1 && (
@@ -325,26 +327,26 @@ function ArchitectureCanvas({
               <rect x="34" y={y} width="7" height="58" rx="3" fill={layer.colorHex} />
               <text x="875" y={y + 23} fill="#f3f6f7" fontSize="14" fontWeight="700" textAnchor="end">{layer.code} · {layer.titleFa}</text>
               <text x="875" y={y + 42} fill="#9eafb8" fontSize="9" textAnchor="end">{layer.titleEn}</text>
-              <text x="61" y={y + 23} fill="#e0b886" fontSize="11" fontWeight="700" textAnchor="start">{layer.modules.length} MODULES</text>
-              <text x="61" y={y + 40} fill="#81969e" fontSize="8" textAnchor="start">LATENCY {layer.latencySla}</text>
-              {layer.modules.slice(0, 3).map((module, moduleIndex) => {
+              <text x="61" y={y + 23} fill="#e0b886" fontSize="11" fontWeight="700" textAnchor="start">{layerModules.length} MODULES</text>
+              <text x="61" y={y + 40} fill="#81969e" fontSize="8" textAnchor="start">SOURCE GATE CONTROLLED</text>
+              {layerModules.slice(0, 3).map((module, moduleIndex) => {
                 const x = 225 + moduleIndex * 211;
                 return (
-                  <g key={module.id} onClick={(event) => { event.stopPropagation(); onSelectModule(module, layer); }}>
+                  <g key={module.canonicalId} onClick={(event) => { event.stopPropagation(); onSelectModule(module, layer); }}>
                     <rect x={x} y={y + 10} width="194" height="38" rx="6" fill="#23333d" stroke="#3c525c" />
-                    <text x={x + 180} y={y + 25} fill="#78d4c5" fontSize="8" textAnchor="end" fontWeight="700">{module.id}</text>
-                    <text x={x + 180} y={y + 39} fill="#e0e7ea" fontSize="9" textAnchor="end">{module.name.length > 22 ? module.name.slice(0, 21) + '…' : module.name}</text>
+                    <text x={x + 180} y={y + 25} fill="#78d4c5" fontSize="8" textAnchor="end" fontWeight="700">{module.sourceId}</text>
+                    <text x={x + 180} y={y + 39} fill="#e0e7ea" fontSize="9" textAnchor="end">{module.sourceName.length > 22 ? module.sourceName.slice(0, 21) + '…' : module.sourceName}</text>
                   </g>
                 );
               })}
-              {layer.modules.length > 3 && <text x="205" y={y + 35} fill="#96a7ad" fontSize="9" textAnchor="end">+{layer.modules.length - 3}</text>}
+              {layerModules.length > 3 && <text x="205" y={y + 35} fill="#96a7ad" fontSize="9" textAnchor="end">+{layerModules.length - 3}</text>}
             </g>
           );
         })}
         <path d="M 18 568 V 110" stroke="#d4a477" strokeWidth="1.4" strokeDasharray="5 5" opacity="0.65" />
         <path d="M 18 110 l -4 8 h 8 z" fill="#d4a477" />
         <text x="12" y="340" fill="#d4a477" fontSize="8" textAnchor="middle" transform="rotate(-90 12 340)">GOVERNED FEEDBACK / HUMAN REVIEW</text>
-        <text x="900" y="616" fill="#71848c" fontSize="8" textAnchor="end">SOURCE-LINKED VIEW · F0 + L1–L7 · NOT AN ACCEPTANCE RECORD</text>
+        <text x="900" y="616" fill="#71848c" fontSize="8" textAnchor="end">SOURCE-LINKED VIEW · 69 CANONICAL MODULES · REVIEW STATUS RETAINED</text>
       </svg>
       <div className="relative mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-[9px] text-slate-400">
         <span>برای انتخاب هر لایه یا ماژول روی گره کلیک کن.</span>
@@ -361,25 +363,36 @@ function ArchitectureExplorer() {
   const [mode, setMode] = useState<'canvas' | 'catalog'>('canvas');
 
   const selectedLayer = ARCHITECTURE_LAYERS.find((layer) => layer.id === selectedLayerId) ?? ARCHITECTURE_LAYERS[0];
-  const allModules = ARCHITECTURE_LAYERS.flatMap((layer) => layer.modules.map((module) => ({ module, layer })));
+  const allModules = KAFIL_SOURCE_MODULES.map((module) => {
+    const layer = ARCHITECTURE_LAYERS.find((candidate) => candidate.code === module.layer);
+    return layer ? { module, layer } : null;
+  }).filter((entry): entry is { module: SourceModule; layer: LayerSpec } => entry !== null);
   const filteredModules = allModules.filter(({ module, layer }) => {
     const normalized = query.trim().toLocaleLowerCase();
-    return !normalized || [module.id, module.name, module.englishName, module.mission, layer.code].some((value) => value.toLocaleLowerCase().includes(normalized));
+    return !normalized || [
+      module.canonicalId,
+      module.sourceId,
+      module.sourceName,
+      module.sourceMission,
+      module.sourceAlgorithmOrStack,
+      module.implementationClass,
+      layer.code,
+    ].some((value) => value.toLocaleLowerCase().includes(normalized));
   });
-  const selectedModule = allModules.find(({ module }) => module.id === selectedModuleId)?.module ?? null;
+  const selectedModule = allModules.find(({ module }) => module.canonicalId === selectedModuleId)?.module ?? null;
 
-  const chooseModule = (module: ArchitectureModule, layer: LayerSpec) => {
+  const chooseModule = (module: SourceModule, layer: LayerSpec) => {
     setSelectedLayerId(layer.id);
-    setSelectedModuleId(module.id);
+    setSelectedModuleId(module.canonicalId);
   };
 
   return (
     <div className="space-y-5">
       <SectionHeading
         eyebrow="MODEL EXPLORER / F0 + L1–L7"
-        title="مدل معماری قابل کاوش"
-        description="این نما از کاتالوگ لایه‌ای موجود در کد محصول تغذیه می‌شود. در گام بعد، Adapter مستقیم به بسته‌های SysML و شناسه‌های منبع متصل خواهد شد."
-        action={<div className="flex rounded-xl border border-slate-200 bg-white p-1"><button onClick={() => setMode('canvas')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'canvas' ? 'bg-slate-900 text-white' : 'text-slate-500')}>نمای معماری</button><button onClick={() => setMode('catalog')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'catalog' ? 'bg-slate-900 text-white' : 'text-slate-500')}>کاتالوگ ماژول‌ها</button></div>}
+        title="مدل معماری متصل به مخزن مرجع"
+        description="۶۹ ماژول با شناسه‌های canonical، وضعیت مرز پیاده‌سازی و منشأ نگهداری‌شده از مخزن معماری وارد شده‌اند. لایه‌ها F0 را به‌صورت بافت افقی و L1 تا L7 را به‌صورت لایه‌های کارکردی نشان می‌دهند."
+        action={<div className="flex rounded-xl border border-slate-200 bg-white p-1"><button onClick={() => setMode('canvas')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'canvas' ? 'bg-slate-900 text-white' : 'text-slate-500')}>نمای معماری</button><button onClick={() => setMode('catalog')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'catalog' ? 'bg-slate-900 text-white' : 'text-slate-500')}>کاتالوگ ۶۹ ماژول</button></div>}
       />
       {mode === 'canvas' ? (
         <div className="grid gap-4 2xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.7fr)]">
@@ -391,8 +404,8 @@ function ArchitectureExplorer() {
               <div className="mt-1 font-mono text-[10px] text-slate-500" dir="ltr">{selectedLayer.titleEn}</div>
               <p className="mt-4 text-xs leading-7 text-slate-600">{selectedLayer.mission}</p>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-slate-50 p-3"><div className="text-[9px] text-slate-500">LATENCY TARGET</div><div className="mt-1 font-mono text-xs font-bold text-slate-800" dir="ltr">{selectedLayer.latencySla}</div></div>
-                <div className="rounded-xl bg-slate-50 p-3"><div className="text-[9px] text-slate-500">MODULES IN VIEW</div><div className="mt-1 font-mono text-xs font-bold text-slate-800" dir="ltr">{selectedLayer.modules.length}</div></div>
+                <div className="rounded-xl bg-slate-50 p-3"><div className="text-[9px] text-slate-500">SOURCE TARGET</div><div className="mt-1 font-mono text-xs font-bold text-slate-800" dir="ltr">{selectedLayer.latencySla}</div><div className="mt-1 text-[8px] text-slate-400">نیازمند اندازه‌گیری</div></div>
+                <div className="rounded-xl bg-slate-50 p-3"><div className="text-[9px] text-slate-500">CANONICAL MODULES</div><div className="mt-1 font-mono text-xs font-bold text-slate-800" dir="ltr">{getSourceModulesForLayer(selectedLayer.code).length}</div></div>
               </div>
               <div className="mt-4"><div className="mb-2 text-[10px] font-black text-slate-700">فناوری‌ها و ابزارهای ثبت‌شده در اطلس</div><div className="flex flex-wrap gap-1.5">{selectedLayer.technologies.slice(0, 8).map((technology) => <span key={technology} className="rounded-lg border border-slate-200 px-2 py-1 text-[9px] text-slate-600">{technology}</span>)}</div></div>
             </div>
@@ -400,42 +413,44 @@ function ArchitectureExplorer() {
               <div className="mb-3 flex items-center justify-between"><h3 className="text-xs font-black text-slate-900">جزئیات ماژول انتخاب‌شده</h3>{selectedModule && <button onClick={() => setSelectedModuleId(null)} aria-label="بستن جزئیات" className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"><X size={14} /></button>}</div>
               {selectedModule ? (
                 <div>
-                  <div className="font-mono text-[10px] font-bold text-teal-800" dir="ltr">{selectedModule.id} · {selectedModule.englishName}</div>
-                  <div className="mt-1 text-sm font-black text-slate-900">{selectedModule.name}</div>
-                  <p className="mt-3 text-[11px] leading-6 text-slate-600">{selectedModule.mission}</p>
-                  <div className="mt-3 rounded-xl bg-slate-50 p-3"><div className="text-[9px] font-bold text-slate-500">ALGORITHM / MECHANISM</div><div className="mt-1 font-mono text-[10px] text-slate-800" dir="ltr">{selectedModule.algorithm}</div></div>
-                  <div className="mt-3 grid grid-cols-2 gap-2"><div><div className="text-[9px] font-bold text-slate-500">INPUTS</div><div className="mt-1 flex flex-wrap gap-1">{selectedModule.inputs.map((value) => <span key={value} className="rounded bg-cyan-50 px-1.5 py-1 text-[9px] text-cyan-800">{value}</span>)}</div></div><div><div className="text-[9px] font-bold text-slate-500">OUTPUTS</div><div className="mt-1 flex flex-wrap gap-1">{selectedModule.outputs.map((value) => <span key={value} className="rounded bg-orange-50 px-1.5 py-1 text-[9px] text-orange-800">{value}</span>)}</div></div></div>
-                  <div className="mt-3 text-[9px] text-slate-500">SLA اعلام‌شده در کاتالوگ: <b className="font-mono text-slate-700" dir="ltr">{selectedModule.slaTarget}</b></div>
+                  <div className="font-mono text-[10px] font-bold text-teal-800" dir="ltr">{selectedModule.canonicalId} · {selectedModule.sourceId}</div>
+                  <div className="mt-1 text-sm font-black text-slate-900">{selectedModule.sourceName}</div>
+                  <p className="mt-3 text-[11px] leading-6 text-slate-600">{selectedModule.sourceMission}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5"><StatusPill label={getImplementationClassLabel(selectedModule.implementationClass)} tone={getImplementationClassTone(selectedModule.implementationClass)} /><StatusPill label="SOURCE IMPORTED / NOT DESIGN APPROVED" tone="warning" /></div>
+                  <div className="mt-3 rounded-xl border border-amber-100 bg-amber-50 p-3"><div className="text-[9px] font-black text-amber-900">مرز مجاز طراحی و پیاده‌سازی</div><p className="mt-1 text-[10px] leading-6 text-amber-950">{selectedModule.implementationBoundary}</p></div>
+                  <div className="mt-3 rounded-xl bg-slate-50 p-3"><div className="text-[9px] font-bold text-slate-500">SOURCE ALGORITHM / STACK · UNVERIFIED</div><div className="mt-1 font-mono text-[10px] text-slate-800" dir="ltr">{selectedModule.sourceAlgorithmOrStack}</div></div>
+                  <div className="mt-3 flex items-start justify-between gap-2 text-[9px] text-slate-500"><span>هدف منبع، نه SLA تأییدشده:</span><b className="font-mono text-slate-700" dir="ltr">{selectedModule.sourceSlaOrTarget}</b></div>
+                  <div className="mt-2 break-all border-t border-slate-100 pt-2 font-mono text-[8px] text-slate-400" dir="ltr">SOURCE BLOB {selectedModule.provenance.sourceBlobSha}</div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-[10px] leading-6 text-slate-500">برای مشاهده ورودی‌ها، خروجی‌ها، مکانیزم و مشخصات یک ماژول، روی یکی از گره‌های داخل دیاگرام کلیک کن.</div>
+                <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-[10px] leading-6 text-slate-500">برای دیدن شناسه canonical، مرز طراحی، وضعیت gate و منشأ منبع، روی یک ماژول در دیاگرام کلیک کن.</div>
               )}
             </div>
           </div>
         </div>
       ) : (
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="relative mb-4"><Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی شناسه، نام، مأموریت یا لایه..." className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-9 pl-3 text-xs outline-none transition focus:border-teal-400 focus:bg-white" /></div>
-            <div className="mb-2 flex items-center justify-between text-[10px] text-slate-500"><span>نتایج کاتالوگ جاری</span><span className="font-mono" dir="ltr">{filteredModules.length} / {allModules.length}</span></div>
+            <div className="relative mb-4"><Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی شناسه، نام، مأموریت، لایه یا وضعیت gate..." className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-9 pl-3 text-xs outline-none transition focus:border-teal-400 focus:bg-white" /></div>
+            <div className="mb-2 flex items-center justify-between text-[10px] text-slate-500"><span>کاتالوگ منبع نسخه‌بندی‌شده</span><span className="font-mono" dir="ltr">{filteredModules.length} / {allModules.length}</span></div>
             <div className="space-y-2">
               {filteredModules.map(({ module, layer }) => (
-                <button key={module.id} onClick={() => chooseModule(module, layer)} className={'flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-right transition ' + (selectedModuleId === module.id ? 'border-teal-300 bg-teal-50' : 'border-slate-100 hover:border-slate-300 hover:bg-slate-50')}>
-                  <span className="min-w-0"><span className="block font-mono text-[9px] font-bold text-teal-800" dir="ltr">{module.id} · {layer.code}</span><span className="mt-1 block truncate text-xs font-bold text-slate-800">{module.name}</span><span className="mt-1 block truncate text-[9px] text-slate-500" dir="ltr">{module.englishName}</span></span>
+                <button key={module.canonicalId} onClick={() => chooseModule(module, layer)} className={'flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-right transition ' + (selectedModuleId === module.canonicalId ? 'border-teal-300 bg-teal-50' : 'border-slate-100 hover:border-slate-300 hover:bg-slate-50')}>
+                  <span className="min-w-0"><span className="block font-mono text-[9px] font-bold text-teal-800" dir="ltr">{module.canonicalId} · {module.sourceId} · {layer.code}</span><span className="mt-1 block truncate text-xs font-bold text-slate-800">{module.sourceName}</span><span className="mt-1 block truncate text-[9px] text-slate-500">{getImplementationClassLabel(module.implementationClass)}</span></span>
                   <ChevronLeft size={15} className="shrink-0 text-slate-400" />
                 </button>
               ))}
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <SectionHeading title="جزئیات و فناوری‌ها" description="انتخاب یک ماژول، پنل جزئیات را با داده کاتالوگ پر می‌کند." />
-            {selectedModule ? <div className="space-y-3"><div className="font-mono text-xs font-bold text-teal-800" dir="ltr">{selectedModule.id}</div><div className="text-sm font-black">{selectedModule.name}</div><p className="text-[11px] leading-7 text-slate-600">{selectedModule.mission}</p><div className="rounded-xl bg-slate-50 p-3 text-[10px] leading-6 text-slate-600"><b>Mechanism:</b> <span dir="ltr">{selectedModule.algorithm}</span><br /><b>Inputs:</b> {selectedModule.inputs.join(' · ')}<br /><b>Outputs:</b> {selectedModule.outputs.join(' · ')}</div></div> : <div className="text-[10px] leading-6 text-slate-500">هنوز ماژولی انتخاب نشده است.</div>}
+            <SectionHeading title="جزئیات و مرز طراحی" description="داده‌های اصلی منبع همراه با وضعیت طراحی و محدودیت‌ها حفظ می‌شوند." />
+            {selectedModule ? <div className="space-y-3"><div className="font-mono text-[10px] font-bold text-teal-800" dir="ltr">{selectedModule.canonicalId} / {selectedModule.sourceId}</div><div className="text-sm font-black">{selectedModule.sourceName}</div><p className="text-[11px] leading-7 text-slate-600">{selectedModule.sourceMission}</p><StatusPill label={getImplementationClassLabel(selectedModule.implementationClass)} tone={getImplementationClassTone(selectedModule.implementationClass)} /><div className="rounded-xl border border-amber-100 bg-amber-50 p-3 text-[10px] leading-6 text-amber-950">{selectedModule.implementationBoundary}</div><div className="rounded-xl bg-slate-50 p-3 text-[9px] leading-6 text-slate-600"><b>Source mechanism:</b> <span dir="ltr">{selectedModule.sourceAlgorithmOrStack}</span><br /><b>Source target (unverified):</b> <span dir="ltr">{selectedModule.sourceSlaOrTarget}</span><br /><b>Status:</b> {selectedModule.engineeringStatus}</div></div> : <div className="text-[10px] leading-6 text-slate-500">هنوز ماژولی انتخاب نشده است.</div>}
           </div>
         </div>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[10px] leading-6 text-amber-900">
-        <span className="flex items-center gap-2"><AlertTriangle size={14} /> این Canvas در نسخه فعلی از مدل کاتالوگ TypeScript تغذیه می‌شود؛ هنوز Parser خروجی SysML را مصرف نمی‌کند.</span>
-        <span className="font-mono" dir="ltr">{sourceModulesInCanvas} MODULE RECORDS IN APP CATALOG</span>
+        <span className="flex items-center gap-2"><AlertTriangle size={14} /> کاتالوگ از مخزن معماری وارد شده است؛ تمام ۶۹ رکورد در وضعیت منبع واردشده و طراحی‌نشده باقی می‌مانند تا بازبینی رسمی انجام شود.</span>
+        <span className="font-mono" dir="ltr">{sourceModulesInCanvas} CANONICAL SOURCE MODULES</span>
       </div>
     </div>
   );
