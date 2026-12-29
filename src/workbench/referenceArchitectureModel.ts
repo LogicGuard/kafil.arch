@@ -6,6 +6,7 @@ import moduleSystemAllocationText from './module-to-system-allocation.csv?raw';
 import systemInterfaceRegisterText from './system-interface-register.csv?raw';
 import diagramSysMLCandidateMapText from './diagram-to-sysml-package-candidate-map.csv?raw';
 import serviceDependencyMatrixText from './service-dependency-matrix.csv?raw';
+import requirementDigitalThreadText from './requirement-digital-thread.csv?raw';
 import { KAFIL_SOURCE_MODULES, type SourceModule } from './referenceModel';
 import { parseCsvRecords, type CsvRecord } from './csvParser';
 
@@ -124,6 +125,7 @@ export const KAFIL_MODULE_SYSTEM_ALLOCATIONS = parseCsvRecords(moduleSystemAlloc
 export const KAFIL_SYSTEM_INTERFACES = parseCsvRecords(systemInterfaceRegisterText);
 export const KAFIL_DIAGRAM_SYSML_CANDIDATE_MAP = parseCsvRecords(diagramSysMLCandidateMapText);
 export const KAFIL_SERVICE_DEPENDENCIES = parseCsvRecords(serviceDependencyMatrixText);
+export const KAFIL_REQUIREMENT_DIGITAL_THREAD = parseCsvRecords(requirementDigitalThreadText);
 
 const allocationByCanonicalModule = new Map(
   KAFIL_MODULE_SYSTEM_ALLOCATIONS.map((record) => [record.canonical_module_id, record]),
