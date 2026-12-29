@@ -37,7 +37,7 @@ interface SourceModuleCatalog {
   modules: SourceModule[];
 }
 
-export const KAFIL_SOURCE_MODULE_CATALOG = sourceCatalog as SourceModuleCatalog;
+export const KAFIL_SOURCE_MODULE_CATALOG = sourceCatalog as unknown as SourceModuleCatalog;
 export const KAFIL_SOURCE_MODULES = KAFIL_SOURCE_MODULE_CATALOG.modules;
 
 export function getSourceModulesForLayer(layerCode: string): SourceModule[] {
