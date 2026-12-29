@@ -26,12 +26,9 @@ import {
   KAFIL_SERVICE_OPERATING_PROFILES,
   KAFIL_SYSML_MANIFEST,
   KAFIL_SYSTEM_DECOMPOSITION,
-  getAllocationForModule,
   getPackagesByDependency,
   getSystemForModule,
   getSystemModules,
-  type KafilLogicalSystem,
-  type SysMLModelPackage,
 } from './referenceArchitectureModel';
 import {
   getImplementationClassLabel,
@@ -54,17 +51,6 @@ const PARTITION_TONES: Record<string, { border: string; bg: string; text: string
   PLATFORM_FOUNDATION_SUBSYSTEM: { border: 'border-violet-200', bg: 'bg-violet-50', text: 'text-violet-900' },
   FEDERATED_EDGE_SUBSYSTEM: { border: 'border-amber-200', bg: 'bg-amber-50', text: 'text-amber-900' },
 };
-
-function GatePill({ value }: { value: string }) {
-  const tone = getImplementationClassTone(value as SourceModule['implementationClass']);
-  const classes = {
-    good: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-    warning: 'border-amber-200 bg-amber-50 text-amber-900',
-    info: 'border-sky-200 bg-sky-50 text-sky-900',
-    neutral: 'border-slate-200 bg-slate-100 text-slate-700',
-  }[tone];
-  return <span className={'inline-flex max-w-full rounded-full border px-2.5 py-1 text-[9px] font-bold ' + classes}>{getImplementationClassLabel(value as SourceModule['implementationClass'])}</span>;
-}
 
 function RecordStatus({ value }: { value: string }) {
   const lower = value.toLowerCase();
