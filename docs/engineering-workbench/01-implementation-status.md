@@ -12,25 +12,29 @@
 ### Application shell
 - The standalone React application now opens the engineering workbench as its primary experience.
 - The existing A4 monograph remains available as a separate mode; its content has not been deleted.
-- The workbench has separate overview, architecture, simulation, presentation and assurance workspaces.
+- The workbench has separate overview, 2D/3D architecture explorer, model registry, simulation, presentation and assurance workspaces.
 
 ### Dual-repository baseline intake
 - The application imports a pinned JSON snapshot with exact commits for both repositories.
 - The reference repository owns the snapshot JSON Schema and example snapshot.
-- The shared snapshot pins the 69-module source catalogue by artifact ID, version, path and Git blob SHA.
-- The application includes the same snapshot and source catalogue files as read-only inputs.
+- The shared snapshot pins ten source artifacts by artifact ID, version, path, item count and Git blob SHA.
+- The application imports the same pinned baseline snapshot, 69-module catalogue, 47-package SysML manifest, 15-system decomposition, 38-service catalogue and profiles, 69 module-to-system allocations, 15-interface register, 72-view candidate map, 38-service dependency matrix and requirement digital thread.
+- The import contract is read-only; model changes are not written back to the authoritative source repository automatically.
 
 ### Architecture visualization
 - The 2D SVG canvas shows F0 as a horizontal Common Data Fabric and L1–L7 as seven functional layers.
 - The module catalogue uses 69 canonical source records from the architecture repository, not the older presentation catalogue.
 - The module inspector retains canonical ID, legacy source ID, source mission, source mechanism, source target, implementation class, implementation boundary, engineering status and source blob provenance.
-- A Three.js 3D atlas provides orbit, zoom and layer selection for architecture presentation. The geometry is a projection of the source catalogue; it is not a SysML parser or proof of semantic conformance.
+- A Three.js 3D atlas provides orbit, zoom and selection of all 69 canonical module nodes, with selection routed back to the canonical module inspector. The geometry is a projection of the source catalogue; it is not a SysML parser or proof of semantic conformance.
+- The Model Registry exposes 3 proposed partitions (7/6/2), 15 logical-system candidates, 47 SysML manifest packages, 69 module allocations and implementation gates, 38 service candidates and operating profiles, 15 system interfaces and 72 diagram-to-SysML candidate mappings.
+- The registry visibly distinguishes proposals, restricted/excluded gates, missing design records, external library references, parser state, semantic status and unreviewed view mappings. It does not label candidate systems or diagram mappings as accepted.
 
 ### Simulation preview
 - A deterministic browser-side service-continuity model supports adjustable demand, capacity shock, reserve capacity, recovery rate and time horizon.
 - It returns a time series, service-continuity metric, recovery period, peak shortfall and cumulative unserved demand.
 - Runs can be retained and reloaded inside the current browser session.
-- All inputs are synthetic. The model is explicitly marked uncalibrated and is not an isolated simulation worker or a validated digital twin.
+- A seeded Monte Carlo preview performs reproducible sensitivity sampling and displays P10/median/P90 continuity, a histogram and probability below a declared synthetic threshold.
+- All inputs and uncertainty distributions are synthetic. Both engines are explicitly marked uncalibrated; neither is an isolated simulation worker nor a validated digital twin.
 
 ### Presentation and assurance
 - A storyboard selection view provides a controlled print/PDF path through the browser.
@@ -52,7 +56,7 @@ Pinned reference inventory:
 - 47 SysML source files and 47 package entries in the current model manifest.
 - 72 Mermaid source views and 133 historical/source diagram specifications; these are separate inventories.
 
-The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION`. It records a previous successful parser run for a different commit. Older documentation contains inconsistent counts (including 46 packages); the application uses the current manifest and flags the documentation discrepancy. No parser pass for the captured HEAD is claimed.
+The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION` and `NOT_SEMANTICALLY_VALIDATED`. It records a previous successful parser run for a different commit. Older documentation contains inconsistent counts (including 46 packages); the application uses the current manifest and flags the documentation discrepancy. A new pinned MontiCore parser job is running against the current reference integration branch; no parser pass for the captured HEAD is claimed. Static baseline checks, JSON Schema Draft 2020-12 compilation (57 schemas), OpenAPI/AsyncAPI lint and Mermaid 12.2.0 rendering (72 views) have passed on the integration branch; these checks do not imply SysML semantic conformance or visual model acceptance.
 
 ## 3. Architecture decisions for the next implementation increment
 
@@ -67,12 +71,12 @@ The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION`. It records a 
 ## 4. Known gaps — deliberately not represented as implemented
 
 - No full SysML v2 parser/interchange adapter is wired into the React application.
-- No global typed model graph covers all 47 packages, systems, parts, ports, interfaces, behaviors and verification elements yet.
-- The 72 Mermaid views are not all linked element-by-element to SysML source IDs in the application.
+- The typed adapter and registry cover the imported source inventories, but there is not yet a complete global semantic model graph for all 47 packages, parts, ports, connectors, behaviors and verification elements.
+- The 72 Mermaid mappings are candidate package links; element-level source-ID matching, visual review and semantic conformance remain incomplete.
 - No production simulation worker, sandbox, scheduler, model calibration workflow or independent simulation validation exists in the application.
 - The browser preview has no persistent run store and is not a KASW-X execution.
 - Gemini is not yet connected to controlled model-query and reviewable model-mutation workflows. The SDK dependency alone is not treated as an implemented copilot.
-- There is no evidence yet of a completed CI run for this branch in this status document. The new pipeline must pass TypeScript checks, tests and production build before a release claim.
+- The latest application CI run is checking TypeScript, tests and production build; no green result is claimed until the exact branch HEAD completes all three jobs.
 - Authentication, multi-user collaboration, database persistence, audit store and deployment qualification remain open.
 
 ## 5. Next engineering increments
@@ -109,8 +113,8 @@ The current manifest reports `PENDING_CI_GLOBAL_MODEL_VALIDATION`. It records a 
 
 ## 6. Current gate
 
-**Delivered:** initial shell, 2D/3D architecture projections, canonical source-module import, synthetic simulation preview, presentation storyboard and assurance dashboard.
+**Delivered:** initial shell, read-only dual-repository snapshot, 2D/3D projections for all 69 canonical modules, model registry for systems/SysML/services/traceability, deterministic service-continuity preview, seeded Monte Carlo preview, presentation storyboard and assurance dashboard.
 
-**Not yet passed:** CI build/test, full SysML import, semantic validation, complete diagram-to-model traceability, isolated simulation, independent result validation and owner acceptance.
+**Not yet passed:** application CI for the latest branch HEAD, parser validation of the current reference HEAD, full SysML semantic model/import, element-level diagram conformance, production-isolated KASW-X simulation, scientific calibration/independent result validation, persistent run evidence and architecture owner acceptance.
 
 This status is intentionally conservative. A visible feature is not treated as a validated engineering capability until its corresponding evidence exists.
