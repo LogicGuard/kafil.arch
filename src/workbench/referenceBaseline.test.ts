@@ -14,9 +14,10 @@ test('snapshot declares read-only and isolated simulation constraints', () => {
   assert.equal(baseline.constraints.operationalKafilNetworkAccess, false);
   assert.equal(baseline.constraints.externalActuation, false);
   assert.equal(baseline.constraints.humanReviewForConsequentialUse, true);
-  assert.equal(baseline.sourceArtifacts.length, 10);
+  assert.equal(baseline.sourceArtifacts.length, 11);
   assert.equal(baseline.sourceArtifacts.find((artifact) => artifact.artifactId === 'KAFIL-CAT-MODULES-0001')?.itemCount, 69);
   assert.equal(baseline.sourceArtifacts.find((artifact) => artifact.artifactId === 'KAFIL-SYSML-MANIFEST-0001')?.itemCount, 47);
   assert.equal(baseline.sourceArtifacts.find((artifact) => artifact.artifactId === 'KAFIL-SYSTEM-DECOMPOSITION-0001')?.itemCount, 15);
   assert.equal(baseline.sourceArtifacts.find((artifact) => artifact.artifactId === 'KAFIL-DIAGRAM-SYSML-CANDIDATE-MAP-0001')?.itemCount, 72);
+  assert.equal(baseline.sourceArtifacts.find((artifact) => artifact.artifactId === 'KAFIL-SYSML-KNOWLEDGE-CONTRACT-0001')?.itemCount, 1);
 });
