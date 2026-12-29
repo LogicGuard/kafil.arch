@@ -1,0 +1,1751 @@
+{
+  "catalogId": "KAFIL-CAT-MODULES-0001",
+  "version": "1.0.0",
+  "status": "SOURCE_IMPORT_BASELINE",
+  "source": {
+    "repository": "LogicGuard/kafil.arch",
+    "ref": "main",
+    "path": "src/engine/deliveryDocumentData.ts",
+    "blobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+    "symbol": "FULL_69_MODULE_GROUPS"
+  },
+  "count": 69,
+  "layerCounts": {
+    "L1": 12,
+    "L2": 10,
+    "L3": 10,
+    "L4": 9,
+    "L5": 8,
+    "L6": 10,
+    "L7": 10
+  },
+  "identifierPolicy": "canonicalId is unique in this catalogue; sourceId is preserved verbatim and may collide across layers or source contexts.",
+  "interpretation": "Source descriptions, technology names and performance targets are preserved for provenance. They do not authorize an operational implementation. See implementation-boundary-matrix.md.",
+  "modules": [
+    {
+      "canonicalId": "KAFIL-MOD-L1-001",
+      "sourceId": "M1",
+      "layer": "L1",
+      "sourceName": "S-Watch (نگهبان تحریم)",
+      "sourceMission": "رصد و هشدار زودهنگام تعیین‌ها",
+      "sourceAlgorithmOrStack": "Streaming Anomaly + NLP Classifier",
+      "sourceSlaOrTarget": "< 60s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Public regulatory-change monitoring and aggregate policy alerts; no person-level designation prediction.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-002",
+      "sourceId": "M1-A",
+      "layer": "L1",
+      "sourceName": "رادار تعیین (Designation Radar)",
+      "sourceMission": "پیش‌بینی تعیین‌های جدید OFAC/EU/UK",
+      "sourceAlgorithmOrStack": "Gradient Boosted Survival Model",
+      "sourceSlaOrTarget": "دقت > ۷۰٪ · ۳۰ روز زودتر",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate regulatory and policy-change forecasting only; no prediction or ranking of people or targets.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-003",
+      "sourceId": "M1-B",
+      "layer": "L1",
+      "sourceName": "رصد فشار سیاسی",
+      "sourceMission": "پایش فشار کنگره، دولت، متحدان",
+      "sourceAlgorithmOrStack": "Multilingual Transformer NER",
+      "sourceSlaOrTarget": "< 5m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate public-policy discourse analysis; no individual political profiling.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-004",
+      "sourceId": "M1-C",
+      "layer": "L1",
+      "sourceName": "ردیاب انطباق کشور ثالث",
+      "sourceMission": "رفتار بانک‌ها و شرکت‌های واسط",
+      "sourceAlgorithmOrStack": "Behavioral Drift Detection",
+      "sourceSlaOrTarget": "< 1h",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Institution-level compliance indicators using authorized data; no covert intermediary tracking.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-005",
+      "sourceId": "M1-D",
+      "layer": "L1",
+      "sourceName": "رصد ناوگان (Maritime Tracker)",
+      "sourceMission": "ردیابی AIS، ماهواره، سوابق بندری",
+      "sourceAlgorithmOrStack": "Kalman Filter + Dark-Vessel Fusion",
+      "sourceSlaOrTarget": "Hourly",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate maritime trade and safety statistics; no operational vessel tracking or evasion-detection workflow.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-006",
+      "sourceId": "M1-E",
+      "layer": "L1",
+      "sourceName": "رصد کانال فروش",
+      "sourceMission": "حجم، قیمت، مشتری، کشتی، مسیر",
+      "sourceAlgorithmOrStack": "Time-Series Decomposition",
+      "sourceSlaOrTarget": "Daily",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-007",
+      "sourceId": "M1-F",
+      "layer": "L1",
+      "sourceName": "ردیاب کسب فناوری",
+      "sourceMission": "رکورد خرید، ثبت اختراع، داده تجاری",
+      "sourceAlgorithmOrStack": "Supply Graph Traversal",
+      "sourceSlaOrTarget": "Daily",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-008",
+      "sourceId": "M1-G",
+      "layer": "L1",
+      "sourceName": "رصد اهرم‌ها",
+      "sourceMission": "گلوگاه‌های اقتصادی-جغرافیایی",
+      "sourceAlgorithmOrStack": "Centrality Sensitivity",
+      "sourceSlaOrTarget": "< 1h",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-009",
+      "sourceId": "M1-H",
+      "layer": "L1",
+      "sourceName": "رصد کریپتو",
+      "sourceMission": "کیف‌پول، صرافی، بلاکچین",
+      "sourceAlgorithmOrStack": "Heuristic Clustering + GNN",
+      "sourceSlaOrTarget": "< 30s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate blockchain compliance research; no wallet attribution or targeted tracing of persons.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-010",
+      "sourceId": "M1-I",
+      "layer": "L1",
+      "sourceName": "رصد استانداردها",
+      "sourceMission": "FATF، سازمان ملل، تصمیمات",
+      "sourceAlgorithmOrStack": "Semantic Diff Engine",
+      "sourceSlaOrTarget": "Daily",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-011",
+      "sourceId": "M1-J",
+      "layer": "L1",
+      "sourceName": "رصد رسانه و روایت",
+      "sourceMission": "رسانه‌های غربی و روایت غالب",
+      "sourceAlgorithmOrStack": "Cross-Lingual Narrative Tracking",
+      "sourceSlaOrTarget": "Stream",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Public-source media trend analysis at aggregate level; no individual profiling or influence operations.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L1-012",
+      "sourceId": "M1-K",
+      "layer": "L1",
+      "sourceName": "رصد منطقه‌ای",
+      "sourceMission": "فعالیت در کشورهای همسایه",
+      "sourceAlgorithmOrStack": "Geo-Corridor Event Aggregator",
+      "sourceSlaOrTarget": "< 15m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate regional economic and public-event indicators; no person tracking.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-001",
+      "sourceId": "M2",
+      "layer": "L2",
+      "sourceName": "S-Net (شبکه‌نگار اقتصادی)",
+      "sourceMission": "نگاشت شبکه اقتصادی-مالی",
+      "sourceAlgorithmOrStack": "TGN + Link Prediction",
+      "sourceSlaOrTarget": "< 100ms",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-002",
+      "sourceId": "M4",
+      "layer": "L2",
+      "sourceName": "S-Fusion (موتور همجوشی)",
+      "sourceMission": "همجوشی اطلاعات چنددامنه‌ای",
+      "sourceAlgorithmOrStack": "Multimodal Cross-Attention + Bayes",
+      "sourceSlaOrTarget": "< 100ms",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-003",
+      "sourceId": "M2-A",
+      "layer": "L2",
+      "sourceName": "ممیزی مواجهه",
+      "sourceMission": "سنجش مواجهه هر نهاد ایرانی (۳۰/۹۰/۱۸۰ روز)",
+      "sourceAlgorithmOrStack": "Personalized PageRank Risk",
+      "sourceSlaOrTarget": "< 1s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Organization-level exposure and compliance assessment with documented legal basis; no personal risk scoring.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-004",
+      "sourceId": "M2-B",
+      "layer": "L2",
+      "sourceName": "ردیاب تبادل",
+      "sourceMission": "ترازنامه تبادل کالا",
+      "sourceAlgorithmOrStack": "Bipartite Flow Balancing",
+      "sourceSlaOrTarget": "< 5s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-005",
+      "sourceId": "M2-C",
+      "layer": "L2",
+      "sourceName": "ردیاب ریل",
+      "sourceMission": "SPFS، CIPS، INSTEX",
+      "sourceAlgorithmOrStack": "Max-Flow Min-Cut Capacity",
+      "sourceSlaOrTarget": "< 2s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-006",
+      "sourceId": "M2-D",
+      "layer": "L2",
+      "sourceName": "حل موجودیت (Entity Resolution)",
+      "sourceMission": "تشخیص هویت واحد با عدم‌قطعیت",
+      "sourceAlgorithmOrStack": "Active Learning + Fellegi-Sunter + GNN",
+      "sourceSlaOrTarget": "F1 > 94%",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Entity resolution limited to legal entities and data-quality deduplication; exclude natural-person identification.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-007",
+      "sourceId": "M2-E",
+      "layer": "L2",
+      "sourceName": "گراف زمان‌مند (Temporal KG)",
+      "sourceMission": "نگهداری گراف با بُعد زمان",
+      "sourceAlgorithmOrStack": "TGAT / TGN / RE-NET",
+      "sourceSlaOrTarget": "10^7 Nodes",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-008",
+      "sourceId": "M2-F",
+      "layer": "L2",
+      "sourceName": "شبکه مرتبه بالاتر",
+      "sourceMission": "گروه‌ساختارها و ابرگراف کارتل‌ها",
+      "sourceAlgorithmOrStack": "Hypergraph NN + Simplex2Vec",
+      "sourceSlaOrTarget": "Betti-1 TDA",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate network topology and systemic-risk analysis; no actor-target discovery.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-009",
+      "sourceId": "M2-G",
+      "layer": "L2",
+      "sourceName": "همجوشی چندوجهی",
+      "sourceMission": "ادغام چندرسانه‌ای متن/تصویر/عدد",
+      "sourceAlgorithmOrStack": "Economic CLIP-like Encoder",
+      "sourceSlaOrTarget": "< 200ms",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L2-010",
+      "sourceId": "M2-H",
+      "layer": "L2",
+      "sourceName": "مدیر زنجیره شواهد",
+      "sourceMission": "زنجیره شواهد کامل و تغییرناپذیر",
+      "sourceAlgorithmOrStack": "SHA-3 Merkle Evidence Chain",
+      "sourceSlaOrTarget": "100% Audit",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-001",
+      "sourceId": "M3-A",
+      "layer": "L3",
+      "sourceName": "Hypothesis Generator",
+      "sourceMission": "تولید فرضیه از مشاهدات",
+      "sourceAlgorithmOrStack": "Abduction + LLM + KG Grounding",
+      "sourceSlaOrTarget": "< 10s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-002",
+      "sourceId": "M3-B",
+      "layer": "L3",
+      "sourceName": "Causal Engine",
+      "sourceMission": "کشف روابط علّی و حذف مخدوش‌گر",
+      "sourceAlgorithmOrStack": "PC + FCI + Do-Calculus",
+      "sourceSlaOrTarget": "< 30s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-003",
+      "sourceId": "M3-C",
+      "layer": "L3",
+      "sourceName": "Theory Extractor",
+      "sourceMission": "استخراج نظریه و ناوردا از موارد",
+      "sourceAlgorithmOrStack": "Pattern Mining + Invariants",
+      "sourceSlaOrTarget": "Batch/Event",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-004",
+      "sourceId": "M3-D",
+      "layer": "L3",
+      "sourceName": "Pattern Library",
+      "sourceMission": "کتابخانه الگوهای زنده (۳۳ تکنیک فرار)",
+      "sourceAlgorithmOrStack": "Online Subgraph Mining",
+      "sourceSlaOrTarget": "Real-time",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Defensive typology library for fraud prevention and compliance; no evasion playbooks or operational countermeasure tactics.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-005",
+      "sourceId": "M3-E",
+      "layer": "L3",
+      "sourceName": "Adversary Mirror",
+      "sourceMission": "مدل‌سازی دشمن از منظر ما (۴ سطح)",
+      "sourceAlgorithmOrStack": "Inverse Observation Modeling",
+      "sourceSlaOrTarget": "Daily / <5s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "High-level analytical perspective modeling for scenario awareness; no adversarial operational prediction or manipulation.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-006",
+      "sourceId": "M3-F",
+      "layer": "L3",
+      "sourceName": "Doctrine Extractor",
+      "sourceMission": "استخراج دکترین دشمن",
+      "sourceAlgorithmOrStack": "Inverse Reinforcement Learning",
+      "sourceSlaOrTarget": "< 1m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Documented policy/doctrine text analysis at strategic level; no inference of actionable hostile tactics.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-007",
+      "sourceId": "M3-G",
+      "layer": "L3",
+      "sourceName": "Threat Assessment",
+      "sourceMission": "ارزیابی جامع تهدید",
+      "sourceAlgorithmOrStack": "Multi-Vector Bayesian Scoring",
+      "sourceSlaOrTarget": "< 15s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Aggregate institutional/systemic risk assessment; no individual threat scoring.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-008",
+      "sourceId": "M3-H",
+      "layer": "L3",
+      "sourceName": "Vulnerability Analyzer",
+      "sourceMission": "تحلیل آسیب‌پذیری شبکه‌ها و زنجیره‌ها",
+      "sourceAlgorithmOrStack": "Min-Cut & Bottleneck Sensitivity",
+      "sourceSlaOrTarget": "< 30s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "AUTHORIZED_DEFENSIVE_ONLY",
+      "implementationBoundary": "Assess only owned or explicitly authorized systems and supply chains; report remediation and resilience controls.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-009",
+      "sourceId": "M3-I",
+      "layer": "L3",
+      "sourceName": "Trend Analyzer",
+      "sourceMission": "تحلیل روند بلندمدت",
+      "sourceAlgorithmOrStack": "Informer / TFT Long-Horizon",
+      "sourceSlaOrTarget": "Hourly",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L3-010",
+      "sourceId": "M3-J",
+      "layer": "L3",
+      "sourceName": "Counterfactual Reasoner",
+      "sourceMission": "استنتاج ضدواقع روی گراف علّی",
+      "sourceAlgorithmOrStack": "Structural Causal Counterfactual",
+      "sourceSlaOrTarget": "< 20s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-001",
+      "sourceId": "M5",
+      "layer": "L4",
+      "sourceName": "S-Counter",
+      "sourceMission": "موتور طراحی ضدتحریم",
+      "sourceAlgorithmOrStack": "Constraint Satisfaction + LLM",
+      "sourceSlaOrTarget": "< 2m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Lawful regulatory compliance and economic resilience analysis; no sanctions evasion design.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-002",
+      "sourceId": "M7",
+      "layer": "L4",
+      "sourceName": "S-C2",
+      "sourceMission": "کنسول فرماندهی و تصمیم",
+      "sourceAlgorithmOrStack": "Interactive Pareto Workbench",
+      "sourceSlaOrTarget": "< 1s UI",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-003",
+      "sourceId": "M4-A",
+      "layer": "L4",
+      "sourceName": "COA Generator",
+      "sourceMission": "تولید گزینه‌های اقدام (۱۰+ COA)",
+      "sourceAlgorithmOrStack": "Decompose + Retrieve + LLM + Rank",
+      "sourceSlaOrTarget": "< 5m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Generate high-level lawful enterprise risk-response options for human review; no coercive, kinetic, cyber-offensive, or targeting courses of action.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-004",
+      "sourceId": "M4-B",
+      "layer": "L4",
+      "sourceName": "MCDM Engine",
+      "sourceMission": "فیلترهای شش‌گانه تصمیم‌گیری",
+      "sourceAlgorithmOrStack": "TOPSIS + PROMETHEE + AHP",
+      "sourceSlaOrTarget": "< 2s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-005",
+      "sourceId": "M4-C",
+      "layer": "L4",
+      "sourceName": "DSI Calculator",
+      "sourceMission": "شاخص برتری تصمیم",
+      "sourceAlgorithmOrStack": "(Speed×Qual×Adapt)/(Fric×Unc)",
+      "sourceSlaOrTarget": "Real-time",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-006",
+      "sourceId": "M4-D",
+      "layer": "L4",
+      "sourceName": "Explainability Engine",
+      "sourceMission": "توضیح‌پذیری تصمیم با شواهد",
+      "sourceAlgorithmOrStack": "SHAP + Conformal 95% + Chain",
+      "sourceSlaOrTarget": "< 5s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-007",
+      "sourceId": "M4-E",
+      "layer": "L4",
+      "sourceName": "Risk Assessment",
+      "sourceMission": "ارزیابی ریسک چندبعدی گزینه‌ها",
+      "sourceAlgorithmOrStack": "Probabilistic Risk Aggregation",
+      "sourceSlaOrTarget": "< 5s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-008",
+      "sourceId": "M4-F",
+      "layer": "L4",
+      "sourceName": "Decision Recording",
+      "sourceMission": "ثبت تصمیمات و تاریخچه ممیزی",
+      "sourceAlgorithmOrStack": "Immutable WORM Audit Log",
+      "sourceSlaOrTarget": "Sync Write",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L4-009",
+      "sourceId": "M4-G",
+      "layer": "L4",
+      "sourceName": "Human-Machine Interface",
+      "sourceMission": "رابط انسان-ماشین و دروازه HITL",
+      "sourceAlgorithmOrStack": "React TS + Command Sign-off",
+      "sourceSlaOrTarget": "< 100ms",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "ALLOWED_WITH_GUARDS",
+      "implementationBoundary": "Use authorized data, purpose limitation, privacy minimization, provenance, access control, and audit.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-001",
+      "sourceId": "M3",
+      "layer": "L5",
+      "sourceName": "S-Sim",
+      "sourceMission": "شبیه‌ساز سناریو و میز طرح‌ریزی",
+      "sourceAlgorithmOrStack": "Morphological + Monte Carlo",
+      "sourceSlaOrTarget": "< 2m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-002",
+      "sourceId": "M5-A",
+      "layer": "L5",
+      "sourceName": "Scenario Generator",
+      "sourceMission": "تولید سناریو (کیفی + کمی)",
+      "sourceAlgorithmOrStack": "Cross-Impact Balance + LLM",
+      "sourceSlaOrTarget": "< 60s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-003",
+      "sourceId": "M5-B",
+      "layer": "L5",
+      "sourceName": "Backcasting Engine",
+      "sourceMission": "پسنگر از آینده مطلوب تا امروز",
+      "sourceAlgorithmOrStack": "Backward Reachability Graph",
+      "sourceSlaOrTarget": "< 30s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-004",
+      "sourceId": "M5-C",
+      "layer": "L5",
+      "sourceName": "Wild Card Generator",
+      "sourceMission": "رویدادهای حدی و قوهای سیاه",
+      "sourceAlgorithmOrStack": "Extreme Value Sampling",
+      "sourceSlaOrTarget": "< 45s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-005",
+      "sourceId": "M5-D",
+      "layer": "L5",
+      "sourceName": "Robustness Analyzer",
+      "sourceMission": "تحلیل استحکام و الگوی شکست",
+      "sourceAlgorithmOrStack": "PRIM Scenario Discovery",
+      "sourceSlaOrTarget": "< 2m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-006",
+      "sourceId": "M5-E",
+      "layer": "L5",
+      "sourceName": "DMDU Engine",
+      "sourceMission": "موتور تصمیم تحت عدم‌قطعیت عمیق",
+      "sourceAlgorithmOrStack": "Info-Gap + Min-Max Regret",
+      "sourceSlaOrTarget": "< 3m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-007",
+      "sourceId": "M5-F",
+      "layer": "L5",
+      "sourceName": "Resource Allocation",
+      "sourceMission": "طرح‌ریزی تخصیص منابع بین سلول‌ها",
+      "sourceAlgorithmOrStack": "Convex / MILP Optimization",
+      "sourceSlaOrTarget": "< 60s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L5-008",
+      "sourceId": "M5-G",
+      "layer": "L5",
+      "sourceName": "Timeline Planner",
+      "sourceMission": "طرح‌ریزی زمان‌بندی و توالی فازها",
+      "sourceAlgorithmOrStack": "Critical Path & Dependency Graph",
+      "sourceSlaOrTarget": "< 15s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "Scenario and resource planning limited to civilian/economic resilience, business continuity, and lawful policy analysis.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-001",
+      "sourceId": "M6-A",
+      "layer": "L6",
+      "sourceName": "Digital Twin",
+      "sourceMission": "دوقلوی دیجیتال ۵ لایه اقتصاد",
+      "sourceAlgorithmOrStack": "Hybrid ABM + SD + GNN + Game",
+      "sourceSlaOrTarget": "Continuous",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-002",
+      "sourceId": "M6-B",
+      "layer": "L6",
+      "sourceName": "Impact Simulator",
+      "sourceMission": "شبیه‌ساز اثر تحریم پیش از اجرا",
+      "sourceAlgorithmOrStack": "Shock Propagation GNN",
+      "sourceSlaOrTarget": "< 3m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-003",
+      "sourceId": "M6-C",
+      "layer": "L6",
+      "sourceName": "Counterfactual Engine",
+      "sourceMission": "موتور ضدواقع برای ارزیابی اثر خالص",
+      "sourceAlgorithmOrStack": "Abduction-Action-Prediction",
+      "sourceSlaOrTarget": "< 1m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-004",
+      "sourceId": "M6-D",
+      "layer": "L6",
+      "sourceName": "Mean-Field Engine",
+      "sourceMission": "بازی‌های mean-field پیوسته",
+      "sourceAlgorithmOrStack": "Fokker-Planck + HJB PDE Solver",
+      "sourceSlaOrTarget": "< 2m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-005",
+      "sourceId": "M6-E",
+      "layer": "L6",
+      "sourceName": "MARL Engine",
+      "sourceMission": "یادگیری تقویتی چندعاملی",
+      "sourceAlgorithmOrStack": "MADDPG / QMIX / PPO Self-Play",
+      "sourceSlaOrTarget": "Async GPU",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-006",
+      "sourceId": "M6-F",
+      "layer": "L6",
+      "sourceName": "Economic ABM",
+      "sourceMission": "مدل عامل-محور اقتصادی (۱۰⁶–۱۰⁸ عامل)",
+      "sourceAlgorithmOrStack": "Mesa + Ray Distributed Core",
+      "sourceSlaOrTarget": "< 10m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-007",
+      "sourceId": "M6-G",
+      "layer": "L6",
+      "sourceName": "System Dynamics",
+      "sourceMission": "مدل کلان-اقتصادی (۱۰۰–۱۰۰۰ متغیر)",
+      "sourceAlgorithmOrStack": "Stock-Flow ODE Solver",
+      "sourceSlaOrTarget": "< 10s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-008",
+      "sourceId": "M6-H",
+      "layer": "L6",
+      "sourceName": "Network Simulation",
+      "sourceMission": "شبیه‌سازی شبکه مالی و تجاری (۱۰⁵–۱۰⁷ گره)",
+      "sourceAlgorithmOrStack": "PyTorch Geometric Simulation",
+      "sourceSlaOrTarget": "< 2m",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-009",
+      "sourceId": "M6-I",
+      "layer": "L6",
+      "sourceName": "Game Theory Engine",
+      "sourceMission": "بازی راهبردی (۱۰–۱۰۰ بازیگر)",
+      "sourceAlgorithmOrStack": "Nash / Stackelberg Solver",
+      "sourceSlaOrTarget": "< 60s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L6-010",
+      "sourceId": "M6-J",
+      "layer": "L6",
+      "sourceName": "Calibration Engine",
+      "sourceMission": "کالیبراسیون مدل با بازخورد واقعیت",
+      "sourceAlgorithmOrStack": "Bayesian Parameter Calibration",
+      "sourceSlaOrTarget": "MAPE < 20%",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HIGH_LEVEL",
+      "implementationBoundary": "System-level simulation for nonviolent economic, infrastructure-resilience, and public-policy analysis; disclose assumptions and uncertainty.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-001",
+      "sourceId": "M9",
+      "layer": "L7",
+      "sourceName": "S-Red",
+      "sourceMission": "سلول سرخ و شبیه‌سازی تهاجمی",
+      "sourceAlgorithmOrStack": "Adversarial Wargaming Loop",
+      "sourceSlaOrTarget": "Monthly+Live",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "AUTHORIZED_DEFENSIVE_ONLY",
+      "implementationBoundary": "Red-team activity limited to authorized tabletop exercises and defensive validation in controlled environments.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-002",
+      "sourceId": "M7-A",
+      "layer": "L7",
+      "sourceName": "Mosaic C2 Engine",
+      "sourceMission": "موتور C2 موزائیکی (۱۴ سلول)",
+      "sourceAlgorithmOrStack": "Dynamic Intent + Self-Healing",
+      "sourceSlaOrTarget": "< 30s Sync",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Governed workflow coordination, status and approvals only; no autonomous operational command execution.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-003",
+      "sourceId": "M7-B",
+      "layer": "L7",
+      "sourceName": "Doctrine Runtime",
+      "sourceMission": "اجرای دکترین و خطوط قرمز ۵گانه",
+      "sourceAlgorithmOrStack": "OPA + Z3 SMT Policy Solver",
+      "sourceSlaOrTarget": "< 50ms",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human authorization, bounded workflow states, audit, stop/hold and separation of duties are mandatory.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-004",
+      "sourceId": "M7-C",
+      "layer": "L7",
+      "sourceName": "Second-Order Engine",
+      "sourceMission": "مدل‌سازی مرتبه دوم (مدل رقیب از ما)",
+      "sourceAlgorithmOrStack": "Recursive Epistemic Loop",
+      "sourceSlaOrTarget": "< 10s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "High-level, non-operational stakeholder-perspective scenario analysis only.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-005",
+      "sourceId": "M7-D",
+      "layer": "L7",
+      "sourceName": "Kill Web Engine",
+      "sourceMission": "وب کشتار سه‌گانه (سایبری/اقتصادی/شناختی)",
+      "sourceAlgorithmOrStack": "Sanctum Fusion Routing",
+      "sourceSlaOrTarget": "< 60s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "EXCLUDE_OPERATIONAL_IMPLEMENTATION",
+      "implementationBoundary": "Retain source capability record only; no implementation design, routing logic, interfaces, or execution workflow.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-006",
+      "sourceId": "M7-E",
+      "layer": "L7",
+      "sourceName": "War Room UI",
+      "sourceMission": "رابط اتاق جنگ فرماندهی",
+      "sourceAlgorithmOrStack": "Cytoscape + Plotly + React",
+      "sourceSlaOrTarget": "Real-time",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human authorization, bounded workflow states, audit, stop/hold and separation of duties are mandatory.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-007",
+      "sourceId": "M7-F",
+      "layer": "L7",
+      "sourceName": "Team Coordination",
+      "sourceMission": "هماهنگی Red/Blue/White",
+      "sourceAlgorithmOrStack": "Multi-Team Exercise Channels",
+      "sourceSlaOrTarget": "< 5s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human authorization, bounded workflow states, audit, stop/hold and separation of duties are mandatory.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-008",
+      "sourceId": "M7-G",
+      "layer": "L7",
+      "sourceName": "Operational Log",
+      "sourceMission": "ثبت عملیات و وقایع کلیدی",
+      "sourceAlgorithmOrStack": "Immutable Event Ledger",
+      "sourceSlaOrTarget": "Sync Write",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human authorization, bounded workflow states, audit, stop/hold and separation of duties are mandatory.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-009",
+      "sourceId": "M7-H",
+      "layer": "L7",
+      "sourceName": "Alert & Escalation",
+      "sourceMission": "مدیریت هشدار و نردبان ۷ سطحی تشدید",
+      "sourceAlgorithmOrStack": "Automated Escalation Ladder",
+      "sourceSlaOrTarget": "< 60s",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "RESTRICTED_REDESIGN",
+      "implementationBoundary": "Escalation restricted to service incidents, safety events, and lawful governance workflows; no coercive escalation ladder.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    },
+    {
+      "canonicalId": "KAFIL-MOD-L7-010",
+      "sourceId": "M7-I",
+      "layer": "L7",
+      "sourceName": "After-Action Review",
+      "sourceMission": "بازبینی پس از اقدام و حلقه یادگیری",
+      "sourceAlgorithmOrStack": "Outcome Delta Analyzer",
+      "sourceSlaOrTarget": "Daily 18:00",
+      "provenance": {
+        "type": "SOURCE_NORMALIZED",
+        "repository": "LogicGuard/kafil.arch",
+        "ref": "main",
+        "path": "src/engine/deliveryDocumentData.ts",
+        "sourceBlobSha": "a75c1095aa0749667ed08dca7eec02b35791686a",
+        "symbol": "FULL_69_MODULE_GROUPS"
+      },
+      "implementationClass": "GUARDED_HUMAN_GOVERNED",
+      "implementationBoundary": "Human authorization, bounded workflow states, audit, stop/hold and separation of duties are mandatory.",
+      "engineeringStatus": "SOURCE_IMPORTED_NOT_DESIGN_APPROVED",
+      "notes": [
+        "Source fields are preserved as catalogue statements, not validated design specifications.",
+        "The source target is not a measured SLI or verified SLA.",
+        "A source module is not assumed to be a deployable microservice."
+      ]
+    }
+  ]
+}

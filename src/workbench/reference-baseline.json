@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "snapshotId": "KAFIL-BASELINE-2026-12-29-001",
+  "capturedAt": "2026-12-29T05:10:22.103Z",
+  "repositories": {
+    "application": {
+      "owner": "LogicGuard",
+      "name": "kafil.arch",
+      "ref": "main",
+      "commitSha": "1943890589aa05feb92a356189d262e0e8be8fdc"
+    },
+    "architecture": {
+      "owner": "LogicGuard",
+      "name": "kafil-system-architecture",
+      "ref": "feat/kasw-workbench-integration",
+      "commitSha": "920a18b83d0d27301fe1985a90bb7e82ea7865fc"
+    }
+  },
+  "inventory": {
+    "functionalLayers": 7,
+    "commonDataFabric": "F0",
+    "sourceModules": 69,
+    "logicalSystemCandidates": 15,
+    "candidateServices": 38,
+    "sysmlSourceFiles": 47,
+    "sysmlManifestPackages": 47,
+    "mermaidDiagramSources": 72,
+    "sourceDiagramSpecifications": 133
+  },
+  "assurance": {
+    "sysmlParser": {
+      "currentHeadStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
+      "lastSuccessfulRunId": "52444156740",
+      "lastSuccessfulCommit": "06f2ecced9e2ab52f53d3daab5003bc6487fcc48"
+    },
+    "mermaidRender": {
+      "priorRenderStatus": "PASS_72_OF_72",
+      "visualConformanceStatus": "NOT_VISUALLY_REVIEWED"
+    },
+    "architectureOwnerAcceptance": "PENDING"
+  },
+  "constraints": {
+    "repositoryImportMode": "READ_ONLY_PINNED_SNAPSHOT",
+    "sourceAuthority": "ARCHITECTURE_REPOSITORY",
+    "viewsAreDerivedProjections": true,
+    "simulationDataDefault": "SYNTHETIC_OR_AUTHORIZED_AGGREGATE_ONLY",
+    "simulationNetworkEgress": "DENY_BY_DEFAULT",
+    "operationalKafilNetworkAccess": false,
+    "externalActuation": false,
+    "humanReviewForConsequentialUse": true
+  },
+  "sourceArtifacts": [
+    {
+      "artifactId": "KAFIL-CAT-MODULES-0001",
+      "artifactVersion": "1.0.0",
+      "path": "module-catalog/69-module-source-catalog.json",
+      "blobSha": "53ef2710bbdd1e36b84c3d27a93d6949bde49661",
+      "contentKind": "CANONICAL_SOURCE_MODULE_CATALOG",
+      "itemCount": 69
+    },
+    {
+      "artifactId": "KAFIL-SYSML-MANIFEST-0001",
+      "artifactVersion": "0.10.1",
+      "path": "sysml/model-manifest.json",
+      "blobSha": "9cd0017808c4ecba45038f747b9cf1ef3efa0e85",
+      "contentKind": "SYSML_V2_PACKAGE_MANIFEST",
+      "itemCount": 47
+    },
+    {
+      "artifactId": "KAFIL-SYSTEM-DECOMPOSITION-0001",
+      "artifactVersion": "0.5.0",
+      "path": "system-catalog/system-decomposition.json",
+      "blobSha": "44b1c63e71dce330dff270f1626207850b2c557c",
+      "contentKind": "LOGICAL_SYSTEM_DECOMPOSITION",
+      "itemCount": 15
+    },
+    {
+      "artifactId": "KAFIL-SYSTEM-INTERFACE-REGISTER-0001",
+      "artifactVersion": "1.0.0",
+      "path": "system-catalog/system-interface-register.csv",
+      "blobSha": "5854bf231ef8361c324144aa43bdcb61490ff741",
+      "contentKind": "SYSTEM_INTERFACE_REGISTER",
+      "itemCount": 15
+    },
+    {
+      "artifactId": "KAFIL-CANDIDATE-SERVICE-CATALOG-0001",
+      "artifactVersion": "0.5.0",
+      "path": "module-catalog/candidate-service-catalog.json",
+      "blobSha": "14a747d6279b04cee143943770da4b069ea98839",
+      "contentKind": "CANDIDATE_SERVICE_CATALOG",
+      "itemCount": 38
+    },
+    {
+      "artifactId": "KAFIL-SERVICE-OPERATING-PROFILES-0001",
+      "artifactVersion": "0.5.0",
+      "path": "module-catalog/candidate-service-operating-profiles.json",
+      "blobSha": "36c6d2ac4014bf97b323ca46ce908c71693bb4b0",
+      "contentKind": "CANDIDATE_SERVICE_OPERATING_PROFILES",
+      "itemCount": 38
+    },
+    {
+      "artifactId": "KAFIL-MODULE-SYSTEM-TRACE-0001",
+      "artifactVersion": "1.0.0",
+      "path": "traceability/module-to-system-allocation.csv",
+      "blobSha": "185f042cae90ec7042255969d4e498dd70f9d097",
+      "contentKind": "MODULE_TO_SYSTEM_ALLOCATION",
+      "itemCount": 69
+    },
+    {
+      "artifactId": "KAFIL-DIAGRAM-SYSML-CANDIDATE-MAP-0001",
+      "artifactVersion": "1.0.0",
+      "path": "traceability/diagram-to-sysml-package-candidate-map.csv",
+      "blobSha": "08281a6f0023943fa0e3cab4555b559cf60e6e2d",
+      "contentKind": "DIAGRAM_TO_SYSML_CANDIDATE_MAP",
+      "itemCount": 72
+    },
+    {
+      "artifactId": "KAFIL-SERVICE-DEPENDENCY-MATRIX-0001",
+      "artifactVersion": "1.0.0",
+      "path": "traceability/service-dependency-matrix.csv",
+      "blobSha": "f4213ed0f3568678d86ecbc4e03baef889c4d775",
+      "contentKind": "SERVICE_DEPENDENCY_MATRIX",
+      "itemCount": 38
+    },
+    {
+      "artifactId": "KAFIL-REQUIREMENT-DIGITAL-THREAD-0001",
+      "artifactVersion": "1.0.0",
+      "path": "traceability/requirement-digital-thread.csv",
+      "blobSha": "62d8ea58c8d780eda7589f80791e4f8d66c3f9a3",
+      "contentKind": "REQUIREMENT_DIGITAL_THREAD",
+      "itemCount": 85
+    },
+    {
+      "artifactId": "KAFIL-SYSML-KNOWLEDGE-CONTRACT-0001",
+      "artifactVersion": "1.0.0",
+      "path": "sysml/05-interfaces/07_Knowledge_Analytical_Contracts.sysml",
+      "blobSha": "3beb778eb8f689ab8034101c77be266ca89deca5",
+      "contentKind": "SYSML_V2_SOURCE_PACKAGE",
+      "itemCount": 1
+    }
+  ]
+}

@@ -1,0 +1,1795 @@
+{
+  "catalogId": "KAFIL-CAT-SERVICE-PROFILES-0001",
+  "version": "0.5.0",
+  "status": "PROPOSED_CANDIDATE_OPERATING_PROFILES",
+  "counts": {
+    "candidateServices": 38,
+    "mappedModules": 68,
+    "sourceModules": 69,
+    "f0Capabilities": 8
+  },
+  "semantics": {
+    "aggregateRoots": "Candidate transactional consistency boundaries; proposed, not accepted.",
+    "events": "Logical event names only. No broker topics or AsyncAPI channels have been provisioned.",
+    "dependencies": "Candidate dependencies requiring contract and failure-mode review; not a runtime topology.",
+    "serviceOwner": "TBD until organizational service ownership is assigned.",
+    "performance": "No numerical SLO is assumed in this catalogue."
+  },
+  "services": [
+    {
+      "serviceId": "KAFIL-SVC-COL-01",
+      "serviceName": "Restricted Policy & Designation Monitoring — Source Trace Only",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1",
+        "M1-A",
+        "M1-B",
+        "M1-C",
+        "M1-J",
+        "M1-K"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Restricted political/designation and related monitoring modules are preserved as source references only; no operational monitoring, prediction, profile, ingestion feed or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "externalDependencies": [
+        "Approved source systems and authorized provider adapters"
+      ],
+      "heldCandidateEvents": [
+        "SourceRecordRegistered",
+        "IngestionCompleted"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Source-gate restricted source trace only; no operational write model, product endpoint or deployment.",
+      "proposedServiceOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-COL (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-02",
+      "serviceName": "Restricted Maritime & Crypto Observation — Source Trace Only",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-D",
+        "M1-H"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M1-D and M1-H remain restricted source references only; no vessel/wallet tracing, entity attribution, operational observation feed, endpoint or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "externalDependencies": [
+        "Approved licensed/public aggregate economic and trade datasets"
+      ],
+      "heldCandidateEvents": [
+        "ObservationBatchPublished"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Source-gate restricted source trace only; no operational write model, product endpoint or deployment.",
+      "proposedServiceOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-COL (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-01",
+      "serviceName": "Entity & Record Resolution — Restricted Source Trace",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-D"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M2-D is RESTRICTED_REDESIGN and retained for source traceability only. EntitySnapshotPublished is a held candidate event name, not an authorized feed; no active producer, consumer, endpoint, data model, ESV role or runtime is approved.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [
+        "EntitySnapshotPublished"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Entity-resolution capability remains restricted; source trace only, no operational aggregate.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-02",
+      "serviceName": "Restricted Graph/Risk Scope — Source Trace Only",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-A",
+        "M2-F"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M2-A and M2-F are retained as restricted source trace only. No endpoint, event producer/consumer, operational data model, Edge placement or deployable runtime is proposed.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Restricted graph/risk scope; no operational store, event publisher or deployment.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-03",
+      "serviceName": "Trade Flow Analysis",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-B"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Aggregate trade statistics and reconciliation with source quality controls.",
+      "aggregateRoots": [
+        "TradeFlowBalance"
+      ],
+      "ownedDataProducts": [
+        "ReconciliationResult"
+      ],
+      "producedLogicalEvents": [
+        "TradeFlowReconciled"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "batch analytical worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "upstreamSourceStatus": "NO_APPROVED_COLLECTION_PRODUCER_CONTRACT; SOURCE_INTAKE PATH HELD",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-04",
+      "serviceName": "Multimodal Fusion",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M4",
+        "M2-G"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Privacy filtering, rights-aware media use, provenance and human review.",
+      "aggregateRoots": [
+        "MultimodalObservation"
+      ],
+      "ownedDataProducts": [
+        "FusionResult"
+      ],
+      "producedLogicalEvents": [
+        "FusionResultPublished"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "async compute worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "upstreamSourceStatus": "NO_APPROVED_COLLECTION_PRODUCER_CONTRACT; SOURCE_INTAKE PATH HELD",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-05",
+      "serviceName": "Evidence & Lineage",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-H"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Integrity and provenance only; no evidentiary claims without source quality and chain of custody.",
+      "aggregateRoots": [
+        "EvidencePackage"
+      ],
+      "ownedDataProducts": [
+        "EvidenceReference"
+      ],
+      "producedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "consumedLogicalEvents": [
+        "FusionResultPublished",
+        "GraphProjectionPublished",
+        "TradeFlowReconciled"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-03",
+        "KAFIL-SVC-FUS-04",
+        "KAFIL-SVC-FUS-06"
+      ],
+      "runtimeProfile": "durable append-oriented domain API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-01",
+      "serviceName": "Hypothesis & Causal Analysis",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-A",
+        "M3-B",
+        "M3-J"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Expose assumptions, evidence support, contradiction, confidence and uncertainty.",
+      "aggregateRoots": [
+        "AnalysisCase"
+      ],
+      "ownedDataProducts": [
+        "Hypothesis"
+      ],
+      "producedLogicalEvents": [
+        "AnalysisPackagePublished"
+      ],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "async analytics + query API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedDataOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-KNW (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-02",
+      "serviceName": "Restricted Pattern Library — Source Trace Only",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-D"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M3-D is retained as a restricted source reference only. The source describes evasion typologies; no operational pattern library, playbook, evasion method, event producer, consumer or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [
+        "KnowledgeProductPublished"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Restricted pattern library; source trace only.",
+      "proposedServiceOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-KNW (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-03",
+      "serviceName": "Restricted Adversarial & Threat Analysis — Source Trace Only",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-E",
+        "M3-F",
+        "M3-G"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M3-E/M3-F/M3-G are retained as restricted source references only. No adversary operational model, doctrine inference, person-level threat score, risk publication, endpoint or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [
+        "RiskAssessmentPublished"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Restricted adversarial/threat analysis; source trace only.",
+      "proposedServiceOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-KNW (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-01",
+      "serviceName": "Decision Case & Workbench",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M7",
+        "M4-G"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human-driven review and sign-off; no autonomous consequential decisions.",
+      "aggregateRoots": [
+        "DecisionCase"
+      ],
+      "ownedDataProducts": [
+        "ReviewTask"
+      ],
+      "producedLogicalEvents": [
+        "DecisionCaseOpened",
+        "DecisionReviewCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "AnalysisPackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-OPS-02"
+      ],
+      "runtimeProfile": "stateful workflow/API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedDataOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-DEC (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-02",
+      "serviceName": "Restricted Option Design & Course-of-Action Scope — Source Trace Only",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M5",
+        "M4-A"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M5 and M4-A are retained as restricted source references only. No operational option generation, course-of-action design, risk scoring, endpoint, data store, event or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Restricted option/course-of-action scope; no operational decision aggregate.",
+      "proposedServiceOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-DEC (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-03",
+      "serviceName": "Decision Explainability",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M4-D"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Distinguish source evidence, model inference, assumptions, confidence and limitations.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "AttributionRecord",
+        "ExplanationPackage"
+      ],
+      "producedLogicalEvents": [
+        "ExplanationPublished"
+      ],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished",
+        "AnalysisPackagePublished",
+        "OptionsEvaluated"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05",
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-DEC-05"
+      ],
+      "runtimeProfile": "stateless read/compute API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "SUBORDINATE_EXPLANATION_ARTIFACT_NO_ROOT",
+      "aggregateRationale": "Explanation is a versioned child artefact of DecisionCase, not an independently writable decision aggregate.",
+      "proposedServiceOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedDataOwnerRole": "Upstream aggregate/data-product owner; no local write ownership",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-DEC (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-04",
+      "serviceName": "Decision Record & Audit",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M4-F"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Immutable/auditable records, least privilege and controlled retention.",
+      "aggregateRoots": [
+        "DecisionRecord"
+      ],
+      "ownedDataProducts": [
+        "DecisionAuditEntry"
+      ],
+      "producedLogicalEvents": [
+        "DecisionRecorded",
+        "DecisionRecordCorrected"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionReviewCompleted",
+        "DecisionContextApproved"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-SVC-OPS-04"
+      ],
+      "runtimeProfile": "durable append-oriented domain API",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedDataOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-DEC (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-01",
+      "serviceName": "Scenario & Robust Planning",
+      "contextCandidate": "BC-PLN",
+      "primaryLayer": "L5",
+      "sourceModuleIds": [
+        "M3",
+        "M5-A",
+        "M5-B",
+        "M5-C",
+        "M5-D",
+        "M5-E"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Economic resilience, business continuity, public-policy and nonviolent system planning only.",
+      "aggregateRoots": [
+        "ScenarioSet"
+      ],
+      "ownedDataProducts": [
+        "PlanAlternative"
+      ],
+      "producedLogicalEvents": [
+        "ScenarioSetPublished",
+        "PlanEvaluated"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionContextApproved",
+        "SimulationResultPublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-SIM-02",
+        "KAFIL-SVC-SIM-03",
+        "KAFIL-SVC-SIM-04"
+      ],
+      "runtimeProfile": "async planning orchestration",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Planning and Resilience Product Owner (SYS-DOM-005)",
+      "proposedDataOwnerRole": "Planning and Resilience Product Owner (SYS-DOM-005)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-PLN (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-PLN-02",
+      "serviceName": "Resource & Timeline Planning",
+      "contextCandidate": "BC-PLN",
+      "primaryLayer": "L5",
+      "sourceModuleIds": [
+        "M5-F",
+        "M5-G"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Resource and schedule planning for lawful enterprise or civilian resilience activities.",
+      "aggregateRoots": [
+        "ResourcePlan"
+      ],
+      "ownedDataProducts": [
+        "DependencySchedule"
+      ],
+      "producedLogicalEvents": [
+        "PlanSchedulePublished"
+      ],
+      "consumedLogicalEvents": [
+        "PlanEvaluated"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-PLN-01"
+      ],
+      "runtimeProfile": "transactional planning API + worker",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Planning and Resilience Product Owner (SYS-DOM-005)",
+      "proposedDataOwnerRole": "Planning and Resilience Product Owner (SYS-DOM-005)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-PLN (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-01",
+      "serviceName": "Digital Twin & Calibration",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-A",
+        "M6-J"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Execute bounded, reproducible calibration experiments for approved economic/infrastructure models and produce CalibrationEvidence and CalibratedModelCandidate. The authoritative ModelRegistry, ModelVersion release lifecycle, model card, evaluation approval and deployment manifest are owned by SYS-PLT-004; SIM-01 may only submit a candidate with exact lineage and uncertainty.",
+      "aggregateRoots": [
+        "CalibrationRun"
+      ],
+      "ownedDataProducts": [
+        "CalibrationEvidence",
+        "CalibratedModelCandidate"
+      ],
+      "producedLogicalEvents": [
+        "ModelCalibrated"
+      ],
+      "consumedLogicalEvents": [
+        "ScenarioSetPublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-SVC-OPS-02",
+        "KAFIL-F0-SVC-02"
+      ],
+      "runtimeProfile": "isolated calibration experiment job; no model registry authority, promotion or serving runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "systemDependencies": [
+        "KAFIL-SYS-PLT-004"
+      ],
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedDataOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-SIM (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-02",
+      "serviceName": "Impact & Counterfactual Simulation",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-B",
+        "M6-C"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Aggregate economic, service-continuity and resilience impact only.",
+      "aggregateRoots": [
+        "SimulationRun"
+      ],
+      "ownedDataProducts": [
+        "ImpactResult"
+      ],
+      "producedLogicalEvents": [
+        "SimulationCompleted",
+        "SimulationResultPublished"
+      ],
+      "consumedLogicalEvents": [
+        "SimulationRequested",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
+      ],
+      "runtimeProfile": "isolated async compute",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedDataOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-SIM (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-03",
+      "serviceName": "Economic System Simulation",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-D",
+        "M6-F",
+        "M6-G"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Nonviolent macroeconomic/system resilience simulation; no coercive action optimization.",
+      "aggregateRoots": [
+        "EconomicModelRun"
+      ],
+      "ownedDataProducts": [
+        "AggregateStateSeries"
+      ],
+      "producedLogicalEvents": [
+        "EconomicSimulationCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "SimulationRequested",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
+      ],
+      "runtimeProfile": "isolated compute pool",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedDataOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-SIM (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-04",
+      "serviceName": "Network & Strategic Scenario Analysis",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-H",
+        "M6-I"
+      ],
+      "implementationGate": "GUARDED_HIGH_LEVEL",
+      "boundary": "Aggregate network resilience and non-operational policy scenario analysis only.",
+      "aggregateRoots": [
+        "NetworkScenario"
+      ],
+      "ownedDataProducts": [
+        "ResilienceMetric"
+      ],
+      "producedLogicalEvents": [
+        "NetworkScenarioCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "SimulationRequested",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
+      ],
+      "runtimeProfile": "async graph compute",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedDataOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-SIM (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-SIM-05",
+      "serviceName": "Multi-Agent Simulation Sandbox",
+      "contextCandidate": "BC-SIM",
+      "primaryLayer": "L6",
+      "sourceModuleIds": [
+        "M6-E"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "No adversarial strategy optimization, real-world targeting or operational action planning.",
+      "aggregateRoots": [
+        "SimulationExperiment"
+      ],
+      "ownedDataProducts": [
+        "AgentPolicyVersion"
+      ],
+      "producedLogicalEvents": [
+        "AgentExperimentCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "ScenarioSetPublished",
+        "ModelVersionPublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-SIM-01",
+        "KAFIL-SVC-PLN-01",
+        "KAFIL-F0-SVC-01"
+      ],
+      "runtimeProfile": "strongly isolated simulation sandbox",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedDataOwnerRole": "Simulation Product Owner (SYS-DOM-006)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-SIM (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-01",
+      "serviceName": "Restricted Mosaic & Second-Order Coordination — Source Trace Only",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-A",
+        "M7-C"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "M7-A/M7-C are retained as restricted source references only. No autonomous command execution, second-order adversary modeling, workflow authority, event producer, endpoint or runtime is defined.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "restricted source trace only; no runtime",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "heldCandidateEvents": [
+        "WorkflowStateChanged"
+      ],
+      "boundaryDisposition": "SOURCE_TRACE_ONLY_NOT_DEPLOYABLE",
+      "aggregateDisposition": "RESTRICTED_SOURCE_TRACE_ONLY_NO_AGGREGATE",
+      "aggregateRationale": "Restricted mosaic/second-order coordination; source trace only.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "No operational data owner; source custodian only",
+      "proposedOperationalOwnerRole": "NOT_APPLICABLE_WHILE_OPERATIONALLY_BLOCKED",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-02",
+      "serviceName": "Policy & Guardrail Runtime",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-B"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Evaluate signed, immutable, versioned policies published by SYS-PLT-003 for bounded L7 workflow transitions. Identity and principal context come from SYS-PLT-002. The service records its own workflow-scoped decision receipt, but does not own PolicyBundle, identity proofing, policy authoring/signing or trust roots.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "PolicyDecisionReceipt"
+      ],
+      "producedLogicalEvents": [
+        "PolicyDecisionRecorded"
+      ],
+      "consumedLogicalEvents": [
+        "PolicyBundlePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-F0-SVC-07",
+        "KAFIL-F0-SVC-02",
+        "KAFIL-F0-SVC-08"
+      ],
+      "runtimeProfile": "workflow policy evaluation adapter; signed policy version required; human-gated state transitions; deny/hold on unavailable or inconclusive policy",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "policyBundleAuthority": "CONSUMER_ONLY_SYS_PLT_003_GOV_C02_C10",
+      "aggregateDisposition": "STATELESS_POLICY_EVALUATOR_NO_POLICY_AGGREGATE",
+      "aggregateRationale": "Evaluates centrally approved signed policy bundles. SYS-PLT-003 owns policy lifecycle; this service must not create or mutate policy aggregates.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "Upstream aggregate/data-product owner; no local write ownership",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-03",
+      "serviceName": "Operator Workspace",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-E"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human identity and role scope are mandatory; workflow changes require explicit human authorization through governed service interfaces; no automated approval, self-resume, command execution or consequential decision.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "UserPreference",
+        "WorkspaceView"
+      ],
+      "producedLogicalEvents": [
+        "WorkspaceStateUpdated"
+      ],
+      "consumedLogicalEvents": [
+        "AlertRaised",
+        "AnalysisPackagePublished",
+        "DecisionRecorded",
+        "ExerciseCompleted"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-OPS-05",
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-OPS-06"
+      ],
+      "runtimeProfile": "web app and read model",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "READ_ONLY_OPERATOR_WORKSPACE_NO_DOMAIN_AGGREGATE",
+      "aggregateRationale": "Operator UI/read model only. Workflow and decision aggregates remain in DOM-004/DOM-007.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "Upstream aggregate/data-product owner; no local write ownership",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-04",
+      "serviceName": "Operational Audit & Review",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-G",
+        "M7-I"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Human review and separation of duties apply to review publication and any corrective annotation; original records are never silently overwritten; correction is append-only, retention and legal-hold policy are enforced, and no autonomous consequential action is initiated.",
+      "aggregateRoots": [
+        "OperationalRecord"
+      ],
+      "ownedDataProducts": [
+        "AfterActionReview"
+      ],
+      "producedLogicalEvents": [
+        "OperationalRecordAppended",
+        "ReviewPublished"
+      ],
+      "consumedLogicalEvents": [
+        "AlertResolved",
+        "DecisionRecorded",
+        "IncidentClosed",
+        "ExerciseCompleted"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-OPS-05",
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-F0-SVC-08",
+        "KAFIL-SVC-OPS-06"
+      ],
+      "runtimeProfile": "durable append-only event/audit service",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-05",
+      "serviceName": "Alert & Incident Management",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-H"
+      ],
+      "implementationGate": "RESTRICTED_REDESIGN",
+      "boundary": "Only IT/service incidents, safety issues and lawful governance escalations; no coercive escalation ladder.",
+      "aggregateRoots": [
+        "Alert"
+      ],
+      "ownedDataProducts": [
+        "Incident"
+      ],
+      "producedLogicalEvents": [
+        "AlertRaised",
+        "AlertResolved",
+        "IncidentDeclared",
+        "IncidentClosed"
+      ],
+      "consumedLogicalEvents": [
+        "ServiceHealthSignal",
+        "SecurityTelemetrySignal",
+        "DataQualitySignal"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-OPS-04",
+        "KAFIL-F0-SVC-08"
+      ],
+      "runtimeProfile": "event-driven operational workflow",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "upstreamWorkflowSignals": "Service-health and security telemetry only; no domain workflow command/event dependency on restricted OPS-01.",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-06",
+      "serviceName": "Aggregate Network & Temporal Projection",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2",
+        "M2-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Aggregate non-personal institutional/economic network projections only. No restricted producer input, person-level inference, targeting, individual risk score or exposure propagation.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "GraphProjection",
+        "TemporalRelation"
+      ],
+      "producedLogicalEvents": [
+        "GraphProjectionPublished"
+      ],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "asynchronous aggregate projection; upstream source contract TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "READ_MODEL_PROJECTION_NO_OWNED_AGGREGATE",
+      "aggregateRationale": "Projection-only analytical read model over Fusion-owned evidence and flow aggregates; projection is rebuildable and has no independent authoritative domain write owner.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "Upstream aggregate/data-product owner; no local write ownership",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-FUS-07",
+      "serviceName": "Payment Rail Capacity & Resilience Analytics",
+      "contextCandidate": "BC-FUS",
+      "primaryLayer": "L2",
+      "sourceModuleIds": [
+        "M2-C"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "High-level aggregate payment-rail capacity, availability and service-continuity analytics from approved public/contracted datasets only; no transaction-level/person-level data, payment routing control, bypass or evasion.",
+      "aggregateRoots": [
+        "PaymentRailResilienceAssessment"
+      ],
+      "ownedDataProducts": [
+        "PaymentRailCapacityAssessment"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "batch aggregate analytics; no direct payment-system control path",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedDataOwnerRole": "Fusion and Evidence Product Owner (SYS-DOM-002)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-FUS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-03",
+      "serviceName": "Global Standards & Regulatory Change Monitor",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-I"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Monitor publicly available or contractually authorized standards and regulatory changes; publish versioned, source-linked change summaries and effective dates. No person designation prediction, targeted profiling, legal determination or enforcement action.",
+      "aggregateRoots": [
+        "RegulatoryChangeRecord"
+      ],
+      "ownedDataProducts": [
+        "StandardsDeltaProduct"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedDataOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-COL (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-04",
+      "serviceName": "Sales Channel Aggregate Analytics",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Produce sector/channel-level sales volume, price and trend aggregates from authorized commercial datasets. No customer/person/account identifiers, vessel or shipment tracking, individual behavior profiling or channel disruption recommendations.",
+      "aggregateRoots": [
+        "SalesChannelObservationSet"
+      ],
+      "ownedDataProducts": [
+        "SalesChannelAggregate",
+        "ChannelHealthIndicator"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedDataOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-COL (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-05",
+      "serviceName": "Technology Market & Patent Trend Monitor",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-F"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Analyze public patents, publications and authorized commercial aggregates at sector/technology-class level. No person/owner tracing, exploitability ranking, target lists, covert supply-chain collection or procurement/bypass instructions.",
+      "aggregateRoots": [
+        "TechnologyMarketObservationSet"
+      ],
+      "ownedDataProducts": [
+        "TechnologyTrendAggregate",
+        "SectorDependencyIndicator"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedDataOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-COL (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-COL-06",
+      "serviceName": "Economic Infrastructure Resilience Indicators",
+      "contextCandidate": "BC-COL",
+      "primaryLayer": "L1",
+      "sourceModuleIds": [
+        "M1-G"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Publish coarse-grained, aggregate economic and infrastructure dependency/resilience indicators from approved public or contracted data. No precise vulnerable-point coordinates, operational timing, individual/vehicle tracking or disruption optimization.",
+      "aggregateRoots": [
+        "InfrastructureResilienceIndicatorSet"
+      ],
+      "ownedDataProducts": [
+        "InfrastructureResilienceIndicator"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [],
+      "candidateDependencies": [],
+      "runtimeProfile": "central analytical product generation; source contracts, persistence and delivery path TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedDataOwnerRole": "Collection Domain Product Owner (SYS-DOM-001)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-COL (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-04",
+      "serviceName": "Governed Theory & Invariant Extraction",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-C"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Extract explicit, auditable theories and invariants only from authorized, non-personal, aggregate institutional/economic evidence. Outputs are analytical hypotheses with evidence, method, assumptions and uncertainty; no adversary tactics, person inference or operational playbook.",
+      "aggregateRoots": [
+        "TheoryExtractionCase"
+      ],
+      "ownedDataProducts": [
+        "TheoryInvariantProduct"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedDataOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-KNW (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-05",
+      "serviceName": "Long-Horizon Trend Analysis",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-I"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Generate versioned long-horizon trend products from authorized public/contracted aggregate data. Preserve forecast intervals, model version, data freshness and limitations; no individual forecasting, targeting or autonomous consequential decisions.",
+      "aggregateRoots": [
+        "ForecastRun"
+      ],
+      "ownedDataProducts": [
+        "LongHorizonTrendSeries"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedDataOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-KNW (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-KNW-06",
+      "serviceName": "Authorized Defensive Vulnerability Assessment",
+      "contextCandidate": "BC-KNW",
+      "primaryLayer": "L3",
+      "sourceModuleIds": [
+        "M3-H"
+      ],
+      "implementationGate": "AUTHORIZED_DEFENSIVE_ONLY",
+      "boundary": "Assess only systems and supply chains owned by the operator or explicitly authorized in writing. Produce remediation-oriented findings, scope evidence and defensive resilience measures; no exploit execution, stealth, persistence, weaponization or third-party reconnaissance.",
+      "aggregateRoots": [
+        "DefensiveAssessmentCase"
+      ],
+      "ownedDataProducts": [
+        "DefensiveVulnerabilityFinding"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central analytical product generation; source and delivery contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "PROPOSED_AGGREGATE_ROOT_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Domain-specific root candidate derived from the documented service/module responsibility; confirm lifecycle, invariants, write ownership and producer/consumer semantics with the domain owner.",
+      "proposedServiceOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedDataOwnerRole": "Knowledge and Analytics Product Owner (SYS-DOM-003)",
+      "proposedOperationalOwnerRole": "Authorized Defensive Exercise Operations Lead (designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-KNW (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-DEC-05",
+      "serviceName": "Governed Multi-Criteria Option Evaluation",
+      "contextCandidate": "BC-DEC",
+      "primaryLayer": "L4",
+      "sourceModuleIds": [
+        "M4-B",
+        "M4-C",
+        "M4-E"
+      ],
+      "implementationGate": "ALLOWED_WITH_GUARDS",
+      "boundary": "Evaluate a separately supplied, lawful enterprise/compliance/resilience option set against explicit criteria, weights, constraints, uncertainty and evidence. Outputs are advisory scorecards for authorized human review only; the service does not generate operational courses of action, approve choices, execute actions or optimize coercive/targeting outcomes.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "OptionEvaluationScorecard"
+      ],
+      "producedLogicalEvents": [
+        "OptionsEvaluated"
+      ],
+      "consumedLogicalEvents": [
+        "AnalysisPackagePublished",
+        "PolicyDecisionRecorded"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-KNW-01",
+        "KAFIL-SVC-OPS-02"
+      ],
+      "runtimeProfile": "central governed service candidate; implementation and contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "SUBORDINATE_EVALUATION_RUN_NO_ROOT",
+      "aggregateRationale": "MCDM/criteria evaluation is a versioned child run of DecisionCase; no independent decision authority or root.",
+      "proposedServiceOwnerRole": "Decision Support Product Owner (SYS-DOM-004)",
+      "proposedDataOwnerRole": "Upstream aggregate/data-product owner; no local write ownership",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-DEC (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-06",
+      "serviceName": "Human-Governed Team Exercise Coordination",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M7-F"
+      ],
+      "implementationGate": "GUARDED_HUMAN_GOVERNED",
+      "boundary": "Coordinate explicitly authorized tabletop and resilience exercises across designated human teams. All membership, role changes, state transitions and exercise completion are human-authorized and audited; HOLD requires human revalidation, STOP is terminal, and no autonomous operational command execution is permitted.",
+      "aggregateRoots": [
+        "TeamExerciseSession"
+      ],
+      "ownedDataProducts": [
+        "ExerciseRoster"
+      ],
+      "producedLogicalEvents": [
+        "ExerciseCompleted"
+      ],
+      "consumedLogicalEvents": [
+        "DecisionReviewCompleted"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-DEC-01",
+        "KAFIL-SVC-DEC-04",
+        "KAFIL-SVC-OPS-02"
+      ],
+      "runtimeProfile": "central governed service candidate; implementation and contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "CANDIDATE_AGGREGATE_ROOTS_PENDING_OWNER_DECISION",
+      "aggregateRationale": "Candidate write model; approve authoritative owner, invariants, transaction boundary, event publication and retention before service-boundary freeze.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedOperationalOwnerRole": "Service Operations Lead (SYS-PLT-006; designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    },
+    {
+      "serviceId": "KAFIL-SVC-OPS-07",
+      "serviceName": "Authorized Defensive Exercise Validation",
+      "contextCandidate": "BC-OPS",
+      "primaryLayer": "L7",
+      "sourceModuleIds": [
+        "M9"
+      ],
+      "implementationGate": "AUTHORIZED_DEFENSIVE_ONLY",
+      "boundary": "Produce remediation-oriented validation reports for authorized tabletop exercises and defensive assurance activities in controlled environments. Scope evidence and written authorization are mandatory; no exploit execution, stealth, persistence, weaponization, third-party reconnaissance or autonomous response is included.",
+      "aggregateRoots": [],
+      "ownedDataProducts": [
+        "ExerciseValidationReport"
+      ],
+      "producedLogicalEvents": [],
+      "consumedLogicalEvents": [
+        "ExerciseCompleted",
+        "EvidencePackagePublished"
+      ],
+      "candidateDependencies": [
+        "KAFIL-SVC-OPS-06",
+        "KAFIL-SVC-FUS-05"
+      ],
+      "runtimeProfile": "central governed service candidate; implementation and contracts TBD",
+      "persistenceSelection": "TBD",
+      "apiContractPath": "TBD",
+      "eventChannelName": "TBD",
+      "serviceOwner": "TBD",
+      "operationalOwner": "TBD",
+      "criticalityTier": "TBD",
+      "sliSloProfile": "TBD",
+      "recoveryProfile": "TBD",
+      "status": "CANDIDATE_PROFILE_NOT_APPROVED",
+      "boundaryDisposition": "PROPOSED_SPLIT_BOUNDARY_PENDING_OWNER_AND_SECURITY_REVIEW",
+      "aggregateDisposition": "SUBORDINATE_EXERCISE_VALIDATION_NO_ROOT",
+      "aggregateRationale": "Authorized defensive validation is a bounded work package within TeamExerciseSession owned by OPS-06; no separate session root.",
+      "proposedServiceOwnerRole": "Workflow and Coordination Product Owner (SYS-DOM-007)",
+      "proposedDataOwnerRole": "Upstream aggregate/data-product owner; no local write ownership",
+      "proposedOperationalOwnerRole": "Authorized Defensive Exercise Operations Lead (designation required)",
+      "proposedSecurityReviewRole": "Security / Privacy / Governance Reviewer (SYS-PLT-002/003; designation required)",
+      "proposedContractStewardRole": "Producer-Consumer Contract Steward for BC-OPS (designation required)",
+      "ownerAppointmentStatus": "NOT_APPOINTED"
+    }
+  ],
+  "f0Capabilities": [
+    {
+      "serviceId": "KAFIL-F0-SVC-01",
+      "name": "Event Backbone",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Durable event transport, partitioning and replay; no domain ownership.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-02",
+      "name": "Schema Registry",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Versioned event and data-contract schemas with compatibility policy.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-03",
+      "name": "Data Catalog & Lineage",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Data-product metadata, provenance, discovery, quality and lineage.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-04",
+      "name": "ESV Data Product",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Publish immutable, versioned Entity-State Vector projections; ownership proposal remains pending.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-05",
+      "name": "Evidence Integrity Ledger",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Integrity receipts, hash references and append-only evidence metadata.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-06",
+      "name": "API & Integration Gateway",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "North-south API mediation, authentication integration, quotas and schema enforcement.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-07",
+      "name": "Identity & Policy Integration",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Identity federation, authorization decision integration and policy distribution.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    },
+    {
+      "serviceId": "KAFIL-F0-SVC-08",
+      "name": "Observability & Audit Pipeline",
+      "capabilityType": "CROSS_CUTTING",
+      "persistenceOrStateOwnership": "TBD; must not own business write models from bounded contexts",
+      "runtimeProfile": "Logs, metrics, traces, security events and audit export controls.",
+      "consumes": [],
+      "produces": [],
+      "serviceOwner": "TBD",
+      "status": "CANDIDATE_F0_CAPABILITY_NOT_APPROVED"
+    }
+  ]
+}
