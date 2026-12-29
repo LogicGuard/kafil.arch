@@ -7,6 +7,7 @@ import systemInterfaceRegisterText from './system-interface-register.csv?raw';
 import diagramSysMLCandidateMapText from './diagram-to-sysml-package-candidate-map.csv?raw';
 import serviceDependencyMatrixText from './service-dependency-matrix.csv?raw';
 import { KAFIL_SOURCE_MODULES, type SourceModule } from './referenceModel';
+import { parseCsvRecords } from './csvParser';
 
 export interface SysMLModelPackage {
   package: string;
@@ -107,10 +108,6 @@ export interface ServiceOperatingProfile {
   ownerAppointmentStatus: string;
 }
 
-export interface CsvRecord {
-  [key: string]: string;
-}
-
 export const KAFIL_SYSML_MANIFEST = manifestJson as unknown as SysMLModelManifest;
 export const KAFIL_SYSTEM_DECOMPOSITION = decompositionJson as unknown as KafilSystemDecomposition;
 export const KAFIL_CANDIDATE_SERVICE_CATALOG = serviceCatalogJson as unknown as CandidateServiceCatalog;
@@ -122,7 +119,6 @@ export const KAFIL_SERVICE_OPERATING_PROFILES = serviceProfilesJson as unknown a
 };
 
 export { parseCsv, parseCsvRecords, type CsvRecord } from './csvParser';
-import { parseCsvRecords } from './csvParser';
 
 export const KAFIL_MODULE_SYSTEM_ALLOCATIONS = parseCsvRecords(moduleSystemAllocationText);
 export const KAFIL_SYSTEM_INTERFACES = parseCsvRecords(systemInterfaceRegisterText);
