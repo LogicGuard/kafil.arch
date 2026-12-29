@@ -36,6 +36,7 @@ import {
 import { ARCHITECTURE_LAYERS, type LayerSpec } from '../engine/architecture';
 import { KAFIL_SOURCE_MODULES, getImplementationClassLabel, getImplementationClassTone, getSourceModulesForLayer, type SourceModule } from './referenceModel';
 import { KafilVectorLogo } from '../components/brand/KafilVectorLogo';
+import { Architecture3DCanvas } from './Architecture3DCanvas';
 import { KAFIL_REFERENCE_BASELINE } from './referenceBaseline';
 import {
   DEFAULT_SIMULATION_PARAMETERS,
@@ -360,7 +361,7 @@ function ArchitectureExplorer() {
   const [selectedLayerId, setSelectedLayerId] = useState<string>('L6');
   const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
-  const [mode, setMode] = useState<'canvas' | 'catalog'>('canvas');
+  const [mode, setMode] = useState<'canvas' | '3d' | 'catalog'>('canvas');
 
   const selectedLayer = ARCHITECTURE_LAYERS.find((layer) => layer.id === selectedLayerId) ?? ARCHITECTURE_LAYERS[0];
   const allModules = KAFIL_SOURCE_MODULES.map((module) => {
@@ -392,7 +393,7 @@ function ArchitectureExplorer() {
         eyebrow="MODEL EXPLORER / F0 + L1–L7"
         title="مدل معماری متصل به مخزن مرجع"
         description="۶۹ ماژول با شناسه‌های canonical، وضعیت مرز پیاده‌سازی و منشأ نگهداری‌شده از مخزن معماری وارد شده‌اند. لایه‌ها F0 را به‌صورت بافت افقی و L1 تا L7 را به‌صورت لایه‌های کارکردی نشان می‌دهند."
-        action={<div className="flex rounded-xl border border-slate-200 bg-white p-1"><button onClick={() => setMode('canvas')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'canvas' ? 'bg-slate-900 text-white' : 'text-slate-500')}>نمای معماری</button><button onClick={() => setMode('catalog')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'catalog' ? 'bg-slate-900 text-white' : 'text-slate-500')}>کاتالوگ ۶۹ ماژول</button></div>}
+        action={<div className="flex flex-wrap rounded-xl border border-slate-200 bg-white p-1"><button onClick={() => setMode('canvas')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'canvas' ? 'bg-slate-900 text-white' : 'text-slate-500')}>نمای معماری</button><button onClick={() => setMode('3d')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === '3d' ? 'bg-slate-900 text-white' : 'text-slate-500')}>نمای سه‌بعدی</button><button onClick={() => setMode('catalog')} className={'rounded-lg px-3 py-2 text-[10px] font-bold ' + (mode === 'catalog' ? 'bg-slate-900 text-white' : 'text-slate-500')}>کاتالوگ ۶۹ ماژول</button></div>}
       />
       {mode === 'canvas' ? (
         <div className="grid gap-4 2xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.7fr)]">
@@ -426,6 +427,24 @@ function ArchitectureExplorer() {
                 <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-[10px] leading-6 text-slate-500">برای دیدن شناسه canonical، مرز طراحی، وضعیت gate و منشأ منبع، روی یک ماژول در دیاگرام کلیک کن.</div>
               )}
             </div>
+          </div>
+        </div>
+      ) : mode === '3d' ? (
+        <div className="grid gap-4 2xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.7fr)]">
+          <Architecture3DCanvas selectedLayerId={selectedLayerId} onSelectLayer={(id) => { setSelectedLayerId(id); setSelectedModuleId(null); }} />
+          <div className="space-y-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="mb-3 flex items-center justify-between"><StatusPill label="3D LAYER INSPECTOR" tone="info" /><span className="font-mono text-[10px] text-slate-400" dir="ltr">{selectedLayer.code}</span></div>
+              <h3 className="text-base font-black text-slate-900">{selectedLayer.titleFa}</h3>
+              <div className="mt-1 font-mono text-[10px] text-slate-500" dir="ltr">{selectedLayer.titleEn}</div>
+              <p className="mt-3 text-[11px] leading-7 text-slate-600">{selectedLayer.mission}</p>
+              <div className="mt-3 rounded-xl bg-slate-50 p-3"><div className="text-[9px] text-slate-500">CANONICAL SOURCE MODULES</div><div className="mt-1 font-mono text-lg font-bold text-slate-900" dir="ltr">{getSourceModulesForLayer(selectedLayer.code).length}</div></div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 className="text-xs font-black text-slate-900">ماژول‌های منتخب این لایه</h3>
+              <div className="mt-3 space-y-2">{getSourceModulesForLayer(selectedLayer.code).slice(0, 8).map((module) => <button key={module.canonicalId} onClick={() => { setSelectedModuleId(module.canonicalId); setQuery(module.canonicalId); setMode('catalog'); }} className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-100 p-2 text-right hover:border-teal-300 hover:bg-teal-50"><span className="min-w-0"><span className="block font-mono text-[8px] text-teal-800" dir="ltr">{module.sourceId}</span><span className="mt-1 block truncate text-[10px] font-bold text-slate-700">{module.sourceName}</span></span><ChevronLeft size={13} className="shrink-0 text-slate-400" /></button>)}</div>
+            </div>
+            <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-[9px] leading-5 text-cyan-900">نمای سه‌بعدی برای پیمایش ساختار و پرزنت است؛ روابط معنایی و وضعیت‌های اعتبارسنجی از مدل مرجع و دفتر شواهد می‌آیند، نه از هندسه سه‌بعدی.</div>
           </div>
         </div>
       ) : (
