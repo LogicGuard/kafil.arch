@@ -1,0 +1,511 @@
+{
+  "manifestId": "KAFIL-SYSML-MANIFEST-0001",
+  "version": "0.10.1",
+  "language": "OMG SysML v2.0 textual notation",
+  "languageReference": "https://www.omg.org/spec/SysML/2.0",
+  "parserValidationStatus": "PENDING_CI_GLOBAL_MODEL_VALIDATION",
+  "toolchain": {
+    "parser": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
+    "version": null,
+    "validationRunId": null,
+    "parserAdapter": "tooling/patch_monticore_sysmlv2.py",
+    "lastSuccessfulRunId": "52444156740",
+    "lastSuccessfulCommit": "06f2ecced9e2ab52f53d3daab5003bc6487fcc48"
+  },
+  "packages": [
+    {
+      "package": "KAFIL_Core",
+      "path": "sysml/00-core/00_KAFIL_Core.sysml",
+      "dependsOn": [],
+      "purpose": "Shared core vocabulary and provenance/correlation types."
+    },
+    {
+      "package": "KAFIL_Functional_Architecture",
+      "path": "sysml/02-structure/01_Functional_Architecture.sysml",
+      "dependsOn": [],
+      "purpose": "Seven functional layers, 69 source module parts and F0 horizontal fabric."
+    },
+    {
+      "package": "KAFIL_Data_Contracts",
+      "path": "sysml/05-interfaces/01_Canonical_Data_Contracts.sysml",
+      "dependsOn": [],
+      "purpose": "Canonical logical data product and domain event types."
+    },
+    {
+      "package": "KAFIL_Domain_Model",
+      "path": "sysml/05-interfaces/02_Domain_Model.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Canonical entity, temporal relation, hypothesis, causal model, plan, model, workflow and incident concepts."
+    },
+    {
+      "package": "KAFIL_Data_Persistence_Architecture",
+      "path": "sysml/05-interfaces/03_Data_Persistence_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts",
+        "KAFIL_Domain_Model"
+      ],
+      "purpose": "Logical authoritative write stores, derived projections, event backbone, evidence integrity and data catalog/lineage."
+    },
+    {
+      "package": "KAFIL_System_Requirements",
+      "path": "sysml/03-requirements/01_System_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "17 derived top-level system requirement definitions."
+    },
+    {
+      "package": "KAFIL_Derived_Architecture_Requirements",
+      "path": "sysml/03-requirements/02_Derived_Architecture_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "16 engineering-derived architecture requirements; distinct from source requirement inventory."
+    },
+    {
+      "package": "KAFIL_Edge_Requirements",
+      "path": "sysml/03-requirements/03_Edge_Requirements.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture"
+      ],
+      "purpose": "16 engineering-derived Edge subsystem requirements, separately traced to system requirements and V&V."
+    },
+    {
+      "package": "KAFIL_System_Context",
+      "path": "sysml/01-context/01_System_Context.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Decomposition"
+      ],
+      "purpose": "Human roles, external actors and platform context interactions."
+    },
+    {
+      "package": "KAFIL_Application_Architecture",
+      "path": "sysml/04-application/01_Candidate_Service_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Domain_Model",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Candidate services grouped by proposed bounded contexts, typed event ports and API interfaces."
+    },
+    {
+      "package": "KAFIL_Behavior_Architecture",
+      "path": "sysml/06-behavior/01_Governed_Workflow_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture"
+      ],
+      "purpose": "Governed workflow, lawful option, operational alert, simulation run, integration contract, Edge node trust/offline, and platform incident/recovery state machines."
+    },
+    {
+      "package": "KAFIL_Verification_Architecture",
+      "path": "sysml/07-verification/01_Verification_Cases.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Requirements",
+        "VerificationCases library"
+      ],
+      "purpose": "Twelve verification case definitions covering architecture, functional baseline, data ownership/lineage, security/privacy, human governance, reliability/performance, identity/trust, AI model lifecycle, simulation runs, integration contracts, Edge trust/offline, and platform incident recovery."
+    },
+    {
+      "package": "KAFIL_Edge_Verification_Architecture",
+      "path": "sysml/07-verification/02_Edge_Verification_Cases.sysml",
+      "dependsOn": [
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Requirements",
+        "VerificationCases library"
+      ],
+      "purpose": "Eight SysML verification cases covering 16 Edge requirements."
+    },
+    {
+      "package": "KAFIL_Deployment_Architecture",
+      "path": "sysml/08-deployment/01_OnPrem_Deployment_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture"
+      ],
+      "purpose": "On-premises deployment zones, environment boundaries, control plane and worker pool types."
+    },
+    {
+      "package": "KAFIL_Edge_Intelligence_Architecture",
+      "path": "sysml/09-edge/01_Edge_Intelligence_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Application_Architecture",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Data_Persistence_Architecture",
+        "KAFIL_Edge_Requirements",
+        "KAFIL_Core"
+      ],
+      "purpose": "Federated Edge node components, central fleet management, signed policy/model contracts, node lifecycle and bounded connectivity state machines."
+    },
+    {
+      "package": "KAFIL_Edge_Site_Qualification",
+      "path": "sysml/09-edge/02_Edge_Site_Qualification_And_Hardware.sysml",
+      "dependsOn": [
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Requirements"
+      ],
+      "purpose": "Edge site profile, hardware trust, compute, storage, network and acceptance record."
+    },
+    {
+      "package": "KAFIL_System_Decomposition",
+      "path": "sysml/02-structure/02_System_Decomposition.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_Application_Architecture"
+      ],
+      "purpose": "Proposed 3-partition / 15-logical-system candidate decomposition; parser pass recorded; semantic validation pending and not an accepted deployment breakdown."
+    },
+    {
+      "package": "KAFIL_Source_Acquisition_Architecture",
+      "path": "sysml/02-structure/03_Source_Acquisition_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed 11-component logical internal design for SYS-DOM-001; no technology selection and no module-level design acceptance."
+    },
+    {
+      "package": "KAFIL_Edge_Technology_Architecture",
+      "path": "sysml/09-edge/03_Edge_Technology_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Edge_Intelligence_Architecture",
+        "KAFIL_Edge_Site_Qualification",
+        "KAFIL_Edge_Requirements"
+      ],
+      "purpose": "Proposed Edge technology partitioning, node profile and trust/runtime/data/AI/supply-chain architecture; all technologies remain not selected."
+    },
+    {
+      "package": "KAFIL_L1_Guarded_Module_Designs",
+      "path": "sysml/02-structure/04_L1_Guarded_Module_Designs.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Decomposition",
+        "KAFIL_Source_Acquisition_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal structure drafts for four L1 modules classified ALLOWED_WITH_GUARDS (M1-E, M1-F, M1-G and M1-I). Eight restricted L1 source modules remain not designed. No technology selected."
+    },
+    {
+      "package": "KAFIL_Common_Data_Fabric_Architecture",
+      "path": "sysml/02-structure/06_Common_Data_Fabric_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts",
+        "KAFIL_Data_Persistence_Architecture",
+        "KAFIL_System_Decomposition",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed six-component logical F0 architecture; horizontal fabric only, with domain-owned writes and adjacent identity, policy, API, audit and runtime authorities."
+    },
+    {
+      "package": "KAFIL_L2_Guarded_Module_Designs",
+      "path": "sysml/02-structure/05_L2_Guarded_Module_Designs.sysml",
+      "dependsOn": [
+        "KAFIL_Functional_Architecture",
+        "KAFIL_System_Decomposition",
+        "KAFIL_Source_Acquisition_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structures for seven L2 modules classified ALLOWED_WITH_GUARDS. Three restricted source modules remain source-only; FUS-02 service ownership remains under restricted redesign."
+    },
+    {
+      "package": "KAFIL_Identity_Trust_Architecture",
+      "path": "sysml/02-structure/07_Identity_Trust_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_System_Decomposition",
+        "KAFIL_Application_Architecture",
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_Identity_Governance_Contracts"
+      ],
+      "purpose": "Proposed SYS-PLT-002 human/workload/device identity, trust, assurance, ABAC context, PDP integration, credential lifecycle and revocation architecture; no technology selection."
+    },
+    {
+      "package": "KAFIL_Governance_Privacy_Assurance_Architecture",
+      "path": "sysml/02-structure/08_Governance_Privacy_Assurance_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_System_Decomposition",
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_Identity_Governance_Contracts"
+      ],
+      "purpose": "Proposed SYS-PLT-003 policy/control lifecycle, purpose, data classification, privacy, retention/legal hold, human authority, exception and assurance architecture; no policy owner or technology selection."
+    },
+    {
+      "package": "KAFIL_Identity_Governance_Contracts",
+      "path": "sysml/05-interfaces/04_Identity_Governance_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts"
+      ],
+      "purpose": "Logical types for principal context, authorization request/decision, policy bundle manifest, processing purpose, classification, retention and governance approval."
+    },
+    {
+      "package": "KAFIL_Identity_Governance_State_Machines",
+      "path": "sysml/06-behavior/02_Identity_Governance_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_Identity_Trust_Architecture",
+        "KAFIL_Governance_Privacy_Assurance_Architecture"
+      ],
+      "purpose": "Proposed principal lifecycle, workload credential lifecycle and governance policy bundle lifecycle state machines."
+    },
+    {
+      "package": "KAFIL_AI_ML_Model_Governance_Architecture",
+      "path": "sysml/02-structure/09_AI_ML_Model_Governance_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Identity_Governance_Contracts",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed 10-component SYS-PLT-004 model registration, lineage, reproducible build, evaluation, human risk approval, artifact signing, release, rollout and monitoring architecture."
+    },
+    {
+      "package": "KAFIL_AI_Model_Lifecycle_Contracts",
+      "path": "sysml/05-interfaces/05_AI_Model_Lifecycle_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Identity_Governance_Contracts"
+      ],
+      "purpose": "Logical model registration, model card, build provenance, evaluation report, release request, signed release manifest, deployment approval and drift assessment types."
+    },
+    {
+      "package": "KAFIL_AI_Model_Lifecycle_State_Machines",
+      "path": "sysml/06-behavior/03_AI_Model_Lifecycle_State_Machines.sysml",
+      "dependsOn": [
+        "KAFIL_AI_ML_Model_Governance_Architecture",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Proposed model release lifecycle with data, build, evaluation, security review, human approval, signing, central/Edge qualification, canary, activation, HOLD, quarantine, revocation and retirement."
+    },
+    {
+      "package": "KAFIL_Knowledge_Analytical_Architecture",
+      "path": "sysml/02-structure/10_Knowledge_Analytical_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_Knowledge_Analytical_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-003; semantic architecture review pending."
+    },
+    {
+      "package": "KAFIL_Decision_Human_Review_Architecture",
+      "path": "sysml/02-structure/11_Decision_Human_Review_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-004; semantic architecture review pending."
+    },
+    {
+      "package": "KAFIL_Planning_Resilience_Architecture",
+      "path": "sysml/02-structure/12_Planning_Resilience_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-005; semantic architecture review pending."
+    },
+    {
+      "package": "KAFIL_Simulation_Digital_Twin_Architecture",
+      "path": "sysml/02-structure/13_Simulation_Digital_Twin_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed 10-component SYS-DOM-006 internal architecture with typed run/model/data/authorization/engine/result ports and internal component exchanges; no technology selected and owner acceptance pending."
+    },
+    {
+      "package": "KAFIL_Workflow_Coordination_Architecture",
+      "path": "sysml/02-structure/14_Workflow_Coordination_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-DOM-007; semantic architecture review pending."
+    },
+    {
+      "package": "KAFIL_Integration_API_Mediation_Architecture",
+      "path": "sysml/02-structure/15_Integration_API_Mediation_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-PLT-005; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
+    },
+    {
+      "package": "KAFIL_Platform_Runtime_Operations_Architecture",
+      "path": "sysml/02-structure/16_Platform_Runtime_Operations_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-PLT-006; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
+    },
+    {
+      "package": "KAFIL_Central_Edge_Fleet_Architecture",
+      "path": "sysml/09-edge/04_Central_Edge_Fleet_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-EDG-001; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
+    },
+    {
+      "package": "KAFIL_Edge_Site_Execution_Architecture",
+      "path": "sysml/09-edge/05_Edge_Site_Execution_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "Proposed internal logical structure of SYS-EDG-002; semantic architecture review pending. Typed system-boundary contracts are modeled; protocol and deployment remain unselected."
+    },
+    {
+      "package": "KAFIL_Module_Design_Core",
+      "path": "sysml/03-modules/00_Module_Design_Core.sysml",
+      "dependsOn": [
+        "KAFIL_Core"
+      ],
+      "purpose": "Shared structural base types for module and component decomposition."
+    },
+    {
+      "package": "KAFIL_L3_Module_Architecture",
+      "path": "sysml/03-modules/01_L3_Knowledge_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Knowledge_Analytical_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "LL3 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L4_Decision_Module_Architecture",
+      "path": "sysml/03-modules/02_L4_Decision_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Decision_Human_Review_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "LL4 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L5_Planning_Module_Architecture",
+      "path": "sysml/03-modules/03_L5_Planning_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Planning_Resilience_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "LL5 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L6_Simulation_Module_Architecture",
+      "path": "sysml/03-modules/04_L6_Simulation_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Simulation_Digital_Twin_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "LL6 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_L7_Workflow_Governance_Module_Architecture",
+      "path": "sysml/03-modules/05_L7_Workflow_Governance_Module_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_Module_Design_Core",
+        "KAFIL_Workflow_Coordination_Architecture",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "LL7 module/component decomposition; structural model only."
+    },
+    {
+      "package": "KAFIL_System_Interface_Contracts",
+      "path": "sysml/05-interfaces/06_System_Interface_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Shared typed API, event, evidence, data-product and audit ports/interfaces used by services and system internal models."
+    },
+    {
+      "package": "KAFIL_Knowledge_Analytical_Contracts",
+      "path": "sysml/05-interfaces/07_Knowledge_Analytical_Contracts.sysml",
+      "dependsOn": [
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts",
+        "KAFIL_AI_Model_Lifecycle_Contracts"
+      ],
+      "purpose": "Typed contracts for governed evidence references, claim/evidence binding, causal method execution, aggregate series, resilience indicators, analytical result bundles, reviewable AnalysisPackage candidates, processing authorization receipts and reproducibility records."
+    },
+    {
+      "package": "KAFIL_Data_Integration_Evidence_Architecture",
+      "path": "sysml/02-structure/17_Data_Integration_Evidence_Architecture.sysml",
+      "dependsOn": [
+        "KAFIL_System_Decomposition",
+        "KAFIL_Core",
+        "KAFIL_Data_Contracts",
+        "KAFIL_System_Interface_Contracts"
+      ],
+      "purpose": "12-component internal architecture for SYS-DOM-002 with typed external identity, policy, source-rights, model-release, F0, telemetry, audit and Knowledge feedback ports; restricted M2-A, M2-D and M2-F remain excluded."
+    }
+  ],
+  "notes": [
+    "Package dependencies are intended load order; validate exact name resolution with the selected SysML v2 parser.",
+    "The VerificationCases library package is an OMG SysML standard library dependency and is not copied into this repository.",
+    "Source-derived and engineering-derived model elements are distinguished in comments, source register, and requirements IDs.",
+    "Candidate DDD contexts and candidate services remain proposed; this manifest does not approve their deployment.",
+    "KAFIL_System_Decomposition is a proposed structural candidate package; its system boundaries and allocations require System Owner review. Whole-model parser pass evidence is recorded; semantic validation and owner acceptance remain pending.",
+    "KAFIL_Source_Acquisition_Architecture is a proposed logical component package; component boundaries and interface semantics require design review. Manifest records a whole-model parser pass; semantic validation and owner acceptance remain pending.",
+    "KAFIL_Edge_Technology_Architecture is a candidate technology reference; no device/OS/runtime/store/broker/model engine/network/key product is selected. Manifest records a whole-model parser pass; semantic validation and owner acceptance remain pending.",
+    "KAFIL_L1_Guarded_Module_Designs records proposed module structure only; all four drafts remain unaccepted and unimplemented. SysML parser pass evidence is recorded; semantic validation remains pending.",
+    "KAFIL_Common_Data_Fabric_Architecture defines a proposed F0 internal logical decomposition; F0 source variants remain partially unresolved, ESV ownership is pending ADR-003, and SysML parser pass evidence is recorded; semantic validation remains pending.",
+    "KAFIL_L2_Guarded_Module_Designs records proposed module structures only; seven L2 module sheets are drafts, not accepted or implemented. SysML parser pass evidence is recorded; semantic validation remains pending.",
+    "KAFIL_Identity_Trust_Architecture and KAFIL_Governance_Privacy_Assurance_Architecture are proposed logical structures for SYS-PLT-002/003. Identity provider, token/session service, SPIFFE issuer implementation, PDP engine, PKI/HSM and policy registry products remain unselected; no owner or operational authority is created by the model.",
+    "Identity/gov schemas and SysML contracts are engineering-derived proposed contracts. They remain subject to policy-owner acceptance, interface compatibility review, test evidence and parser validation.",
+    "KAFIL_AI_ML_Model_Governance_Architecture, KAFIL_AI_Model_Lifecycle_Contracts and KAFIL_AI_Model_Lifecycle_State_Machines are proposed SYS-PLT-004 models. They do not select runtime/registry/orchestrator products, approve a dataset or model, or constitute SysML parser validation.",
+    "SYS-PLT-004 model lifecycle packages are proposed logical structures. Model registry, build orchestration, evaluation, signing, serving runtime and Edge rollout products remain unselected; no model is approved or deployed; parser pass evidence is recorded; semantic validation remains pending.",
+    "2026-12-29: nine logical-system structure packages added for SYS-DOM-003..007, SYS-PLT-005..006 and SYS-EDG-001..002. They remain proposed and parser pass evidence is recorded; semantic validation remains pending.",
+    "2026-12-29: five L3-L7 module architecture packages and common module design core registered. They cover 37 previously added gate-eligible module drafts; SysML parser pass is recorded; semantic validation remains pending.",
+    "2026-12-29: pinned independent MontiCore SysML v2 parser and Mermaid CLI CI toolchains; parser/render results remain pending until workflow artifacts are produced.",
+    "2026-12-29: KAFIL_Knowledge_Analytical_Contracts and a nine-component typed SYS-DOM-003 logical composition were added. Parser status reset pending; no owner or semantic acceptance is implied.",
+    "2026-12-29: 48 gate-eligible module architecture definitions now have typed data-product ports and explicit component hand-offs; 21 restricted/excluded modules remain without operational internal designs. Static connector consistency is not parser or semantic validation."
+  ],
+  "toolchainCandidate": {
+    "officialSysMLv2Release": "Systems-Modeling/SysML-v2-Release@2026-10",
+    "officialPilotImplementation": "Systems-Modeling/SysML-v2-Pilot-Implementation@2026-10",
+    "pilotEclipseIntegration": "0.64.0",
+    "independentParser": "MontiCore/sysmlv2@00d13755facef44d63921312efc0c9c3609d73bd",
+    "independentParserScope": "Textual parse and parser-supported checks; not full SysML v2 semantic conformance certification",
+    "java": "21",
+    "mermaidCli": "12.2.0",
+    "node": "22.13.1",
+    "status": "PENDING_CI_GLOBAL_MODEL_VALIDATION"
+  },
+  "updatedAt": "2026-12-29",
+  "semanticValidationStatus": "NOT_SEMANTICALLY_VALIDATED",
+  "lastSuccessfulParserEvidence": {
+    "result": "PASS",
+    "workflowRunId": "52444156740",
+    "workflowRunUrl": "https://github.com/LogicGuard/kafil-system-architecture/actions/runs/52444156740",
+    "commitSha": "06f2ecced9e2ab52f53d3daab5003bc6487fcc48",
+    "sourceFileCount": 46,
+    "scope": "whole-model-parse-and-parser-supported-checks",
+    "artifactId": "18111563934",
+    "artifactName": "kafil-sysml-parser-report",
+    "limitations": "Parser and parser-supported checks passed in one shared context; this is not a complete OMG normative semantic-conformance or stakeholder-acceptance claim."
+  }
+}
