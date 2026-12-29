@@ -332,6 +332,29 @@ function InterfaceRegistryTab() {
           {classes.map((value) => <option key={value} value={value}>{value === 'ALL' ? 'همه کلاس‌های رابط' : value}</option>)}
         </select>
       </div>
+      <details open className="rounded-xl border border-slate-200 bg-white p-4">
+        <summary className="cursor-pointer text-[10px] font-black text-slate-800">نمای جریان ۱۵ رابط منطقی — Producer → Consumer</summary>
+        <div className="mt-3 space-y-2">
+          {filtered.map((record) => (
+            <button key={record.interface_id} onClick={() => setSelectedId(record.interface_id)} className={'grid w-full grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] items-center gap-2 rounded-xl border p-2 text-right transition ' + (selectedId === record.interface_id ? 'border-teal-300 bg-teal-50' : 'border-slate-100 hover:border-slate-300 hover:bg-slate-50')}>
+              <span className="min-w-0 rounded-lg bg-slate-50 p-2">
+                <span className="block text-[7px] font-bold tracking-wide text-slate-400" dir="ltr">PRODUCER</span>
+                <span className="mt-1 block break-words text-[9px] font-bold leading-5 text-slate-700">{record.producer_scope}</span>
+              </span>
+              <span className="flex flex-col items-center gap-1 text-teal-700"><ArrowLeftRight size={15} /><span className="font-mono text-[6px]" dir="ltr">{record.interface_id.replace('KAFIL-IF-', '')}</span></span>
+              <span className="min-w-0 rounded-lg bg-slate-50 p-2">
+                <span className="block text-[7px] font-bold tracking-wide text-slate-400" dir="ltr">CONSUMER</span>
+                <span className="mt-1 block break-words text-[9px] font-bold leading-5 text-slate-700">{record.consumer_scope}</span>
+              </span>
+              <span className="col-span-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
+                <span className="font-mono text-[8px] text-slate-500" dir="ltr">{record.direction} · {record.interface_class}</span>
+                <RecordStatus value={record.status} />
+              </span>
+            </button>
+          ))}
+          {filtered.length === 0 && <div className="p-4 text-center text-[9px] text-slate-500">هیچ رابطی برای نمایش وجود ندارد.</div>}
+        </div>
+      </details>
       <div className="grid gap-3 2xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-100 p-3"><span className="text-[10px] font-black">System Interface Control Register</span><span className="font-mono text-[9px] text-slate-500" dir="ltr">{filtered.length} / {records.length}</span></div>
