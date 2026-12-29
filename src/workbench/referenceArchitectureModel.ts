@@ -80,6 +80,7 @@ export interface CandidateService {
   responsibility: string;
   implementationGate: string;
   implementationBoundary: string;
+  deploymentProfile: string;
   status: string;
   boundaryDisposition: string;
 }
