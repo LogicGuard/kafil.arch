@@ -12,8 +12,8 @@
     "architecture": {
       "owner": "LogicGuard",
       "name": "kafil-system-architecture",
-      "ref": "main",
-      "commitSha": "89ec5a00156e7d292f493ca6a2073c87ce15be98"
+      "ref": "feat/kasw-workbench-integration",
+      "commitSha": "920a18b83d0d27301fe1985a90bb7e82ea7865fc"
     }
   },
   "inventory": {
