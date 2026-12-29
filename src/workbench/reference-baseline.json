@@ -129,6 +129,14 @@
       "blobSha": "62d8ea58c8d780eda7589f80791e4f8d66c3f9a3",
       "contentKind": "REQUIREMENT_DIGITAL_THREAD",
       "itemCount": 85
+    },
+    {
+      "artifactId": "KAFIL-SYSML-KNOWLEDGE-CONTRACT-0001",
+      "artifactVersion": "1.0.0",
+      "path": "sysml/05-interfaces/07_Knowledge_Analytical_Contracts.sysml",
+      "blobSha": "3beb778eb8f689ab8034101c77be266ca89deca5",
+      "contentKind": "SYSML_V2_SOURCE_PACKAGE",
+      "itemCount": 1
     }
   ]
 }
