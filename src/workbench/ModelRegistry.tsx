@@ -371,7 +371,7 @@ function ServiceDependencyTopologyTab() {
   const filtered = services.filter((service) => gate === 'ALL' || service.implementation_gate === gate);
   const yById = new Map<string, number>();
   const xById = new Map<string, number>();
-  const layerBuckets = new Map<string, CsvRecord[]>();
+  const layerBuckets = new Map<string, Array<Record<string, string>>>();
   for (const layer of layerOrder) {
     const inLayer = services.filter((service) => service.layer === layer);
     layerBuckets.set(layer, inLayer);
