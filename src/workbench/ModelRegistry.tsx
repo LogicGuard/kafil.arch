@@ -16,6 +16,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Workflow,
+  type LucideIcon,
 } from 'lucide-react';
 import {
   KAFIL_CANDIDATE_SERVICE_CATALOG,
@@ -29,7 +30,6 @@ import {
   getPackagesByDependency,
   getSystemForModule,
   getSystemModules,
-  type CsvRecord,
   type KafilLogicalSystem,
   type SysMLModelPackage,
 } from './referenceArchitectureModel';
@@ -82,7 +82,7 @@ function Metric({
   value,
   detail,
 }: {
-  icon: typeof Boxes;
+  icon: LucideIcon;
   label: string;
   value: string;
   detail: string;
