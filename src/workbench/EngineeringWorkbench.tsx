@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -36,7 +36,6 @@ import {
 import { ARCHITECTURE_LAYERS, type LayerSpec } from '../engine/architecture';
 import { KAFIL_SOURCE_MODULES, getImplementationClassLabel, getImplementationClassTone, getSourceModulesForLayer, type SourceModule } from './referenceModel';
 import { KafilVectorLogo } from '../components/brand/KafilVectorLogo';
-import { Architecture3DCanvas } from './Architecture3DCanvas';
 import { ModelRegistry } from './ModelRegistry';
 import { KAFIL_REFERENCE_BASELINE } from './referenceBaseline';
 import {
@@ -53,6 +52,10 @@ import {
 } from './simulationMonteCarlo';
 
 type WorkbenchView = 'overview' | 'architecture' | 'model' | 'simulation' | 'studio' | 'assurance';
+
+const Architecture3DCanvas = React.lazy(() =>
+  import('./Architecture3DCanvas').then((module) => ({ default: module.Architecture3DCanvas })),
+);
 
 const operationalLayers = ARCHITECTURE_LAYERS.filter((layer) => layer.id !== 'FABRIC');
 const sourceModulesInCanvas = KAFIL_SOURCE_MODULES.length;
@@ -443,7 +446,9 @@ function ArchitectureExplorer() {
         </div>
       ) : mode === '3d' ? (
         <div className="grid gap-4 2xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.7fr)]">
-          <Architecture3DCanvas selectedLayerId={selectedLayerId} onSelectLayer={(id) => { setSelectedLayerId(id); setSelectedModuleId(null); }} onSelectModule={(canonicalModuleId) => { const allocationLayer = KAFIL_SOURCE_MODULES.find((module) => module.canonicalId === canonicalModuleId)?.layer; if (allocationLayer) setSelectedLayerId(allocationLayer); setSelectedModuleId(canonicalModuleId); setQuery(canonicalModuleId); setMode('catalog'); }} />
+          <Suspense fallback={<div className="flex h-[560px] items-center justify-center rounded-2xl border border-slate-800 bg-[#101923] text-xs text-slate-300 sm:h-[650px]"><span className="font-mono text-teal-300" dir="ltr">LOADING THREE.JS SCENE…</span></div>}>
+            <Architecture3DCanvas selectedLayerId={selectedLayerId} onSelectLayer={(id) => { setSelectedLayerId(id); setSelectedModuleId(null); }} onSelectModule={(canonicalModuleId) => { const allocationLayer = KAFIL_SOURCE_MODULES.find((module) => module.canonicalId === canonicalModuleId)?.layer; if (allocationLayer) setSelectedLayerId(allocationLayer); setSelectedModuleId(canonicalModuleId); setQuery(canonicalModuleId); setMode('catalog'); }} />
+          </Suspense>
           <div className="space-y-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex items-center justify-between"><StatusPill label="3D LAYER INSPECTOR" tone="info" /><span className="font-mono text-[10px] text-slate-400" dir="ltr">{selectedLayer.code}</span></div>
