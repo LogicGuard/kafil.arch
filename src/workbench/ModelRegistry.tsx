@@ -36,13 +36,14 @@ import {
   type SourceModule,
 } from './referenceModel';
 
-type RegistryTab = 'systems' | 'sysml' | 'modules' | 'services' | 'views';
+type RegistryTab = 'systems' | 'sysml' | 'modules' | 'services' | 'dependencies' | 'views';
 
 const TABS: Array<{ id: RegistryTab; label: string; icon: typeof Network }> = [
   { id: 'systems', label: 'تجزیه سیستم‌ها', icon: Boxes },
   { id: 'sysml', label: 'بسته‌های SysML', icon: Code2 },
   { id: 'modules', label: 'ردیابی ماژول‌ها', icon: Layers3 },
   { id: 'services', label: 'کاتالوگ سرویس‌ها', icon: Workflow },
+  { id: 'dependencies', label: 'توپولوژی وابستگی', icon: Network },
   { id: 'views', label: 'نگاشت دیاگرام‌ها', icon: Network },
 ];
 
@@ -357,6 +358,139 @@ function DiagramMapTab() {
   );
 }
 
+function ServiceDependencyTopologyTab() {
+  const [selectedId, setSelectedId] = useState('KAFIL-SVC-FUS-05');
+  const [gate, setGate] = useState('ALL');
+  const [showAllEdges, setShowAllEdges] = useState(true);
+  const services = KAFIL_SERVICE_DEPENDENCIES;
+  const layerOrder = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7'];
+  const layerNames: Record<string, string> = {
+    L1: 'گردآوری', L2: 'همجوشی', L3: 'دانش', L4: 'تصمیم', L5: 'طرح‌ریزی', L6: 'شبیه‌سازی', L7: 'حاکمیت و هماهنگی',
+  };
+  const xByLayer: Record<string, number> = {L1:70,L2:225,L3:380,L4:535,L5:690,L6:845,L7:1000};
+  const filtered = services.filter((service) => gate === 'ALL' || service.implementation_gate === gate);
+  const yById = new Map<string, number>();
+  const xById = new Map<string, number>();
+  const layerBuckets = new Map<string, CsvRecord[]>();
+  for (const layer of layerOrder) {
+    const inLayer = services.filter((service) => service.layer === layer);
+    layerBuckets.set(layer, inLayer);
+    inLayer.forEach((service, index) => {
+      yById.set(service.service_id, 88 + index * 67);
+      xById.set(service.service_id, xByLayer[layer]);
+    });
+  }
+  const knownIds = new Set(services.map((service) => service.service_id));
+  const edges = services.flatMap((service) => {
+    const dependencies = (service.candidate_dependencies || '').split(';').map((value) => value.trim()).filter(Boolean);
+    return dependencies.map((targetId) => ({
+      from: service.service_id,
+      to: targetId,
+      resolved: knownIds.has(targetId),
+    }));
+  });
+  const resolvedEdges = edges.filter((edge) => edge.resolved);
+  const unresolvedEdges = edges.filter((edge) => !edge.resolved);
+  const selected = services.find((service) => service.service_id === selectedId);
+  const visibleIds = new Set(filtered.map((service) => service.service_id));
+  const gateOptions = ['ALL', ...Array.from(new Set(services.map((service) => service.implementation_gate)))];
+  const maxPerLayer = Math.max(1, ...Array.from(layerBuckets.values()).map((bucket) => bucket.length));
+  const svgHeight = 140 + maxPerLayer * 67;
+  const drawEdges = showAllEdges ? resolvedEdges : resolvedEdges.filter((edge) => edge.from === selectedId || edge.to === selectedId);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <Metric icon={Workflow} label="Candidate services" value="38" detail="از ماتریس عملیاتی منبع" />
+        <Metric icon={Network} label="Resolved dependencies" value={String(resolvedEdges.length)} detail="هر دو endpoint در رجیستری" />
+        <Metric icon={CircleHelp} label="Unresolved references" value={String(unresolvedEdges.length)} detail="مانند ارجاع به F0؛ نیازمند crosswalk" />
+        <Metric icon={ShieldAlert} label="Owner appointments" value={String(services.filter((service) => service.owner_status !== 'APPOINTED').length)} detail="وضعیت منبع تا زمان انتصاب" />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[9px] font-bold text-slate-600">فیلتر گیت</span>
+          <select value={gate} onChange={(event) => setGate(event.target.value)} className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[9px]">
+            {gateOptions.map((option) => <option key={option} value={option}>{option === 'ALL' ? 'همه سرویس‌ها' : option}</option>)}
+          </select>
+          <label className="flex items-center gap-2 text-[9px] text-slate-600"><input type="checkbox" checked={showAllEdges} onChange={(event) => setShowAllEdges(event.target.checked)} className="accent-teal-700" /> نمایش همه یال‌ها</label>
+        </div>
+        <div className="text-[8px] text-slate-500">جهت یال: سرویس مصرف‌کننده به سمت وابستگی ثبت‌شده</div>
+      </div>
+      <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#101923] p-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-2 text-[9px] text-slate-300">
+          <span className="font-mono font-bold text-teal-300" dir="ltr">SERVICE DEPENDENCY TOPOLOGY / CANDIDATE MODEL</span>
+          <span>گره‌ها به تفکیک لایه کارکردی؛ خطوط فقط روابط صریح CSV هستند.</span>
+        </div>
+        <svg viewBox={'0 0 1160 ' + svgHeight} className="min-w-[980px] w-full" role="img" aria-label="توپولوژی وابستگی سرویس‌های نامزد کفیل">
+          <defs>
+            <marker id="kasw-dependency-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+              <path d="M0 0 L6 3 L0 6" fill="none" stroke="#86c7bf" strokeWidth="1.2" />
+            </marker>
+          </defs>
+          {layerOrder.map((layer) => (
+            <g key={layer}>
+              <rect x={xByLayer[layer] - 18} y="18" width="136" height={svgHeight - 34} rx="10" fill="#182630" stroke="#344751" strokeDasharray="4 5" />
+              <text x={xByLayer[layer] + 50} y="39" textAnchor="middle" fill="#c2d5d6" fontSize="10" fontWeight="700">{layer} · {layerNames[layer]}</text>
+              <text x={xByLayer[layer] + 50} y="55" textAnchor="middle" fill="#6f8b92" fontSize="8">{layerBuckets.get(layer)?.length ?? 0} SERVICE RECORDS</text>
+            </g>
+          ))}
+          {drawEdges.map((edge, index) => {
+            const x1=(xById.get(edge.from) ?? 0)+58;
+            const y1=(yById.get(edge.from) ?? 0)+19;
+            const x2=(xById.get(edge.to) ?? 0)+58;
+            const y2=(yById.get(edge.to) ?? 0)+19;
+            if (!visibleIds.has(edge.from) && !visibleIds.has(edge.to)) return null;
+            const control=(x1+x2)/2;
+            return <path key={edge.from+'-'+edge.to+'-'+index} d={'M '+x1+' '+y1+' Q '+control+' '+y1+' '+x2+' '+y2} fill="none" stroke="#79b9b0" strokeWidth="1.2" opacity={edge.from===selectedId||edge.to===selectedId?0.95:0.34} markerEnd="url(#kasw-dependency-arrow)" />;
+          })}
+          {services.map((service) => {
+            const x=xByLayer[service.layer];
+            const y=yById.get(service.service_id) ?? 80;
+            const active=selectedId===service.service_id;
+            const visible=visibleIds.has(service.service_id);
+            const color=service.implementation_gate==='ALLOWED_WITH_GUARDS'?'#277d75':service.implementation_gate==='RESTRICTED_REDESIGN'?'#8b654f':service.implementation_gate==='GUARDED_HUMAN_GOVERNED'?'#7763a8':service.implementation_gate==='GUARDED_HIGH_LEVEL'?'#50718b':'#586774';
+            return (
+              <g key={service.service_id} role="button" tabIndex={0} aria-label={service.name} onClick={() => setSelectedId(service.service_id)} onKeyDown={(event) => { if(event.key==='Enter'||event.key===' ')setSelectedId(service.service_id); }} opacity={visible?1:0.15} className="cursor-pointer">
+                <rect x={x} y={y} width="116" height="42" rx="7" fill={active?'#214f51':'#1e303a'} stroke={active?'#8ce0d2':color} strokeWidth={active?2:1.2} />
+                <rect x={x} y={y} width="4" height="42" rx="2" fill={color} />
+                <text x={x+108} y={y+15} textAnchor="end" fill="#83d6c9" fontSize="7.5" fontWeight="700">{service.service_id.replace('KAFIL-SVC-','')}</text>
+                <text x={x+108} y={y+29} textAnchor="end" fill="#e3ebed" fontSize="7.2">{service.name.length>22?service.name.slice(0,21)+'…':service.name}</text>
+              </g>
+            );
+          })}
+          <text x="1138" y={svgHeight-8} textAnchor="end" fill="#71868d" fontSize="8">PROPOSED SERVICE BOUNDARIES · NOT APPROVED DEPLOYMENT</text>
+        </svg>
+        <div className="mt-2 flex flex-wrap gap-3 border-t border-white/10 px-2 pt-3 text-[8px] text-slate-300">
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#277d75]" /> مجاز با کنترل</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#8b654f]" /> بازطراحی محدودشده</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#7763a8]" /> حاکمیت انسانی</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-[#50718b]" /> تحلیل کلان با کنترل</span>
+        </div>
+      </div>
+      {selected && (
+        <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <div className="font-mono text-[9px] font-bold text-teal-800" dir="ltr">{selected.service_id}</div>
+            <h3 className="mt-1 text-sm font-black text-slate-900">{selected.name}</h3>
+            <div className="mt-2 flex flex-wrap gap-1.5"><RecordStatus value={selected.implementation_gate} /><RecordStatus value={selected.owner_status} /><RecordStatus value={selected.slo_status} /></div>
+            <p className="mt-2 text-[9px] leading-5 text-slate-600">Bounded context: <span className="font-mono" dir="ltr">{selected.context}</span> · {selected.layer}</p>
+            <p className="mt-2 text-[9px] leading-5 text-slate-600">Runtime profile: {selected.runtime_profile}</p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">CANDIDATE DEPENDENCIES</div><div className="mt-1 break-all font-mono text-[8px] text-slate-700" dir="ltr">{selected.candidate_dependencies || 'NONE DECLARED'}</div></div>
+            <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">EVENT CONSUMPTION</div><div className="mt-1 break-words text-[8px] text-slate-700">{selected.consumed_events || 'NONE DECLARED'}</div></div>
+            <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">EVENT PRODUCTION</div><div className="mt-1 break-words text-[8px] text-slate-700">{selected.produced_events || 'NONE DECLARED'}</div></div>
+            <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">AGGREGATE ROOTS</div><div className="mt-1 break-words text-[8px] text-slate-700">{selected.aggregate_roots || 'NONE DECLARED'}</div></div>
+          </div>
+        </div>
+      )}
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-[9px] leading-6 text-amber-950">
+        توپولوژی بر مبنای فیلد candidate_dependencies در رجیستری منبع رسم می‌شود. وابستگی به سرویس‌های خارج از کاتالوگ ۳۸‌تایی در آمار unresolved حفظ می‌شود و به گره ساختگی تبدیل نمی‌شود. تمام سرویس‌ها نامزد و وضعیت استقرار/مالکیت آن‌ها نیازمند پذیرش رسمی است.
+      </div>
+    </div>
+  );
+}
+
 export function ModelRegistry() {
   const [activeTab, setActiveTab] = useState<RegistryTab>('systems');
   const [showSourceDetails, setShowSourceDetails] = useState(false);
@@ -390,6 +524,7 @@ export function ModelRegistry() {
       {activeTab === 'sysml' && <SysMLPackagesTab />}
       {activeTab === 'modules' && <ModuleTraceTab />}
       {activeTab === 'services' && <ServiceCatalogTab />}
+      {activeTab === 'dependencies' && <ServiceDependencyTopologyTab />}
       {activeTab === 'views' && <DiagramMapTab />}
     </div>
   );
