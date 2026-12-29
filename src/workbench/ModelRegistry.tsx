@@ -318,9 +318,6 @@ function InterfaceRegistryTab() {
       && (classFilter === 'ALL' || record.interface_class === classFilter);
   });
   const selected = records.find((record) => record.interface_id === selectedId) ?? filtered[0];
-  const external = (scope: string) =>
-    scope.includes('external') || scope.includes('Any ') || scope.includes('All ')
-      || scope.includes('Approved ') || scope.includes('Authorized ');
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
