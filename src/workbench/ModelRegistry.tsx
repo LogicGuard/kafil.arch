@@ -22,6 +22,7 @@ import {
   KAFIL_CANDIDATE_SERVICE_CATALOG,
   KAFIL_DIAGRAM_SYSML_CANDIDATE_MAP,
   KAFIL_MODULE_SYSTEM_ALLOCATIONS,
+  KAFIL_REQUIREMENT_DIGITAL_THREAD,
   KAFIL_SERVICE_DEPENDENCIES,
   KAFIL_SERVICE_OPERATING_PROFILES,
   KAFIL_SYSML_MANIFEST,
@@ -36,7 +37,7 @@ import {
   type SourceModule,
 } from './referenceModel';
 
-type RegistryTab = 'systems' | 'sysml' | 'modules' | 'services' | 'dependencies' | 'views';
+type RegistryTab = 'systems' | 'sysml' | 'modules' | 'services' | 'dependencies' | 'requirements' | 'views';
 
 const TABS: Array<{ id: RegistryTab; label: string; icon: typeof Network }> = [
   { id: 'systems', label: 'تجزیه سیستم‌ها', icon: Boxes },
@@ -44,6 +45,7 @@ const TABS: Array<{ id: RegistryTab; label: string; icon: typeof Network }> = [
   { id: 'modules', label: 'ردیابی ماژول‌ها', icon: Layers3 },
   { id: 'services', label: 'کاتالوگ سرویس‌ها', icon: Workflow },
   { id: 'dependencies', label: 'توپولوژی وابستگی', icon: Network },
+  { id: 'requirements', label: 'نیازمندی و شواهد', icon: ShieldCheck },
   { id: 'views', label: 'نگاشت دیاگرام‌ها', icon: Network },
 ];
 
@@ -331,6 +333,97 @@ function ServiceCatalogTab() {
   );
 }
 
+function RequirementTraceTab() {
+  const [query, setQuery] = useState('');
+  const [typeFilter, setTypeFilter] = useState('ALL');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [selectedId, setSelectedId] = useState(KAFIL_REQUIREMENT_DIGITAL_THREAD[0]?.requirement_id ?? '');
+  const records = KAFIL_REQUIREMENT_DIGITAL_THREAD;
+  const types = ['ALL', ...Array.from(new Set(records.map((record) => record.requirement_type)))];
+  const statuses = ['ALL', ...Array.from(new Set(records.map((record) => record.status)))];
+  const filtered = records.filter((record) => {
+    const q = query.trim().toLowerCase();
+    const searchable = [
+      record.requirement_id,
+      record.requirement_type,
+      record.provenance,
+      record.parent_requirement_ids,
+      record.architecture_allocation,
+      record.verification_case,
+      record.verification_method,
+      record.verification_evidence,
+      record.status,
+    ];
+    return (!q || searchable.some((value) => value.toLowerCase().includes(q)))
+      && (typeFilter === 'ALL' || record.requirement_type === typeFilter)
+      && (statusFilter === 'ALL' || record.status === statusFilter);
+  });
+  const selected = records.find((record) => record.requirement_id === selectedId) ?? filtered[0];
+  const typeCounts = records.reduce<Record<string, number>>((counts, record) => {
+    counts[record.requirement_type] = (counts[record.requirement_type] ?? 0) + 1;
+    return counts;
+  }, {});
+  const unverifiedCount = records.filter((record) => record.status !== 'VERIFIED').length;
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <Metric icon={ShieldCheck} label="Requirement records" value={String(records.length)} detail="از digital thread مرجع" />
+        <Metric icon={Layers3} label="Requirement classes" value={String(types.length - 1)} detail="انواع ثبت‌شده در منبع" />
+        <Metric icon={Workflow} label="Verification cases" value={String(new Set(records.map((record) => record.verification_case).filter(Boolean)).size)} detail="ارجاع به پرونده‌های راستی‌آزمایی" />
+        <Metric icon={AlertTriangle} label="Not verified" value={String(unverifiedCount)} detail="وضعیت شواهد هنوز PASS نیست" />
+      </div>
+      <div className="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-white p-3">
+        <div className="min-w-[220px] flex-1"><SearchBox value={query} onChange={setQuery} placeholder="جست‌وجوی شناسه، تخصیص، روش آزمون یا متن شواهد..." /></div>
+        <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[9px]">
+          {types.map((value) => <option key={value} value={value}>{value === 'ALL' ? 'همه انواع' : value}</option>)}
+        </select>
+        <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="max-w-[240px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[9px]">
+          {statuses.map((value) => <option key={value} value={value}>{value === 'ALL' ? 'همه وضعیت‌ها' : value}</option>)}
+        </select>
+      </div>
+      <div className="grid gap-3 2xl:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-100 p-3"><span className="text-[10px] font-black">Requirement Digital Thread</span><span className="font-mono text-[9px] text-slate-500" dir="ltr">{filtered.length} / {records.length}</span></div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[900px] border-collapse text-right">
+              <thead className="sticky top-0 z-10 bg-slate-100 text-[8px] text-slate-600"><tr><th className="p-2">Requirement</th><th className="p-2">Type / provenance</th><th className="p-2">Architecture allocation</th><th className="p-2">Verification case</th><th className="p-2">Status</th></tr></thead>
+              <tbody>{filtered.map((record) => <tr key={record.requirement_id} className={'cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50 ' + (selectedId === record.requirement_id ? 'bg-teal-50/70' : '')} onClick={() => setSelectedId(record.requirement_id)}>
+                <td className="p-2 font-mono text-[8px] font-bold text-teal-800" dir="ltr">{record.requirement_id}</td>
+                <td className="p-2"><div className="text-[8px] font-bold text-slate-700">{record.requirement_type}</div><div className="mt-1 text-[7px] text-slate-400">{record.provenance}</div></td>
+                <td className="p-2 text-[8px] text-slate-700">{record.architecture_allocation}</td>
+                <td className="p-2 font-mono text-[8px] text-slate-600" dir="ltr">{record.verification_case}</td>
+                <td className="p-2"><RecordStatus value={record.status} /></td>
+              </tr>)}</tbody>
+            </table>
+            {filtered.length === 0 && <div className="p-8 text-center text-[10px] text-slate-500">نیازمندی مطابق جست‌وجو پیدا نشد.</div>}
+          </div>
+        </div>
+        <div className="space-y-3">
+          {selected ? (
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="flex items-center justify-between gap-2"><span className="font-mono text-[9px] font-bold text-teal-800" dir="ltr">{selected.requirement_id}</span><RecordStatus value={selected.status} /></div>
+              <h3 className="mt-2 text-sm font-black text-slate-900">{selected.requirement_type} requirement</h3>
+              <div className="mt-3 rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">PROVENANCE</div><div className="mt-1 text-[9px] text-slate-700">{selected.provenance}</div></div>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">PARENT REQUIREMENTS</div><div className="mt-1 break-all font-mono text-[8px] text-slate-700" dir="ltr">{selected.parent_requirement_ids || 'NONE'}</div></div>
+                <div className="rounded-lg bg-slate-50 p-3"><div className="text-[8px] text-slate-500">ARCHITECTURE ALLOCATION</div><div className="mt-1 text-[9px] text-slate-700">{selected.architecture_allocation}</div></div>
+              </div>
+              <div className="mt-2 rounded-lg border border-cyan-100 bg-cyan-50 p-3"><div className="text-[8px] font-bold text-cyan-900">VERIFICATION METHOD</div><div className="mt-1 text-[9px] text-cyan-950">{selected.verification_method || 'NOT ASSIGNED'}</div><div className="mt-2 text-[8px] font-bold text-cyan-900">VERIFICATION CASE</div><div className="mt-1 font-mono text-[8px] text-cyan-950" dir="ltr">{selected.verification_case || 'NOT ASSIGNED'}</div></div>
+              <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3"><div className="text-[8px] font-bold text-amber-900">EXPECTED EVIDENCE</div><p className="mt-1 text-[9px] leading-6 text-amber-950">{selected.verification_evidence}</p></div>
+            </div>
+          ) : <div className="rounded-xl border border-dashed border-slate-200 bg-white p-6 text-[10px] text-slate-500">نیازمندی انتخاب نشده است.</div>}
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-[9px] leading-6 text-amber-950">
+            ثبت نیازمندی و Verification Case به‌معنی اجرای آزمون یا تأیید نیازمندی نیست. وضعیت هر ردیف از مخزن مرجع حفظ شده و تا ثبت شواهد معتبر، VERIFIED فرض نمی‌شود.
+          </div>
+        </div>
+      </div>
+      <div className="rounded-lg border border-slate-200 bg-white p-3 text-[8px] leading-5 text-slate-500">
+        نوع‌های منبع: {Object.entries(typeCounts).map(([type, count]) => type + ': ' + count).join(' · ')}
+      </div>
+    </div>
+  );
+}
+
 function DiagramMapTab() {
   const [query, setQuery] = useState('');
   const records = KAFIL_DIAGRAM_SYSML_CANDIDATE_MAP.filter((record) => {
@@ -525,6 +618,7 @@ export function ModelRegistry() {
       {activeTab === 'modules' && <ModuleTraceTab />}
       {activeTab === 'services' && <ServiceCatalogTab />}
       {activeTab === 'dependencies' && <ServiceDependencyTopologyTab />}
+      {activeTab === 'requirements' && <RequirementTraceTab />}
       {activeTab === 'views' && <DiagramMapTab />}
     </div>
   );
