@@ -136,6 +136,9 @@ export function parseCsv(text: string): string[][] {
         index += 1;
       } else if (character === '"') {
         quoted = false;
+      } else if (character === '\r' && normalized[index + 1] === '\n') {
+        field += '\n';
+        index += 1;
       } else {
         field += character;
       }
