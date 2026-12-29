@@ -37,6 +37,7 @@ import { ARCHITECTURE_LAYERS, type LayerSpec } from '../engine/architecture';
 import { KAFIL_SOURCE_MODULES, getImplementationClassLabel, getImplementationClassTone, getSourceModulesForLayer, type SourceModule } from './referenceModel';
 import { KafilVectorLogo } from '../components/brand/KafilVectorLogo';
 import { Architecture3DCanvas } from './Architecture3DCanvas';
+import { ModelRegistry } from './ModelRegistry';
 import { KAFIL_REFERENCE_BASELINE } from './referenceBaseline';
 import {
   DEFAULT_SIMULATION_PARAMETERS,
@@ -45,7 +46,7 @@ import {
   type ServiceContinuityResult,
 } from './simulation';
 
-type WorkbenchView = 'overview' | 'architecture' | 'simulation' | 'studio' | 'assurance';
+type WorkbenchView = 'overview' | 'architecture' | 'model' | 'simulation' | 'studio' | 'assurance';
 
 const operationalLayers = ARCHITECTURE_LAYERS.filter((layer) => layer.id !== 'FABRIC');
 const sourceModulesInCanvas = KAFIL_SOURCE_MODULES.length;
@@ -53,6 +54,7 @@ const sourceModulesInCanvas = KAFIL_SOURCE_MODULES.length;
 const navigation: Array<{ id: WorkbenchView; label: string; subtitle: string; icon: LucideIcon }> = [
   { id: 'overview', label: 'نمای کلی', subtitle: 'وضعیت مبنا و پروژه', icon: LayoutDashboard },
   { id: 'architecture', label: 'معماری و مدل', subtitle: 'Canvas و کاوشگر اجزا', icon: Network },
+  { id: 'model', label: 'دفتر مدل و ردیابی', subtitle: 'سیستم‌ها، SysML و تخصیص', icon: Boxes },
   { id: 'simulation', label: 'آزمایشگاه شبیه‌سازی', subtitle: 'سناریو و تحلیل حساسیت', icon: Activity },
   { id: 'studio', label: 'استودیوی ارائه', subtitle: 'روایت و خروجی مدل', icon: Presentation },
   { id: 'assurance', label: 'صحت‌سنجی و شواهد', subtitle: 'مبنا، ردیابی و کنترل', icon: ShieldCheck },
@@ -66,6 +68,10 @@ const viewTitles: Record<WorkbenchView, { title: string; description: string }> 
   architecture: {
     title: 'کاوشگر معماری',
     description: 'مدل لایه‌ای را کاوش کن، از سطح سیستم به ماژول برو و جزئیات هر اتصال را بررسی کن.',
+  },
+  model: {
+    title: 'دفتر مدل و ردیابی',
+    description: 'تجزیه سیستم‌ها، بسته‌های SysML، تخصیص ماژول‌ها، سرویس‌ها و نگاشت دیاگرام‌ها.',
   },
   simulation: {
     title: 'آزمایشگاه سناریو',
@@ -747,6 +753,7 @@ export function EngineeringWorkbench({ onOpenMonograph }: { onOpenMonograph: () 
             </div>
             {activeView === 'overview' && <Overview onNavigate={setActiveView} />}
             {activeView === 'architecture' && <ArchitectureExplorer />}
+            {activeView === 'model' && <ModelRegistry />}
             {activeView === 'simulation' && <SimulationLab />}
             {activeView === 'studio' && <PresentationStudio />}
             {activeView === 'assurance' && <AssuranceDesk />}
