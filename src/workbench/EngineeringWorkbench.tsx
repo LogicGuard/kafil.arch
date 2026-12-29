@@ -45,6 +45,12 @@ import {
   type ServiceContinuityParameters,
   type ServiceContinuityResult,
 } from './simulation';
+import {
+  DEFAULT_MONTE_CARLO_OPTIONS,
+  runServiceContinuityMonteCarlo,
+  type MonteCarloOptions,
+  type MonteCarloSummary,
+} from './simulationMonteCarlo';
 
 type WorkbenchView = 'overview' | 'architecture' | 'model' | 'simulation' | 'studio' | 'assurance';
 
@@ -551,7 +557,17 @@ function SimulationLab() {
   const [result, setResult] = useState<ServiceContinuityResult>(() => simulateServiceContinuity(DEFAULT_SIMULATION_PARAMETERS));
   const [runNumber, setRunNumber] = useState(1);
   const [savedRuns, setSavedRuns] = useState<Array<{ id: string; result: ServiceContinuityResult }>>([]);
-  const updateParameter = (key: keyof ServiceContinuityParameters, value: number) => setParameters((current) => ({ ...current, [key]: value }));
+  const [monteCarloOptions, setMonteCarloOptions] = useState<MonteCarloOptions>(DEFAULT_MONTE_CARLO_OPTIONS);
+  const [monteCarloResult, setMonteCarloResult] = useState<MonteCarloSummary | null>(null);
+  const updateParameter = (key: keyof ServiceContinuityParameters, value: number) => {
+    setParameters((current) => ({ ...current, [key]: value }));
+    setMonteCarloResult(null);
+  };
+  const updateMonteCarloOption = (key: keyof MonteCarloOptions, value: number) => {
+    setMonteCarloOptions((current) => ({ ...current, [key]: value }));
+    setMonteCarloResult(null);
+  };
+  const runMonteCarlo = () => setMonteCarloResult(runServiceContinuityMonteCarlo(parameters, monteCarloOptions));
   const runSimulation = () => {
     setResult(simulateServiceContinuity(parameters));
     setRunNumber((current) => current + 1);
@@ -595,6 +611,50 @@ function SimulationLab() {
             </div>
             <button onClick={runSimulation} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-black text-white transition hover:bg-teal-800"><Play size={15} /> اجرای مجدد سناریو</button>
             <button onClick={saveRun} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-[10px] font-bold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50"><CheckCircle2 size={14} /> ثبت در تاریخچه همین نشست</button>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-2">
+              <div><div className="text-[9px] font-bold tracking-[0.15em] text-teal-700" dir="ltr">SEEDED MONTE CARLO</div><h3 className="mt-1 text-sm font-black text-slate-900">تحلیل عدم‌قطعیت</h3></div>
+              <Workflow size={17} className="text-teal-700" />
+            </div>
+            <p className="mt-2 text-[9px] leading-5 text-slate-500">تکرارهای قطعی با Seed ثابت؛ دامنه تغییرات صرفاً فرضی و مصنوعی است.</p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <label className="block"><span className="mb-1 block text-[8px] font-bold text-slate-500">ITERATIONS</span><select value={monteCarloOptions.iterations} onChange={(event) => updateMonteCarloOption('iterations', Number(event.target.value))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 font-mono text-[10px]" dir="ltr"><option value={50}>50</option><option value={100}>100</option><option value={250}>250</option><option value={500}>500</option><option value={1000}>1000</option></select></label>
+              <label className="block"><span className="mb-1 block text-[8px] font-bold text-slate-500">RANDOM SEED</span><input type="number" min={1} max={2147483647} value={monteCarloOptions.seed} onChange={(event) => updateMonteCarloOption('seed', Math.min(2147483647, Math.max(1, Number(event.target.value) || 1)))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 font-mono text-[10px]" dir="ltr" /></label>
+            </div>
+            <div className="mt-4 space-y-4">
+              <ParameterSlider label="نوسان تقاضا" value={monteCarloOptions.demandVariabilityPercent} min={0} max={30} unit="%" onChange={(value) => updateMonteCarloOption('demandVariabilityPercent', value)} />
+              <ParameterSlider label="دامنه نوسان شدت شوک" value={monteCarloOptions.shockVariabilityPoints} min={0} max={25} unit="pt" onChange={(value) => updateMonteCarloOption('shockVariabilityPoints', value)} />
+              <ParameterSlider label="نوسان سرعت بازیابی" value={monteCarloOptions.recoveryVariabilityPercent} min={0} max={50} unit="%" onChange={(value) => updateMonteCarloOption('recoveryVariabilityPercent', value)} />
+            </div>
+            <button onClick={runMonteCarlo} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-[10px] font-black text-white transition hover:bg-teal-800"><Activity size={14} /> اجرای تحلیل عدم‌قطعیت</button>
+            {monteCarloResult && (
+              <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+                <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-black text-slate-800">نتایج توزیع تداوم خدمت</span><StatusPill label="SEEDED / REPRODUCIBLE" tone="info" /></div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <div className="rounded-lg bg-slate-50 p-2"><div className="text-[8px] text-slate-500">P10</div><div className="mt-1 font-mono text-sm font-bold" dir="ltr">{monteCarloResult.p10ContinuityPercent.toFixed(1)}%</div></div>
+                  <div className="rounded-lg bg-teal-50 p-2"><div className="text-[8px] text-teal-700">MEDIAN</div><div className="mt-1 font-mono text-sm font-bold text-teal-900" dir="ltr">{monteCarloResult.medianContinuityPercent.toFixed(1)}%</div></div>
+                  <div className="rounded-lg bg-slate-50 p-2"><div className="text-[8px] text-slate-500">P90</div><div className="mt-1 font-mono text-sm font-bold" dir="ltr">{monteCarloResult.p90ContinuityPercent.toFixed(1)}%</div></div>
+                </div>
+                <div className="rounded-lg border border-slate-100 p-3">
+                  <div className="mb-2 flex items-center justify-between"><span className="text-[8px] font-bold text-slate-600">CONTINUITY DISTRIBUTION</span><span className="font-mono text-[8px] text-slate-400" dir="ltr">{monteCarloResult.options.iterations} RUNS</span></div>
+                  <div className="flex h-20 items-end gap-1">
+                    {monteCarloResult.distribution.map((bin, index) => {
+                      const maxCount = Math.max(1, ...monteCarloResult.distribution.map((item) => item.count));
+                      const height = Math.max(3, (bin.count / maxCount) * 100);
+                      return <div key={index} title={bin.count + ' runs'} className="flex-1 rounded-t bg-teal-600/80" style={{ height: height + '%' }} />;
+                    })}
+                  </div>
+                  <div className="mt-2 flex justify-between font-mono text-[7px] text-slate-400" dir="ltr"><span>{monteCarloResult.p10ContinuityPercent.toFixed(0)}%</span><span>{monteCarloResult.p90ContinuityPercent.toFixed(0)}%</span></div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-[9px]">
+                  <div className="rounded-lg bg-amber-50 p-2"><div className="text-[8px] text-amber-800">P(CONTINUITY < 95%)</div><div className="mt-1 font-mono font-bold text-amber-950" dir="ltr">{monteCarloResult.probabilityBelow95Percent.toFixed(1)}%</div></div>
+                  <div className="rounded-lg bg-slate-50 p-2"><div className="text-[8px] text-slate-500">MEAN UNSERVED</div><div className="mt-1 font-mono font-bold text-slate-900" dir="ltr">{monteCarloResult.meanUnservedDemand.toFixed(1)}</div></div>
+                </div>
+                <div className="break-all font-mono text-[7px] text-slate-400" dir="ltr">{monteCarloResult.engine} · SEED {monteCarloResult.options.seed}</div>
+                <p className="text-[8px] leading-5 text-slate-500">{monteCarloResult.limitations[0]}</p>
+              </div>
+            )}
           </div>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
             <div className="flex items-center gap-2 text-[10px] font-black text-amber-900"><AlertTriangle size={14} /> محدودیت مدل</div>
