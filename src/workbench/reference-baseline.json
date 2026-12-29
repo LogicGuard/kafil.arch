@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "snapshotId": "KAFIL-BASELINE-2026-12-29-001",
-  "capturedAt": "2026-12-29T05:02:55.827Z",
+  "capturedAt": "2026-12-29T05:03:39.658Z",
   "repositories": {
     "application": {
       "owner": "LogicGuard",
@@ -48,5 +48,15 @@
     "operationalKafilNetworkAccess": false,
     "externalActuation": false,
     "humanReviewForConsequentialUse": true
-  }
+  },
+  "sourceArtifacts": [
+    {
+      "artifactId": "KAFIL-CAT-MODULES-0001",
+      "artifactVersion": "1.0.0",
+      "path": "module-catalog/69-module-source-catalog.json",
+      "blobSha": "53ef2710bbdd1e36b84c3d27a93d6949bde49661",
+      "contentKind": "CANONICAL_SOURCE_MODULE_CATALOG",
+      "itemCount": 69
+    }
+  ]
 }
