@@ -7,7 +7,7 @@ import systemInterfaceRegisterText from './system-interface-register.csv?raw';
 import diagramSysMLCandidateMapText from './diagram-to-sysml-package-candidate-map.csv?raw';
 import serviceDependencyMatrixText from './service-dependency-matrix.csv?raw';
 import { KAFIL_SOURCE_MODULES, type SourceModule } from './referenceModel';
-import { parseCsvRecords } from './csvParser';
+import { parseCsvRecords, type CsvRecord } from './csvParser';
 
 export interface SysMLModelPackage {
   package: string;
